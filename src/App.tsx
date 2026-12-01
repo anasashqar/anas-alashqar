@@ -2,15 +2,14 @@ import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
 import {
   SITE,
   STORY_POLAROIDS,
+  ARCHIVE_POSTS,
+  LEGACY_PILLARS,
   PROJECTS,
-  MILESTONES,
-  SHOWCASE,
+  REFERENCE_ROWS,
   BOM_ITEMS,
   BOM_TOTAL_ILS,
+  type ArchiveCategory,
   type ProjectItem,
-  type MilestoneCategory,
-  type GalleryCategory,
-  type ShowcaseCard,
 } from './data/profile';
 import {
   ArchTatreezFrame,
@@ -22,12 +21,11 @@ import {
 } from './components/Motifs';
 
 const TOC = [
-  { id: 'story', num: '01', label: 'السيرة والمسيرة' },
-  { id: 'projects', num: '02', label: 'المشاريع والأنظمة' },
-  { id: 'milestones', num: '03', label: 'محطات وجوائز' },
-  { id: 'gallery', num: '04', label: 'بالصور والشهادات' },
-  { id: 'initiative', num: '05', label: 'فريق غزة 2027' },
-  { id: 'contact', num: '06', label: 'التواصل والتحقق' },
+  { id: 'story', num: '01', label: 'السيرة' },
+  { id: 'archive', num: '02', label: 'سجل المنشورات' },
+  { id: 'legacy', num: '03', label: 'ركائز الأثر' },
+  { id: 'initiative', num: '04', label: 'فريق غزة 2027' },
+  { id: 'sources', num: '05', label: 'المصادر والتواصل' },
 ];
 
 interface LightboxEntry {
@@ -39,8 +37,7 @@ interface LightboxEntry {
 
 export function App() {
   const [search, setSearch] = useState('');
-  const [msCat, setMsCat] = useState<'all' | MilestoneCategory>('all');
-  const [galCat, setGalCat] = useState<'all' | GalleryCategory>('all');
+  const [archCat, setArchCat] = useState<'all' | ArchiveCategory>('all');
   const [bomOpen, setBomOpen] = useState(false);
   const [bomCat, setBomCat] = useState<'all' | 'controllers' | 'sensors' | 'actuators' | 'lab'>('all');
   const [activeSec, setActiveSec] = useState('story');
@@ -52,7 +49,6 @@ export function App() {
   const searchRef = useRef<HTMLInputElement>(null);
   const q = search.trim().toLowerCase();
 
-  // Scroll-spy for TOC + scroll-progress crimson thread
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entries) => {
@@ -61,8 +57,8 @@ export function App() {
       },
       { rootMargin: '-22% 0px -62% 0px', threshold: 0.01 }
     );
-    TOC.forEach((t) => {
-      const el = document.getElementById(t.id);
+    [...TOC.map((t) => t.id), 'projects'].forEach((id) => {
+      const el = document.getElementById(id);
       if (el) obs.observe(el);
     });
 
@@ -78,7 +74,6 @@ export function App() {
     };
   }, []);
 
-  // Keyboard shortcuts: '/' focuses search, Escape closes modals, Left/Right navigates lightbox
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -101,6 +96,21 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [lightboxState, activeProject]);
 
+  const visibleArchive = useMemo(
+    () =>
+      ARCHIVE_POSTS.filter((p) => {
+        const catOk = archCat === 'all' || p.category === archCat;
+        const qOk =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.excerpt.toLowerCase().includes(q) ||
+          (p.fullText?.toLowerCase().includes(q) ?? false) ||
+          p.date.toLowerCase().includes(q);
+        return catOk && qOk;
+      }),
+    [archCat, q]
+  );
+
   const visibleProjects = useMemo(
     () =>
       !q
@@ -108,41 +118,11 @@ export function App() {
         : PROJECTS.filter(
             (p) =>
               p.title.toLowerCase().includes(q) ||
-              p.subtitle.toLowerCase().includes(q) ||
               p.summary.toLowerCase().includes(q) ||
               p.details.toLowerCase().includes(q) ||
               p.stack.some((s) => s.toLowerCase().includes(q))
           ),
     [q]
-  );
-
-  const visibleMilestones = useMemo(
-    () =>
-      MILESTONES.filter((m) => {
-        const catOk = msCat === 'all' || m.category === msCat;
-        const qOk =
-          !q ||
-          m.title.toLowerCase().includes(q) ||
-          m.detail.toLowerCase().includes(q) ||
-          m.year.toLowerCase().includes(q);
-        return catOk && qOk;
-      }),
-    [msCat, q]
-  );
-
-  const visibleShowcase = useMemo(
-    () =>
-      SHOWCASE.filter((c) => {
-        const catOk = galCat === 'all' || c.category === galCat;
-        const qOk =
-          !q ||
-          c.title.toLowerCase().includes(q) ||
-          c.caption.toLowerCase().includes(q) ||
-          c.badge.toLowerCase().includes(q) ||
-          c.year.includes(q);
-        return catOk && qOk;
-      }),
-    [galCat, q]
   );
 
   const visibleBom = useMemo(
@@ -160,15 +140,13 @@ export function App() {
   const onSearchSubmit = (e: Event) => {
     e.preventDefault();
     if (!q) return;
-    if (visibleProjects.length > 0 && visibleProjects.length < PROJECTS.length) {
+    if (visibleArchive.length > 0 && visibleArchive.length < ARCHIVE_POSTS.length) {
+      document.querySelector('#archive')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (visibleProjects.length > 0 && visibleProjects.length < PROJECTS.length) {
       document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
-    } else if (visibleMilestones.length > 0 && visibleMilestones.length < MILESTONES.length) {
-      document.querySelector('#milestones')?.scrollIntoView({ behavior: 'smooth' });
     } else if (visibleBom.length > 0 && visibleBom.length < BOM_ITEMS.length) {
       setBomOpen(true);
       document.querySelector('#initiative')?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      document.querySelector('#gallery')?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -176,25 +154,6 @@ export function App() {
     navigator.clipboard?.writeText(text).catch(() => {});
     setCopied(kind);
     window.setTimeout(() => setCopied((c) => (c === kind ? null : c)), 2200);
-  };
-
-  const openPolaroids = (idx: number) => {
-    setLightboxState({
-      items: STORY_POLAROIDS.map((s) => ({ src: s.src, title: s.title, caption: s.caption, badge: 'بالصور' })),
-      index: idx,
-    });
-  };
-
-  const openGallery = (idx: number) => {
-    setLightboxState({
-      items: visibleShowcase.map((c) => ({
-        src: c.src,
-        title: c.title,
-        caption: c.caption,
-        badge: `${c.badge} · ${c.year}`,
-      })),
-      index: idx,
-    });
   };
 
   const currentLb = lightboxState ? lightboxState.items[lightboxState.index] : null;
@@ -210,17 +169,18 @@ export function App() {
           </div>
           <nav class="topbar-links" aria-label="روابط سريعة">
             <a href="#story">السيرة</a>
-            <a href="#projects">المشاريع</a>
-            <a href="#milestones">المحطات</a>
-            <a href="#gallery">الصور</a>
+            <a href="#archive">المنشورات</a>
+            <a href="#legacy">ركائز الأثر</a>
             <a href="#initiative">فريق غزة 2027</a>
-            <a href="#contact">تواصل</a>
+            <a href="#projects">المشاريع</a>
+            <a href="#sources">تواصل</a>
           </nav>
         </div>
       </div>
 
-      {/* Main Sticky Header */}
+      {/* Main Sticky Header + Top 3px Crimson Reading Bar */}
       <header class="site-header">
+        <div class="scroll-progress" style={{ transform: `scaleX(${scrollPct})` }} aria-hidden="true" />
         <div class="wrap header-main">
           <a href="#top" class="wordmark">
             <span>{SITE.firstName}</span>
@@ -231,10 +191,10 @@ export function App() {
             <input
               ref={searchRef}
               type="search"
-              placeholder="ابحث في المشاريع أو الجوائز (مثل نقاء، WaterSync، نبرة، النيزك)..."
+              placeholder="ابحث في المنشورات والمشاريع (مثل سيداري، النيزك، WaterSync، صفوة)..."
               value={search}
               onInput={(e) => setSearch((e.target as HTMLInputElement).value)}
-              aria-label="ابحث في الموقع"
+              aria-label="ابحث في الأرشيف"
             />
             {search ? (
               <button type="button" class="search-clear" onClick={() => setSearch('')} aria-label="مسح البحث">
@@ -246,7 +206,7 @@ export function App() {
             <button type="submit" class="search-go" aria-label="بحث">←</button>
           </form>
 
-          <a href="#contact" class="cta-crimson">
+          <a href="#sources" class="cta-crimson">
             <span>تواصل معي</span>
           </a>
         </div>
@@ -260,14 +220,25 @@ export function App() {
                 {t.label}
               </a>
             ))}
+            <a href="#projects" class={activeSec === 'projects' ? 'on' : ''}>
+              دليل المشاريع ({PROJECTS.length})
+            </a>
           </div>
-          <div class="scroll-progress" style={{ transform: `scaleX(${scrollPct})` }} aria-hidden="true" />
         </div>
       </header>
 
       <main id="top">
-        {/* 1:1 FACES OF PALESTINE PROFILE HERO — Arched Tatreez Portrait */}
+        {/* PROFILE HERO — Arched Tatreez Portrait + Vertical Keffiyeh Side Drapes */}
         <section class="profile-hero">
+          <div class="hero-drape right" aria-hidden="true">
+            <div class="drape-net" />
+            <div class="drape-vine" />
+          </div>
+          <div class="hero-drape left" aria-hidden="true">
+            <div class="drape-net" />
+            <div class="drape-vine" />
+          </div>
+
           <div class="wrap profile-hero-grid">
             <div class="arch-stage">
               <ArchCrossHalo />
@@ -313,15 +284,15 @@ export function App() {
 
               <div class="btn-cluster">
                 <a href="#story" class="pill-red">
-                  <span>اقرأ المسيرة</span>
+                  <span>اقرأ السيرة</span>
                   <span class="arr-down" aria-hidden="true">↓</span>
                 </a>
-                <a href="#projects" class="pill-black">
-                  <span>المشاريع والأنظمة ({PROJECTS.length})</span>
+                <a href="#archive" class="pill-black">
+                  <span>سجل المنشورات ({ARCHIVE_POSTS.length})</span>
                 </a>
-                <a href="#initiative" class="pill-white">
+                <a href="#projects" class="pill-white">
                   <StarButtonIcon />
-                  <span>فريق غزة 2027</span>
+                  <span>دليل المشاريع</span>
                 </a>
               </div>
             </div>
@@ -346,36 +317,45 @@ export function App() {
               {q && (
                 <div class="search-banner">
                   <span>
-                    نتائج البحث عن <strong>«{search}»</strong>: {visibleProjects.length} مشروع · {visibleMilestones.length} محطة · {visibleShowcase.length} صورة
+                    نتائج البحث عن <strong>«{search}»</strong>: {visibleArchive.length} منشور · {visibleProjects.length} مشروع
                   </span>
                   <button type="button" onClick={() => setSearch('')}>إظهار الكل</button>
                 </div>
               )}
 
-              {/* 01 · STORY + IN PICTURES POLAROIDS */}
+              {/* 01 · STORY + 3 DISTINCT POLAROIDS */}
               <section id="story" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">01</span>
-                  <h2>السيرة والمسيرة</h2>
+                  <h2>السيرة</h2>
                 </div>
-                <p class="chapter-sub">
-                  بين هندسة أنظمة الحاسوب والمشاريع الميدانية وتدريب الناشئة في غزة منذ 2014.
-                </p>
 
                 <div class="story-prose">
-                  {SITE.storyParagraphs.map((p, idx) => (
-                    <p key={idx}>{p}</p>
-                  ))}
+                  <p>
+                    <span class="story-lead-word">{SITE.storyLeadWord}</span>
+                    {SITE.storyParagraphs[0]}
+                  </p>
+                  <p>{SITE.storyParagraphs[1]}</p>
                 </div>
 
-                <div class="in-pictures-lbl">بالصور · من محطات المسيرة</div>
+                <div class="in-pictures-lbl">بالصور · من الأرشيف</div>
                 <div class="polaroid-strip">
                   {STORY_POLAROIDS.map((shot, idx) => (
                     <button
                       type="button"
                       class="mini-polaroid"
                       key={shot.title}
-                      onClick={() => openPolaroids(idx)}
+                      onClick={() =>
+                        setLightboxState({
+                          items: STORY_POLAROIDS.map((s) => ({
+                            src: s.src,
+                            title: s.title,
+                            caption: s.caption,
+                            badge: 'بالصور',
+                          })),
+                          index: idx,
+                        })
+                      }
                     >
                       <div class="ph">
                         <img src={shot.src} alt={shot.title} loading="lazy" />
@@ -386,72 +366,31 @@ export function App() {
                 </div>
               </section>
 
-              {/* 02 · PROJECTS — DARK KEFFIYEH SELF-SEWING STITCH TILES */}
-              <section id="projects" class="chapter">
+              {/* 02 · UNIFIED VERBATIM POSTS & MILESTONES ARCHIVE (2014–2026) */}
+              <section id="archive" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">02</span>
-                  <h2>المشاريع والأنظمة</h2>
+                  <h2>سجل المنشورات والمحطات</h2>
                 </div>
                 <p class="chapter-sub">
-                  مشاريع تقنية وهندسية نُفّذت لخدمة الميدان والتعليم والمجتمع (اضغط على أي مشروع لعرض التفاصيل).
-                </p>
-
-                <div class="projects-dark-panel">
-                  <ul class="proj-grid">
-                    {visibleProjects.map((proj) => (
-                      <li key={proj.id}>
-                        <button
-                          type="button"
-                          class="proj-tile"
-                          onClick={() => setActiveProject(proj)}
-                        >
-                          <span class="proj-stitch" aria-hidden="true" />
-                          <span class="proj-icon">
-                            <ProjectIcon name={proj.icon} />
-                          </span>
-                          <span class="proj-copy">
-                            <h3>{proj.title}</h3>
-                            <p>{proj.summary}</p>
-                          </span>
-                          <span class="proj-num ltr">{proj.num}</span>
-                          <span class="proj-go" aria-hidden="true">←</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  {visibleProjects.length === 0 && (
-                    <p style="text-align:center;color:rgba(246,240,228,.7);padding:16px 0">
-                      لا توجد مشاريع مطابقة لبحثك الحالي.
-                    </p>
-                  )}
-                </div>
-              </section>
-
-              {/* 03 · MILESTONES TIMELINE (2014–2026) */}
-              <section id="milestones" class="chapter">
-                <div class="chapter-head">
-                  <span class="chapter-num ltr">03</span>
-                  <h2>محطات وجوائز (2014–2026)</h2>
-                </div>
-                <p class="chapter-sub">
-                  السجل الزمني الكامل للجوائز العربية والعالمية، الهاكاثونات، التدريب، والتميز الأكاديمي.
+                  الأرشيف الموثّق مباشرة من منشوراتي وصوري على فيسبوك ولينكدإن (2014–2026) — اضغط على أي صورة للتكبير وقراءة النص الكامل.
                 </p>
 
                 <div class="filter-pills">
                   {(
                     [
-                      ['all', `الكل (${MILESTONES.length})`],
+                      ['all', `الكل (${ARCHIVE_POSTS.length})`],
                       ['awards', 'جوائز عربية وعالمية'],
-                      ['projects', 'هاكاثونات ومشاريع'],
+                      ['field', 'مشاريع وميدان'],
                       ['mentoring', 'تدريب وإشراف'],
-                      ['academic', 'تميز أكاديمي وقرآني'],
+                      ['education', 'تعليم وقرآن'],
                     ] as const
                   ).map(([k, lbl]) => (
                     <button
                       key={k}
                       type="button"
-                      class={`fpill ${msCat === k ? 'on' : ''}`}
-                      onClick={() => setMsCat(k)}
+                      class={`fpill ${archCat === k ? 'on' : ''}`}
+                      onClick={() => setArchCat(k)}
                     >
                       {lbl}
                     </button>
@@ -459,311 +398,321 @@ export function App() {
                 </div>
 
                 <ol class="timeline">
-                  {visibleMilestones.map((m) => (
-                    <li class="tl-item" key={m.year + m.title}>
+                  {visibleArchive.map((post) => (
+                    <li class="tl-item" key={post.id}>
                       <div class="tl-node" aria-hidden="true">×</div>
                       <div class="tl-body">
                         <div class="tl-meta">
-                          <span class="tl-year ltr">{m.year}</span>
-                          <span class="tl-cat">{m.categoryLabel}</span>
+                          <span class="tl-year">{post.date}</span>
+                          <span class="tl-source">{post.source}</span>
+                          <span class="tl-cat">{post.categoryLabel}</span>
                         </div>
-                        <h3>{m.title}</h3>
-                        <p>{m.detail}</p>
+                        <h3>{post.title}</h3>
+                        <p>{post.excerpt}</p>
+
+                        {post.photos && post.photos.length > 0 && (
+                          <div class="post-photos">
+                            {post.photos.map((ph, idx) => (
+                              <button
+                                type="button"
+                                class="post-thumb"
+                                key={ph.src}
+                                onClick={() =>
+                                  setLightboxState({
+                                    items: post.photos!.map((item) => ({
+                                      src: item.src,
+                                      title: post.title,
+                                      caption: item.caption + (post.fullText ? `\n\n${post.fullText}` : ''),
+                                      badge: `${post.source} · ${post.date}`,
+                                    })),
+                                    index: idx,
+                                  })
+                                }
+                              >
+                                <img
+                                  src={ph.src}
+                                  alt={ph.alt}
+                                  style={ph.pos ? { objectPosition: ph.pos } : undefined}
+                                  loading="lazy"
+                                />
+                                <span class="post-thumb-zoom">تكبير</span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </li>
                   ))}
                 </ol>
               </section>
 
-              {/* 04 · STAGGERED DARK-VIGNETTE DOCUMENTARY GALLERY */}
-              <section id="gallery" class="chapter">
+              {/* 03 · LEGACY PILLARS (Exact prof_3.png numbered cream cards) */}
+              <section id="legacy" class="chapter">
                 <div class="chapter-head">
-                  <span class="chapter-num ltr">04</span>
-                  <h2>بالصور والشهادات</h2>
+                  <span class="chapter-num ltr">03</span>
+                  <h2>ركائز الأثر</h2>
                 </div>
                 <p class="chapter-sub">
-                  لقطات موثّقة من الجوائز والفعاليات والميدان والشهادات الرسمية (اضغط للتكبير والتنقل).
+                  ما يجمع بين الهندسة والتدريب والعمل الميداني عبر هذه المسيرة.
                 </p>
 
-                <div class="filter-pills">
-                  {(
-                    [
-                      ['all', `الكل (${SHOWCASE.length})`],
-                      ['awards', 'جوائز ومنصات'],
-                      ['field', 'مشاريع وميدان'],
-                      ['certs', 'شهادات موثّقة'],
-                    ] as const
-                  ).map(([k, lbl]) => (
-                    <button
-                      key={k}
-                      type="button"
-                      class={`fpill ${galCat === k ? 'on' : ''}`}
-                      onClick={() => setGalCat(k)}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
-                </div>
-
-                <div class="stagger-grid">
-                  {visibleShowcase.map((card: ShowcaseCard, idx: number) => (
-                    <button
-                      type="button"
-                      class="vignette-card"
-                      key={card.id}
-                      onClick={() => openGallery(idx)}
-                    >
-                      <img
-                        src={card.src}
-                        alt={card.title}
-                        style={card.pos ? { objectPosition: card.pos } : undefined}
-                        loading="lazy"
-                      />
-                      <div class="vignette-overlay">
-                        <div class="vignette-top">
-                          <span class={`v-badge ${card.badgeCrimson ? 'red' : ''}`}>{card.badge}</span>
-                          <span class="v-year ltr">{card.year}</span>
-                        </div>
-                        <div class="vignette-bot">
-                          <h3>{card.title}</h3>
-                          <p>{card.caption}</p>
-                          <div class="v-place">◎ {card.place}</div>
-                        </div>
-                      </div>
-                    </button>
+                <div class="legacy-grid">
+                  {LEGACY_PILLARS.map((item) => (
+                    <article class="legacy-card" key={item.num}>
+                      <span class="legacy-num ltr">{item.num}</span>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                    </article>
                   ))}
                 </div>
               </section>
 
-              {/* 05 · CURRENT INITIATIVE: FUTURE SCIENCE CHALLENGE GAZA TEAM */}
+              {/* 04 · CURRENT INITIATIVE — DOUBLE-STITCHED CREAM CARD (Exact prof_4.png) */}
               <section id="initiative" class="chapter">
                 <div class="chapter-head">
-                  <span class="chapter-num ltr">05</span>
-                  <h2>مبادرة حالية: فريق تحدي علوم المستقبل</h2>
+                  <span class="chapter-num ltr">04</span>
+                  <h2>فريق تحدي علوم المستقبل (2026–2027)</h2>
                 </div>
                 <p class="chapter-sub">
-                  تدريب ثلاثة طلاب بالصف الثامن من مدرسة أوائل وقادة في غزة لتمثيل فلسطين في دورة 2026–2027.
+                  مبادرة تدريب جارية لثلاثة طلاب بالصف الثامن من مدرسة أوائل وقادة في غزة.
                 </p>
 
-                <div class="fsc-card">
-                  <div class="fsc-top">
-                    <div class="fsc-copy">
-                      <p>
-                        أدرّب حالياً ثلاثة طلاب موهوبين من الصف الثامن بمدرسة أوائل وقادة (الحاضنة الأولى للموهوبين) من الصفر للمشاركة في «تحدي علوم المستقبل» العربي (مؤسسة حمدان بن راشد) في مجال إنترنت الأشياء والذكاء الاصطناعي للتنقل الذكي.
-                      </p>
-                      <p>
-                        أنجزنا ثلاثة لقاءات تأسيسية بنظام لقاء أسبوعي وجاهي ومتابعة عن بُعد، وبنينا مع الطلاب نموذج ذكاء اصطناعي لتصنيف 5 فئات من إشارات المرور. والخطوة الحالية هي توفير القطع الإلكترونية الفعلية لتحويل العمل البرمجي إلى نموذج مادي قبل التسليم بين فبراير ومارس 2027.
-                      </p>
-                    </div>
-                    <div class="fsc-photos">
-                      <button
-                        type="button"
-                        class="fsc-thumb"
-                        onClick={() =>
-                          setLightboxState({
-                            items: [
-                              {
-                                src: '/media/gal-school-robotics.webp',
-                                title: 'لقاء مدرسة أوائل وقادة للموهوبين',
-                                caption: 'استعراض النماذج الروبوتية ومناقشة خطة تدريب طلاب الصف الثامن مع إدارة المدرسة.',
-                                badge: 'فريق غزة 2027',
-                              },
-                              {
-                                src: '/media/fsc-ai-model.webp',
-                                title: 'نموذج تصنيف إشارات المرور بالذكاء الاصطناعي',
-                                caption: 'تحسين بيانات 5 فئات من إشارات المرور لتدريب كاميرا السيارة الذكية مع الطلاب.',
-                                badge: 'فريق غزة 2027',
-                              },
-                            ],
-                            index: 0,
-                          })
-                        }
-                      >
-                        <img src="/media/gal-school-robotics.webp" alt="لقاء مدرسة أوائل وقادة" loading="lazy" />
-                      </button>
-                      <button
-                        type="button"
-                        class="fsc-thumb"
-                        onClick={() =>
-                          setLightboxState({
-                            items: [
-                              {
-                                src: '/media/gal-school-robotics.webp',
-                                title: 'لقاء مدرسة أوائل وقادة للموهوبين',
-                                caption: 'استعراض النماذج الروبوتية ومناقشة خطة تدريب طلاب الصف الثامن مع إدارة المدرسة.',
-                                badge: 'فريق غزة 2027',
-                              },
-                              {
-                                src: '/media/fsc-ai-model.webp',
-                                title: 'نموذج تصنيف إشارات المرور بالذكاء الاصطناعي',
-                                caption: 'تحسين بيانات 5 فئات من إشارات المرور لتدريب كاميرا السيارة الذكية مع الطلاب.',
-                                badge: 'فريق غزة 2027',
-                              },
-                            ],
-                            index: 1,
-                          })
-                        }
-                      >
-                        <img src="/media/fsc-ai-model.webp" alt="نموذج إشارات المرور" style="object-position:top center" loading="lazy" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="bom-pills">
-                    <span class="stat-pill red">
-                      القطع المطلوبة: <b class="ltr">{BOM_TOTAL_ILS.toLocaleString('en-US')} ₪</b>
-                    </span>
-                    <span class="stat-pill"><b>28</b> بنداً مرصوداً</span>
-                    <span class="stat-pill"><b>3 طلاب</b> بالصف الثامن</span>
-                    <span class="stat-pill">التسليم: <b>فبراير – مارس 2027</b></span>
-                  </div>
-
-                  <button
-                    type="button"
-                    class="bom-toggle-btn"
-                    aria-expanded={bomOpen}
-                    onClick={() => setBomOpen((o) => !o)}
-                  >
-                    <span>
-                      {bomOpen
-                        ? 'إخفاء كشف القطع الإلكترونية'
-                        : `عرض كشف القطع بالأسعار الفعلية في غزة (28 بنداً · ${BOM_TOTAL_ILS.toLocaleString('en-US')} ₪)`}
-                    </span>
-                    <span class="bom-chev" aria-hidden="true">▾</span>
-                  </button>
-
-                  {bomOpen && (
-                    <div class="bom-drawer">
-                      <div class="filter-pills" style="margin-bottom:12px">
-                        {(
-                          [
-                            ['all', 'الكل (28)'],
-                            ['controllers', 'متحكمات ومعالجات'],
-                            ['sensors', 'حساسات واتصال'],
-                            ['actuators', 'محركات وعرض'],
-                            ['lab', 'قياس ومختبر'],
-                          ] as const
-                        ).map(([k, lbl]) => (
-                          <button
-                            key={k}
-                            type="button"
-                            class={`fpill ${bomCat === k ? 'on' : ''}`}
-                            onClick={() => setBomCat(k)}
-                          >
-                            {lbl}
-                          </button>
-                        ))}
+                <div class="stitched-card">
+                  <div class="stitched-inner">
+                    <div class="fsc-top">
+                      <div class="fsc-copy">
+                        <p>
+                          أدرّب حالياً ثلاثة طلاب موهوبين من الصف الثامن بمدرسة أوائل وقادة (الحاضنة الأولى للموهوبين) من الصفر للمشاركة في «تحدي علوم المستقبل» العربي (مؤسسة حمدان بن راشد) في إنترنت الأشياء والذكاء الاصطناعي للتنقل الذكي.
+                        </p>
+                        <p>
+                          أنجزنا ثلاثة لقاءات تأسيسية وبنينا مع الطلاب نموذج ذكاء اصطناعي لتصنيف 5 فئات من إشارات المرور. والخطوة الحالية هي توفير القطع الإلكترونية لتحويل العمل البرمجي إلى نموذج مادي قبل التسليم بين فبراير ومارس 2027.
+                        </p>
                       </div>
+                      <div class="fsc-photos">
+                        <button
+                          type="button"
+                          class="fsc-thumb"
+                          onClick={() =>
+                            setLightboxState({
+                              items: [
+                                {
+                                  src: '/media/gal-school-robotics.webp',
+                                  title: 'لقاء مدرسة أوائل وقادة للموهوبين',
+                                  caption: 'مناقشة النماذج الروبوتية وخطة تدريب طلاب الصف الثامن مع إدارة المدرسة في غزة.',
+                                  badge: 'فريق غزة 2027',
+                                },
+                                {
+                                  src: '/media/fsc-ai-model.webp',
+                                  title: 'نموذج تصنيف إشارات المرور بالذكاء الاصطناعي',
+                                  caption: 'تدريب كاميرا السيارة الذكية على 5 فئات من إشارات المرور مع طلاب الفريق.',
+                                  badge: 'فريق غزة 2027',
+                                },
+                              ],
+                              index: 0,
+                            })
+                          }
+                        >
+                          <img src="/media/gal-school-robotics.webp" alt="لقاء مدرسة أوائل وقادة" loading="lazy" />
+                        </button>
+                        <button
+                          type="button"
+                          class="fsc-thumb"
+                          onClick={() =>
+                            setLightboxState({
+                              items: [
+                                {
+                                  src: '/media/gal-school-robotics.webp',
+                                  title: 'لقاء مدرسة أوائل وقادة للموهوبين',
+                                  caption: 'مناقشة النماذج الروبوتية وخطة تدريب طلاب الصف الثامن مع إدارة المدرسة في غزة.',
+                                  badge: 'فريق غزة 2027',
+                                },
+                                {
+                                  src: '/media/fsc-ai-model.webp',
+                                  title: 'نموذج تصنيف إشارات المرور بالذكاء الاصطناعي',
+                                  caption: 'تدريب كاميرا السيارة الذكية على 5 فئات من إشارات المرور مع طلاب الفريق.',
+                                  badge: 'فريق غزة 2027',
+                                },
+                              ],
+                              index: 1,
+                            })
+                          }
+                        >
+                          <img src="/media/fsc-ai-model.webp" alt="نموذج إشارات المرور" style="object-position:top center" loading="lazy" />
+                        </button>
+                      </div>
+                    </div>
 
-                      <div class="bom-wrap">
-                        <table class="bom-tbl">
-                          <thead>
-                            <tr>
-                              <th class="num">#</th>
-                              <th>القطعة الإلكترونية</th>
-                              <th>الفئة</th>
-                              <th class="num">السعر (₪)</th>
-                              <th class="num">الكمية</th>
-                              <th class="num">المجموع (₪)</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {visibleBom.map((item) => (
-                              <tr key={item.id}>
-                                <td class="num">{item.id}</td>
-                                <td class="en">{item.name}</td>
-                                <td>{item.categoryLabel}</td>
-                                <td class="num">{item.unitPrice}</td>
-                                <td class="num">{item.qty}</td>
-                                <td class="num"><strong>{item.total}</strong></td>
+                    <div class="bom-pills">
+                      <span class="stat-pill red">
+                        القطع المطلوبة: <b class="ltr">{BOM_TOTAL_ILS.toLocaleString('en-US')} ₪</b>
+                      </span>
+                      <span class="stat-pill"><b>28</b> بنداً مرصوداً</span>
+                      <span class="stat-pill"><b>3 طلاب</b> بالصف الثامن</span>
+                      <span class="stat-pill">التسليم: <b>فبراير – مارس 2027</b></span>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="bom-toggle-btn"
+                      aria-expanded={bomOpen}
+                      onClick={() => setBomOpen((o) => !o)}
+                    >
+                      <span>
+                        {bomOpen
+                          ? 'إخفاء كشف القطع الإلكترونية'
+                          : `عرض كشف القطع بالأسعار الفعلية في غزة (28 بنداً · ${BOM_TOTAL_ILS.toLocaleString('en-US')} ₪)`}
+                      </span>
+                      <span class="bom-chev" aria-hidden="true">▾</span>
+                    </button>
+
+                    {bomOpen && (
+                      <div class="bom-drawer">
+                        <div class="filter-pills" style="margin-bottom:12px">
+                          {(
+                            [
+                              ['all', 'الكل (28)'],
+                              ['controllers', 'متحكمات ومعالجات'],
+                              ['sensors', 'حساسات واتصال'],
+                              ['actuators', 'محركات وعرض'],
+                              ['lab', 'قياس ومختبر'],
+                            ] as const
+                          ).map(([k, lbl]) => (
+                            <button
+                              key={k}
+                              type="button"
+                              class={`fpill ${bomCat === k ? 'on' : ''}`}
+                              onClick={() => setBomCat(k)}
+                            >
+                              {lbl}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div class="bom-wrap">
+                          <table class="bom-tbl">
+                            <thead>
+                              <tr>
+                                <th class="num">#</th>
+                                <th>القطعة الإلكترونية</th>
+                                <th>الفئة</th>
+                                <th class="num">السعر (₪)</th>
+                                <th class="num">الكمية</th>
+                                <th class="num">المجموع (₪)</th>
                               </tr>
-                            ))}
-                          </tbody>
-                          <tfoot>
-                            <tr>
-                              <td colSpan={5}>
-                                {bomCat === 'all' && !q
-                                  ? 'إجمالي القطع الإلكترونية بالأسعار الفعلية في غزة'
-                                  : `مجموع البنود المعروضة (${visibleBom.length} بنداً)`}
-                              </td>
-                              <td class="num">
-                                <span class="ltr">{visibleBomTotal.toLocaleString('en-US')} ₪</span>
-                              </td>
-                            </tr>
-                          </tfoot>
-                        </table>
+                            </thead>
+                            <tbody>
+                              {visibleBom.map((item) => (
+                                <tr key={item.id}>
+                                  <td class="num">{item.id}</td>
+                                  <td class="en">{item.name}</td>
+                                  <td>{item.categoryLabel}</td>
+                                  <td class="num">{item.unitPrice}</td>
+                                  <td class="num">{item.qty}</td>
+                                  <td class="num"><strong>{item.total}</strong></td>
+                                </tr>
+                              ))}
+                            </tbody>
+                            <tfoot>
+                              <tr>
+                                <td colSpan={5}>
+                                  {bomCat === 'all' && !q
+                                    ? 'إجمالي القطع الإلكترونية بالأسعار الفعلية في غزة'
+                                    : `مجموع البنود المعروضة (${visibleBom.length} بنداً)`}
+                                </td>
+                                <td class="num">
+                                  <span class="ltr">{visibleBomTotal.toLocaleString('en-US')} ₪</span>
+                                </td>
+                              </tr>
+                            </tfoot>
+                          </table>
+                        </div>
+                        <p class="bom-note">
+                          * يشمل الدعم المطلوب إلى جانب القطع أعلاه تكاليف التشغيل واللقاءات الأسبوعية حتى التسليم النهائي.
+                        </p>
                       </div>
-
-                      <p class="bom-note">
-                        * يشمل الدعم المطلوب إلى جانب القطع أعلاه تغطية تكاليف التشغيل واللقاءات الأسبوعية حتى التسليم النهائي بين فبراير ومارس 2027. للتواصل بخصوص رعاية الفريق: عبر واتساب أو البريد أدناه.
-                      </p>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </section>
 
-              {/* 06 · CONTACT & OFFICIAL VERIFICATION */}
-              <section id="contact" class="chapter">
+              {/* 05 · OFFICIAL SOURCES & CONTACT (Exact prof_5.png hairline rows + stitched callout) */}
+              <section id="sources" class="chapter">
                 <div class="chapter-head">
-                  <span class="chapter-num ltr">06</span>
-                  <h2>التواصل والتحقق</h2>
+                  <span class="chapter-num ltr">05</span>
+                  <h2>المصادر والتواصل</h2>
                 </div>
                 <p class="chapter-sub">
-                  للتعاون الهندسي أو الاستفسار أو دعم مبادرات التدريب الطلابي في غزة.
+                  الحسابات الرسمية والمنصات الحية للتحقق والتواصل المباشر.
                 </p>
 
-                <div class="links-grid">
-                  <a class="link-card" href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer">
+                <ul class="ref-list">
+                  {REFERENCE_ROWS.map((row) => (
+                    <li key={row.domain}>
+                      {row.copyValue ? (
+                        <button
+                          type="button"
+                          class="ref-row"
+                          onClick={() => copyText('email', row.copyValue!)}
+                        >
+                          <span class="ref-domain">{row.domain}</span>
+                          <span>
+                            <span class="ref-title">
+                              {copied === 'email' ? 'تم نسخ البريد الإلكتروني بنجاح ✓' : row.title}
+                            </span>
+                            <span class="ref-url ltr">{row.displayUrl}</span>
+                          </span>
+                          <span class="ref-arrow" aria-hidden="true">
+                            {copied === 'email' ? (
+                              '✓'
+                            ) : (
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 17L7 7" />
+                                <path d="M7 16V7h9" />
+                              </svg>
+                            )}
+                          </span>
+                        </button>
+                      ) : (
+                        <a class="ref-row" href={row.href} target="_blank" rel="noreferrer">
+                          <span class="ref-domain">{row.domain}</span>
+                          <span>
+                            <span class="ref-title">{row.title}</span>
+                            <span class="ref-url ltr">{row.displayUrl}</span>
+                          </span>
+                          <span class="ref-arrow" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M17 17L7 7" />
+                              <path d="M7 16V7h9" />
+                            </svg>
+                          </span>
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="stitched-card">
+                  <div class="stitched-inner callout-flex">
                     <div>
-                      <small>واتساب مباشر</small>
-                      <strong class="ltr">{SITE.contact.whatsappDisplay}</strong>
+                      <h3>تعاون هندسي أو دعم لفريق غزة؟</h3>
+                      <p>
+                        صف المشروع أو الفكرة والجدول الزمني عبر واتساب أو البريد الإلكتروني، وسأرد بخطوات واضحة ومباشرة.
+                      </p>
                     </div>
-                    <span class="link-arr">←</span>
-                  </a>
-                  <button
-                    type="button"
-                    class="link-card"
-                    onClick={() => copyText('email', SITE.contact.email)}
-                  >
-                    <div>
-                      <small>{copied === 'email' ? 'تم نسخ البريد ✓' : 'البريد الإلكتروني (اضغط للنسخ)'}</small>
-                      <strong class="ltr">{SITE.contact.email}</strong>
-                    </div>
-                    <span class="link-arr">{copied === 'email' ? '✓' : '←'}</span>
-                  </button>
-                  <a class="link-card" href={SITE.contact.linkedinUrl} target="_blank" rel="noreferrer">
-                    <div>
-                      <small>ملف لينكدإن الرسمي</small>
-                      <strong class="ltr">{SITE.contact.linkedinDisplay}</strong>
-                    </div>
-                    <span class="link-arr">←</span>
-                  </a>
-                  <a class="link-card" href={SITE.contact.githubUrl} target="_blank" rel="noreferrer">
-                    <div>
-                      <small>المستودعات البرمجية — GitHub</small>
-                      <strong class="ltr">{SITE.contact.githubDisplay}</strong>
-                    </div>
-                    <span class="link-arr">←</span>
-                  </a>
-                  <a class="link-card" href={SITE.contact.facebookUrl} target="_blank" rel="noreferrer">
-                    <div>
-                      <small>صفحة فيسبوك الرسمية</small>
-                      <strong class="ltr">{SITE.contact.facebookDisplay}</strong>
-                    </div>
-                    <span class="link-arr">←</span>
-                  </a>
-                  <a class="link-card" href={`mailto:${SITE.contact.email}`}>
-                    <div>
-                      <small>إرسال رسالة بريدية</small>
-                      <strong>فتح تطبيق البريد مباشرة</strong>
-                    </div>
-                    <span class="link-arr">←</span>
-                  </a>
+                    <a
+                      href={SITE.contact.whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      class="pill-white"
+                    >
+                      <span>تواصل عبر واتساب</span>
+                    </a>
+                  </div>
                 </div>
               </section>
             </div>
 
-            {/* STICKY "ON THIS PAGE" VERTICAL TIMELINE SIDEBAR */}
+            {/* STICKY "في هذه الصفحة" VERTICAL TIMELINE SIDEBAR */}
             <aside class="toc-aside" aria-label="في هذه الصفحة">
               <div class="toc-label">في هذه الصفحة</div>
               <ul class="toc-list">
@@ -775,6 +724,12 @@ export function App() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href="#projects" class={activeSec === 'projects' ? 'active' : ''}>
+                    <span class="toc-num ltr">06</span>
+                    <span>دليل المشاريع</span>
+                  </a>
+                </li>
               </ul>
 
               <div class="toc-box">
@@ -783,16 +738,12 @@ export function App() {
                   class="toc-share-btn"
                   onClick={() => copyText('site', window.location.href)}
                 >
-                  <span>{copied === 'site' ? 'تم نسخ رابط الموقع ✓' : 'مشاركة رابط الموقع'}</span>
+                  <span>{copied === 'site' ? 'تم نسخ رابط الموقع ✓' : 'مشاركة رابط الأرشيف'}</span>
                 </button>
                 <p>
-                  للتعاون التقني أو دعم فريق طلاب غزة، تواصل مباشرة عبر{' '}
+                  المصدر الأول الموثّق لمنشورات وأعمال أنس الأشقر. للتواصل السريع:{' '}
                   <a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="red-link">
                     واتساب
-                  </a>{' '}
-                  أو{' '}
-                  <a href={`mailto:${SITE.contact.email}`} class="red-link">
-                    البريد
                   </a>
                   .
                 </p>
@@ -806,6 +757,49 @@ export function App() {
             </aside>
           </div>
         </div>
+
+        {/* FULL-BLEED DARK KEFFIYEH PROJECTS BAND (Exact fop/05_scroll.png) */}
+        <section id="projects" class="projects-band">
+          <div class="wrap projects-band-in">
+            <div class="band-head">
+              <div>
+                <div class="band-kicker">
+                  <MiniStar size={13} />
+                  <span>فهرس الأعمال التقنية والنماذج</span>
+                </div>
+                <h2 class="band-title">
+                  مشاريع متعددة، <em>أثر واحد.</em>
+                </h2>
+              </div>
+              <p class="band-sub">
+                اضغط على أي مشروع لاستعراض المعمارية والتقنيات وروابط GitHub والمنصات الحية.
+              </p>
+            </div>
+
+            <ul class="proj-grid">
+              {visibleProjects.map((proj) => (
+                <li key={proj.id}>
+                  <button
+                    type="button"
+                    class="proj-tile"
+                    onClick={() => setActiveProject(proj)}
+                  >
+                    <span class="proj-stitch" aria-hidden="true" />
+                    <span class="proj-icon">
+                      <ProjectIcon name={proj.icon} />
+                    </span>
+                    <span class="proj-copy">
+                      <h3>{proj.title}</h3>
+                      <p>{proj.summary}</p>
+                    </span>
+                    <span class="proj-num ltr">{proj.num}</span>
+                    <span class="proj-go" aria-hidden="true">←</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
       </main>
 
       {/* HORIZONTAL KEFFIYEH + ANIMATED OLIVE FOOTER DIVIDER */}
@@ -823,21 +817,21 @@ export function App() {
                 {SITE.firstName} <em>{SITE.lastName}</em>
               </div>
               <p class="footer-bio">
-                طالب هندسة أنظمة حاسوب بجامعة الأزهر – غزة، مطوّر أنظمة ويب وذكاء اصطناعي وخرائط جغرافية، ومدرّب روبوت للناشئة منذ 2014.
+                الموقع الشخصي والأرشيف الموثّق لأنس يوسف الأشقر — هندسة أنظمة حاسوب بجامعة الأزهر – غزة، مطوّر أنظمة ويب وذكاء اصطناعي وGIS، ومدرّب روبوت منذ 2014.
               </p>
             </div>
             <div class="footer-col">
-              <h4>أقسام الموقع</h4>
+              <h4>أقسام الأرشيف</h4>
               <ul>
-                <li><a href="#story">السيرة والمسيرة</a></li>
-                <li><a href="#projects">المشاريع والأنظمة ({PROJECTS.length})</a></li>
-                <li><a href="#milestones">محطات وجوائز (2014–2026)</a></li>
-                <li><a href="#gallery">بالصور والشهادات</a></li>
+                <li><a href="#story">السيرة</a></li>
+                <li><a href="#archive">سجل المنشورات والمحطات</a></li>
+                <li><a href="#legacy">ركائز الأثر</a></li>
                 <li><a href="#initiative">فريق تحدي علوم المستقبل</a></li>
+                <li><a href="#projects">دليل المشاريع ({PROJECTS.length})</a></li>
               </ul>
             </div>
             <div class="footer-col">
-              <h4>التواصل والتحقق</h4>
+              <h4>التحقق والتواصل</h4>
               <ul>
                 <li><a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="ltr">{SITE.contact.whatsappDisplay}</a></li>
                 <li><a href={`mailto:${SITE.contact.email}`} class="ltr">{SITE.contact.email}</a></li>
@@ -894,14 +888,14 @@ export function App() {
         </div>
       )}
 
-      {/* Archival Photo Lightbox with Keyboard & Prev/Next Navigation */}
+      {/* Archival Photo + Verbatim Post Lightbox */}
       {lightboxState && currentLb && (
         <div class="lightbox" role="dialog" aria-modal="true" onClick={() => setLightboxState(null)}>
           <div class="lightbox-box" onClick={(e) => e.stopPropagation()}>
             <div class="lightbox-head">
               <span class="lightbox-meta-pill">
                 <MiniStar size={13} />
-                <span>{currentLb.badge || 'توثيق'}</span>
+                <span>{currentLb.badge || 'أرشيف موثّق'}</span>
                 {lightboxState.items.length > 1 && (
                   <span class="ltr" style="color:var(--ink-3);font-weight:600">
                     ({lightboxState.index + 1} / {lightboxState.items.length})
