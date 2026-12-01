@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
+import { useState, useMemo, useEffect } from 'preact/hooks';
 import {
   SITE,
   STORY_POLAROIDS,
@@ -8,7 +8,7 @@ import {
   REFERENCE_ROWS,
   BOM_ITEMS,
   BOM_TOTAL_ILS,
-  type ArchiveCategory,
+  type EraFilter,
   type ProjectItem,
 } from './data/profile';
 import {
@@ -22,7 +22,7 @@ import {
 
 const TOC = [
   { id: 'story', num: '01', label: 'السيرة' },
-  { id: 'archive', num: '02', label: 'سجل المنشورات' },
+  { id: 'archive', num: '02', label: 'المحطات والشهادات' },
   { id: 'legacy', num: '03', label: 'ركائز الأثر' },
   { id: 'initiative', num: '04', label: 'فريق غزة 2027' },
   { id: 'sources', num: '05', label: 'المصادر والتواصل' },
@@ -36,8 +36,8 @@ interface LightboxEntry {
 }
 
 export function App() {
-  const [search, setSearch] = useState('');
-  const [archCat, setArchCat] = useState<'all' | ArchiveCategory>('all');
+  const [eraFilter, setEraFilter] = useState<EraFilter>('featured');
+  const [expandedPosts, setExpandedPosts] = useState<Record<string, boolean>>({});
   const [bomOpen, setBomOpen] = useState(false);
   const [bomCat, setBomCat] = useState<'all' | 'controllers' | 'sensors' | 'actuators' | 'lab'>('all');
   const [activeSec, setActiveSec] = useState('story');
@@ -45,9 +45,6 @@ export function App() {
   const [copied, setCopied] = useState<'site' | 'email' | null>(null);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [lightboxState, setLightboxState] = useState<{ items: LightboxEntry[]; index: number } | null>(null);
-
-  const searchRef = useRef<HTMLInputElement>(null);
-  const q = search.trim().toLowerCase();
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -76,14 +73,9 @@ export function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !lightboxState && !activeProject) {
-        e.preventDefault();
-        searchRef.current?.focus();
-      } else if (e.key === 'Escape') {
+      if (e.key === 'Escape') {
         if (lightboxState) setLightboxState(null);
         else if (activeProject) setActiveProject(null);
-        else if (document.activeElement === searchRef.current) searchRef.current?.blur();
       } else if (lightboxState && lightboxState.items.length > 1) {
         if (e.key === 'ArrowLeft') {
           setLightboxState((s) => (s ? { ...s, index: (s.index + 1) % s.items.length } : null));
@@ -96,58 +88,21 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [lightboxState, activeProject]);
 
-  const visibleArchive = useMemo(
-    () =>
-      ARCHIVE_POSTS.filter((p) => {
-        const catOk = archCat === 'all' || p.category === archCat;
-        const qOk =
-          !q ||
-          p.title.toLowerCase().includes(q) ||
-          p.excerpt.toLowerCase().includes(q) ||
-          (p.fullText?.toLowerCase().includes(q) ?? false) ||
-          p.date.toLowerCase().includes(q);
-        return catOk && qOk;
-      }),
-    [archCat, q]
-  );
-
-  const visibleProjects = useMemo(
-    () =>
-      !q
-        ? PROJECTS
-        : PROJECTS.filter(
-            (p) =>
-              p.title.toLowerCase().includes(q) ||
-              p.summary.toLowerCase().includes(q) ||
-              p.details.toLowerCase().includes(q) ||
-              p.stack.some((s) => s.toLowerCase().includes(q))
-          ),
-    [q]
-  );
+  const visibleArchive = useMemo(() => {
+    if (eraFilter === 'all') return ARCHIVE_POSTS;
+    if (eraFilter === 'featured') return ARCHIVE_POSTS.filter((p) => p.featured);
+    return ARCHIVE_POSTS.filter((p) => p.era === eraFilter);
+  }, [eraFilter]);
 
   const visibleBom = useMemo(
-    () =>
-      BOM_ITEMS.filter((item) => {
-        const catOk = bomCat === 'all' || item.category === bomCat;
-        const qOk = !q || item.name.toLowerCase().includes(q) || item.categoryLabel.includes(q);
-        return catOk && qOk;
-      }),
-    [bomCat, q]
+    () => BOM_ITEMS.filter((item) => bomCat === 'all' || item.category === bomCat),
+    [bomCat]
   );
 
   const visibleBomTotal = useMemo(() => visibleBom.reduce((s, i) => s + i.total, 0), [visibleBom]);
 
-  const onSearchSubmit = (e: Event) => {
-    e.preventDefault();
-    if (!q) return;
-    if (visibleArchive.length > 0 && visibleArchive.length < ARCHIVE_POSTS.length) {
-      document.querySelector('#archive')?.scrollIntoView({ behavior: 'smooth' });
-    } else if (visibleProjects.length > 0 && visibleProjects.length < PROJECTS.length) {
-      document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
-    } else if (visibleBom.length > 0 && visibleBom.length < BOM_ITEMS.length) {
-      setBomOpen(true);
-      document.querySelector('#initiative')?.scrollIntoView({ behavior: 'smooth' });
-    }
+  const togglePostExpand = (id: string) => {
+    setExpandedPosts((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const copyText = (kind: 'site' | 'email', text: string) => {
@@ -169,16 +124,15 @@ export function App() {
           </div>
           <nav class="topbar-links" aria-label="روابط سريعة">
             <a href="#story">السيرة</a>
-            <a href="#archive">المنشورات</a>
+            <a href="#archive">المحطات</a>
             <a href="#legacy">ركائز الأثر</a>
             <a href="#initiative">فريق غزة 2027</a>
             <a href="#projects">المشاريع</a>
-            <a href="#sources">تواصل</a>
           </nav>
         </div>
       </div>
 
-      {/* Main Sticky Header + Top 3px Crimson Reading Bar */}
+      {/* Main Sticky Header — Clean, No Search, Exact facesofpalestine CTA */}
       <header class="site-header">
         <div class="scroll-progress" style={{ transform: `scaleX(${scrollPct})` }} aria-hidden="true" />
         <div class="wrap header-main">
@@ -187,43 +141,23 @@ export function App() {
             <em>{SITE.lastName}</em>
           </a>
 
-          <form class="search-pill" onSubmit={onSearchSubmit}>
-            <input
-              ref={searchRef}
-              type="search"
-              placeholder="ابحث في المنشورات والمشاريع (مثل سيداري، النيزك، WaterSync، صفوة)..."
-              value={search}
-              onInput={(e) => setSearch((e.target as HTMLInputElement).value)}
-              aria-label="ابحث في الأرشيف"
-            />
-            {search ? (
-              <button type="button" class="search-clear" onClick={() => setSearch('')} aria-label="مسح البحث">
-                ✕
-              </button>
-            ) : (
-              <span class="search-kbd" aria-hidden="true">/</span>
-            )}
-            <button type="submit" class="search-go" aria-label="بحث">←</button>
-          </form>
-
-          <a href="#sources" class="cta-crimson">
-            <span>تواصل معي</span>
-          </a>
-        </div>
-
-        <div class="paths-bar">
-          <div class="wrap paths-bar-in">
-            <a href="#top" class="all-link">⊞ كل الأقسام</a>
-            <span class="sep-dia" aria-hidden="true">◆</span>
+          <nav class="header-nav" aria-label="التنقل الرئيسي">
             {TOC.map((t) => (
               <a key={t.id} href={`#${t.id}`} class={activeSec === t.id ? 'on' : ''}>
                 {t.label}
               </a>
             ))}
             <a href="#projects" class={activeSec === 'projects' ? 'on' : ''}>
-              دليل المشاريع ({PROJECTS.length})
+              دليل المشاريع
             </a>
-          </div>
+          </nav>
+
+          <a href="#sources" class="cta-crimson">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>تواصل معي</span>
+          </a>
         </div>
       </header>
 
@@ -288,7 +222,7 @@ export function App() {
                   <span class="arr-down" aria-hidden="true">↓</span>
                 </a>
                 <a href="#archive" class="pill-black">
-                  <span>سجل المنشورات ({ARCHIVE_POSTS.length})</span>
+                  <span>المحطات والشهادات ({ARCHIVE_POSTS.length})</span>
                 </a>
                 <a href="#projects" class="pill-white">
                   <StarButtonIcon />
@@ -314,15 +248,6 @@ export function App() {
         <div class="editorial-layout">
           <div class="wrap editorial-grid">
             <div>
-              {q && (
-                <div class="search-banner">
-                  <span>
-                    نتائج البحث عن <strong>«{search}»</strong>: {visibleArchive.length} منشور · {visibleProjects.length} مشروع
-                  </span>
-                  <button type="button" onClick={() => setSearch('')}>إظهار الكل</button>
-                </div>
-              )}
-
               {/* 01 · STORY + 3 DISTINCT POLAROIDS */}
               <section id="story" class="chapter">
                 <div class="chapter-head">
@@ -338,7 +263,7 @@ export function App() {
                   <p>{SITE.storyParagraphs[1]}</p>
                 </div>
 
-                <div class="in-pictures-lbl">بالصور · من الأرشيف</div>
+                <div class="in-pictures-lbl">بالصور · محطات شخصية</div>
                 <div class="polaroid-strip">
                   {STORY_POLAROIDS.map((shot, idx) => (
                     <button
@@ -366,31 +291,32 @@ export function App() {
                 </div>
               </section>
 
-              {/* 02 · UNIFIED VERBATIM POSTS & MILESTONES ARCHIVE (2014–2026) */}
+              {/* 02 · SEPARATED MILESTONES & CERTIFICATES WITH SMART PROGRESSIVE DISCLOSURE */}
               <section id="archive" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">02</span>
-                  <h2>سجل المنشورات والمحطات</h2>
+                  <h2>المحطات والشهادات (2014–2026)</h2>
                 </div>
                 <p class="chapter-sub">
-                  الأرشيف الموثّق مباشرة من منشوراتي وصوري على فيسبوك ولينكدإن (2014–2026) — اضغط على أي صورة للتكبير وقراءة النص الكامل.
+                  كل محطة مفصولة بتفاصيلها ومنشوراتها وشهاداتها الرسمية — تصفّح الأبرز أو انتقل لأي سنة أو افتح السجل كاملاً.
                 </p>
 
                 <div class="filter-pills">
                   {(
                     [
-                      ['all', `الكل (${ARCHIVE_POSTS.length})`],
-                      ['awards', 'جوائز عربية وعالمية'],
-                      ['field', 'مشاريع وميدان'],
-                      ['mentoring', 'تدريب وإشراف'],
-                      ['education', 'تعليم وقرآن'],
+                      ['featured', 'الأبرز (7)'],
+                      ['2026', '2026'],
+                      ['2023-2025', '2023 – 2025'],
+                      ['2021-2022', '2021 – 2022'],
+                      ['2014-2019', '2014 – 2019'],
+                      ['all', `عرض الكل (${ARCHIVE_POSTS.length})`],
                     ] as const
                   ).map(([k, lbl]) => (
                     <button
                       key={k}
                       type="button"
-                      class={`fpill ${archCat === k ? 'on' : ''}`}
-                      onClick={() => setArchCat(k)}
+                      class={`fpill ${eraFilter === k ? 'on' : ''}`}
+                      onClick={() => setEraFilter(k)}
                     >
                       {lbl}
                     </button>
@@ -398,52 +324,94 @@ export function App() {
                 </div>
 
                 <ol class="timeline">
-                  {visibleArchive.map((post) => (
-                    <li class="tl-item" key={post.id}>
-                      <div class="tl-node" aria-hidden="true">×</div>
-                      <div class="tl-body">
-                        <div class="tl-meta">
-                          <span class="tl-year">{post.date}</span>
-                          <span class="tl-source">{post.source}</span>
-                          <span class="tl-cat">{post.categoryLabel}</span>
-                        </div>
-                        <h3>{post.title}</h3>
-                        <p>{post.excerpt}</p>
+                  {visibleArchive.map((post) => {
+                    const isOpen = !!expandedPosts[post.id];
+                    const photos = post.photos || [];
+                    const previewPhotos = photos.slice(0, 2);
+                    const hiddenCount = photos.length - previewPhotos.length;
 
-                        {post.photos && post.photos.length > 0 && (
-                          <div class="post-photos">
-                            {post.photos.map((ph, idx) => (
+                    return (
+                      <li class="tl-item" key={post.id}>
+                        <div class="tl-node" aria-hidden="true">×</div>
+                        <div class="tl-body">
+                          <div class="tl-meta">
+                            <span class="tl-year">{post.date}</span>
+                            <span class="tl-source">{post.source}</span>
+                            <span class="tl-cat">{post.categoryLabel}</span>
+                          </div>
+                          <h3>{post.title}</h3>
+                          <p>{post.excerpt}</p>
+
+                          {post.fullText && (
+                            <>
+                              {isOpen && <div class="post-full-text">{post.fullText}</div>}
                               <button
                                 type="button"
-                                class="post-thumb"
-                                key={ph.src}
-                                onClick={() =>
-                                  setLightboxState({
-                                    items: post.photos!.map((item) => ({
-                                      src: item.src,
-                                      title: post.title,
-                                      caption: item.caption + (post.fullText ? `\n\n${post.fullText}` : ''),
-                                      badge: `${post.source} · ${post.date}`,
-                                    })),
-                                    index: idx,
-                                  })
-                                }
+                                class="post-more-btn"
+                                onClick={() => togglePostExpand(post.id)}
                               >
-                                <img
-                                  src={ph.src}
-                                  alt={ph.alt}
-                                  style={ph.pos ? { objectPosition: ph.pos } : undefined}
-                                  loading="lazy"
-                                />
-                                <span class="post-thumb-zoom">تكبير</span>
+                                {isOpen ? 'إخفاء التكملة ▴' : 'قراءة النص كاملاً ▾'}
                               </button>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </li>
-                  ))}
+                            </>
+                          )}
+
+                          {previewPhotos.length > 0 && (
+                            <div class="post-photos">
+                              {previewPhotos.map((ph, idx) => {
+                                const showMoreBadge = idx === previewPhotos.length - 1 && hiddenCount > 0;
+                                return (
+                                  <button
+                                    type="button"
+                                    class="post-thumb"
+                                    key={ph.src}
+                                    onClick={() =>
+                                      setLightboxState({
+                                        items: photos.map((item) => ({
+                                          src: item.src,
+                                          title: post.title,
+                                          caption: item.caption + (post.fullText ? `\n\n${post.fullText}` : ''),
+                                          badge: `${post.source} · ${post.date}`,
+                                        })),
+                                        index: idx,
+                                      })
+                                    }
+                                  >
+                                    <img
+                                      src={ph.src}
+                                      alt={ph.alt}
+                                      style={ph.pos ? { objectPosition: ph.pos } : undefined}
+                                      loading="lazy"
+                                    />
+                                    {showMoreBadge ? (
+                                      <span class="post-thumb-more">
+                                        {hiddenCount === 1 ? '+1 صورة' : `+${hiddenCount} صور`}
+                                      </span>
+                                    ) : (
+                                      <span class="post-thumb-zoom">عرض</span>
+                                    )}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ol>
+
+                {eraFilter === 'featured' && (
+                  <div class="archive-expand-bar">
+                    <button
+                      type="button"
+                      class="pill-white"
+                      onClick={() => setEraFilter('all')}
+                    >
+                      <StarButtonIcon />
+                      <span>عرض كل المحطات والشهادات ({ARCHIVE_POSTS.length} محطة)</span>
+                    </button>
+                  </div>
+                )}
               </section>
 
               {/* 03 · LEGACY PILLARS (Exact prof_3.png numbered cream cards) */}
@@ -467,7 +435,7 @@ export function App() {
                 </div>
               </section>
 
-              {/* 04 · CURRENT INITIATIVE — DOUBLE-STITCHED CREAM CARD (Exact prof_4.png) */}
+              {/* 04 · CURRENT INITIATIVE — DOUBLE-STITCHED CREAM CARD */}
               <section id="initiative" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">04</span>
@@ -615,7 +583,7 @@ export function App() {
                             <tfoot>
                               <tr>
                                 <td colSpan={5}>
-                                  {bomCat === 'all' && !q
+                                  {bomCat === 'all'
                                     ? 'إجمالي القطع الإلكترونية بالأسعار الفعلية في غزة'
                                     : `مجموع البنود المعروضة (${visibleBom.length} بنداً)`}
                                 </td>
@@ -635,7 +603,7 @@ export function App() {
                 </div>
               </section>
 
-              {/* 05 · OFFICIAL SOURCES & CONTACT (Exact prof_5.png hairline rows + stitched callout) */}
+              {/* 05 · OFFICIAL SOURCES & CONTACT */}
               <section id="sources" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">05</span>
@@ -712,7 +680,7 @@ export function App() {
               </section>
             </div>
 
-            {/* STICKY "في هذه الصفحة" VERTICAL TIMELINE SIDEBAR */}
+            {/* STICKY "في هذه الصفحة" VERTICAL TIMELINE SIDEBAR (Natural tone, NO print button) */}
             <aside class="toc-aside" aria-label="في هذه الصفحة">
               <div class="toc-label">في هذه الصفحة</div>
               <ul class="toc-list">
@@ -738,20 +706,26 @@ export function App() {
                   class="toc-share-btn"
                   onClick={() => copyText('site', window.location.href)}
                 >
-                  <span>{copied === 'site' ? 'تم نسخ رابط الموقع ✓' : 'مشاركة رابط الأرشيف'}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                    <polyline points="16 6 12 2 8 6" />
+                    <line x1="12" y1="2" x2="12" y2="15" />
+                  </svg>
+                  <span>{copied === 'site' ? 'تم نسخ الرابط ✓' : 'مشاركة الصفحة'}</span>
                 </button>
                 <p>
-                  المصدر الأول الموثّق لمنشورات وأعمال أنس الأشقر. للتواصل السريع:{' '}
+                  لأي استفسار أو تعاون، يمكنك التواصل معي مباشرة عبر{' '}
                   <a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="red-link">
                     واتساب
+                  </a>{' '}
+                  أو{' '}
+                  <a href={`mailto:${SITE.contact.email}`} class="red-link">
+                    البريد
                   </a>
                   .
                 </p>
                 <div class="toc-updated">
-                  <span>ديسمبر 2026</span>
-                  <button type="button" class="red-link" onClick={() => window.print()}>
-                    طباعة
-                  </button>
+                  <span>آخر تحديث: ديسمبر 2026</span>
                 </div>
               </div>
             </aside>
@@ -777,7 +751,7 @@ export function App() {
             </div>
 
             <ul class="proj-grid">
-              {visibleProjects.map((proj) => (
+              {PROJECTS.map((proj) => (
                 <li key={proj.id}>
                   <button
                     type="button"
@@ -817,14 +791,14 @@ export function App() {
                 {SITE.firstName} <em>{SITE.lastName}</em>
               </div>
               <p class="footer-bio">
-                الموقع الشخصي والأرشيف الموثّق لأنس يوسف الأشقر — هندسة أنظمة حاسوب بجامعة الأزهر – غزة، مطوّر أنظمة ويب وذكاء اصطناعي وGIS، ومدرّب روبوت منذ 2014.
+                طالب هندسة أنظمة حاسوب بجامعة الأزهر – غزة، مطوّر أنظمة ويب وذكاء اصطناعي وخرائط جغرافية، ومدرّب روبوت منذ 2014.
               </p>
             </div>
             <div class="footer-col">
-              <h4>أقسام الأرشيف</h4>
+              <h4>أقسام الموقع</h4>
               <ul>
                 <li><a href="#story">السيرة</a></li>
-                <li><a href="#archive">سجل المنشورات والمحطات</a></li>
+                <li><a href="#archive">المحطات والشهادات ({ARCHIVE_POSTS.length})</a></li>
                 <li><a href="#legacy">ركائز الأثر</a></li>
                 <li><a href="#initiative">فريق تحدي علوم المستقبل</a></li>
                 <li><a href="#projects">دليل المشاريع ({PROJECTS.length})</a></li>
@@ -846,7 +820,7 @@ export function App() {
 
           <div class="footer-bottom">
             <span>© 2026 {SITE.fullName} · غزة، فلسطين</span>
-            <a href="#top" class="no-print">العودة للأعلى ↑</a>
+            <a href="#top">العودة للأعلى ↑</a>
           </div>
         </div>
       </footer>
@@ -888,14 +862,14 @@ export function App() {
         </div>
       )}
 
-      {/* Archival Photo + Verbatim Post Lightbox */}
+      {/* Archival Photo + Certificate Lightbox */}
       {lightboxState && currentLb && (
         <div class="lightbox" role="dialog" aria-modal="true" onClick={() => setLightboxState(null)}>
           <div class="lightbox-box" onClick={(e) => e.stopPropagation()}>
             <div class="lightbox-head">
               <span class="lightbox-meta-pill">
                 <MiniStar size={13} />
-                <span>{currentLb.badge || 'أرشيف موثّق'}</span>
+                <span>{currentLb.badge || 'وثيقة'}</span>
                 {lightboxState.items.length > 1 && (
                   <span class="ltr" style="color:var(--ink-3);font-weight:600">
                     ({lightboxState.index + 1} / {lightboxState.items.length})
