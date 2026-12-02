@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'preact/hooks';
+import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
 import {
   SITE,
   STORY_POLAROIDS,
@@ -15,7 +15,6 @@ import {
   ArchTatreezFrame,
   ArchCrossHalo,
   MiniStar,
-  StarButtonIcon,
   CpuEmblem,
   ProjectIcon,
 } from './components/Motifs';
@@ -41,10 +40,12 @@ export function App() {
   const [bomOpen, setBomOpen] = useState(false);
   const [bomCat, setBomCat] = useState<'all' | 'controllers' | 'sensors' | 'actuators' | 'lab'>('all');
   const [activeSec, setActiveSec] = useState('story');
-  const [scrollPct, setScrollPct] = useState(0);
   const [copied, setCopied] = useState<'site' | 'email' | null>(null);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [lightboxState, setLightboxState] = useState<{ items: LightboxEntry[]; index: number } | null>(null);
+
+  // Direct DOM ref for reading progress bar -> ZERO React re-renders during scroll!
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -59,15 +60,24 @@ export function App() {
       if (el) obs.observe(el);
     });
 
-    const onScroll = () => {
+    let raf = 0;
+    const updateProgress = () => {
+      raf = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollPct(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${pct})`;
+      }
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       obs.disconnect();
       window.removeEventListener('scroll', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -132,9 +142,9 @@ export function App() {
         </div>
       </div>
 
-      {/* Main Sticky Header — Clean, No Search, Exact facesofpalestine CTA */}
+      {/* Main Sticky Header — Opaque 60fps, Smooth Tab Underlines, Rotating '+' CTA */}
       <header class="site-header">
-        <div class="scroll-progress" style={{ transform: `scaleX(${scrollPct})` }} aria-hidden="true" />
+        <div ref={progressRef} class="scroll-progress" aria-hidden="true" />
         <div class="wrap header-main">
           <a href="#top" class="wordmark">
             <span>{SITE.firstName}</span>
@@ -153,8 +163,8 @@ export function App() {
           </nav>
 
           <a href="#sources" class="cta-crimson">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
             </svg>
             <span>تواصل معي</span>
           </a>
@@ -162,7 +172,7 @@ export function App() {
       </header>
 
       <main id="top">
-        {/* PROFILE HERO — Arched Tatreez Portrait + Vertical Keffiyeh Side Drapes */}
+        {/* PROFILE HERO — Exact Symmetrical Tatreez Arch + Clean Uncluttered Actions */}
         <section class="profile-hero">
           <div class="hero-drape right" aria-hidden="true">
             <div class="drape-net" />
@@ -185,7 +195,7 @@ export function App() {
               </div>
             </div>
 
-            <div class="hero-copy">
+            <div>
               <div class="breadcrumb">
                 <span>{SITE.breadcrumb[0]}</span>
                 <span>/</span>
@@ -216,25 +226,24 @@ export function App() {
                 </div>
               </div>
 
+              {/* Clean, restrained action row (Image 6 — no button crowding) */}
               <div class="btn-cluster">
-                <a href="#story" class="pill-red">
-                  <span>اقرأ السيرة</span>
-                  <span class="arr-down" aria-hidden="true">↓</span>
-                </a>
-                <a href="#archive" class="pill-black">
+                <a href="#archive" class="btn-primary">
                   <span>المحطات والشهادات ({ARCHIVE_POSTS.length})</span>
+                  <span aria-hidden="true">↓</span>
                 </a>
-                <a href="#projects" class="pill-white">
-                  <StarButtonIcon />
-                  <span>دليل المشاريع</span>
+                <a href="#projects" class="hero-quiet-link">
+                  <span>دليل المشاريع ({PROJECTS.length})</span>
+                  <span aria-hidden="true">←</span>
                 </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* FULL-WIDTH DARK KEFFIYEH STATEMENT BAND */}
+        {/* FULL-WIDTH DARK KEFFIYEH STATEMENT BAND + INSET TOP/BOTTOM CRIMSON THREADS (Image 5) */}
         <section class="statement-band">
+          <div class="band-thread top" aria-hidden="true" />
           <div class="statement-in">
             <div class="statement-kicker">
               <MiniStar size={15} />
@@ -242,6 +251,7 @@ export function App() {
             </div>
             <blockquote>{SITE.darkStatement}</blockquote>
           </div>
+          <div class="band-thread bot" aria-hidden="true" />
         </section>
 
         {/* TWO-COLUMN EDITORIAL BODY + STICKY "في هذه الصفحة" SIDEBAR */}
@@ -291,7 +301,7 @@ export function App() {
                 </div>
               </section>
 
-              {/* 02 · SEPARATED MILESTONES & CERTIFICATES WITH SMART PROGRESSIVE DISCLOSURE */}
+              {/* 02 · SEPARATED MILESTONES & CERTIFICATES (3 photos + more!) */}
               <section id="archive" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">02</span>
@@ -327,7 +337,8 @@ export function App() {
                   {visibleArchive.map((post) => {
                     const isOpen = !!expandedPosts[post.id];
                     const photos = post.photos || [];
-                    const previewPhotos = photos.slice(0, 2);
+                    // Image 7: Always show up to 3 thumbnails cleanly, then "+N" on the 3rd if 4+!
+                    const previewPhotos = photos.slice(0, 3);
                     const hiddenCount = photos.length - previewPhotos.length;
 
                     return (
@@ -404,17 +415,16 @@ export function App() {
                   <div class="archive-expand-bar">
                     <button
                       type="button"
-                      class="pill-white"
+                      class="btn-outline"
                       onClick={() => setEraFilter('all')}
                     >
-                      <StarButtonIcon />
                       <span>عرض كل المحطات والشهادات ({ARCHIVE_POSTS.length} محطة)</span>
                     </button>
                   </div>
                 )}
               </section>
 
-              {/* 03 · LEGACY PILLARS (Exact prof_3.png numbered cream cards) */}
+              {/* 03 · LEGACY PILLARS — Exact Image 1 Progressive Stitch Bar + Number Tint */}
               <section id="legacy" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">03</span>
@@ -671,7 +681,7 @@ export function App() {
                       href={SITE.contact.whatsappUrl}
                       target="_blank"
                       rel="noreferrer"
-                      class="pill-white"
+                      class="btn-outline"
                     >
                       <span>تواصل عبر واتساب</span>
                     </a>
@@ -680,7 +690,7 @@ export function App() {
               </section>
             </div>
 
-            {/* STICKY "في هذه الصفحة" VERTICAL TIMELINE SIDEBAR (Natural tone, NO print button) */}
+            {/* STICKY "في هذه الصفحة" VERTICAL TIMELINE SIDEBAR */}
             <aside class="toc-aside" aria-label="في هذه الصفحة">
               <div class="toc-label">في هذه الصفحة</div>
               <ul class="toc-list">
@@ -732,8 +742,9 @@ export function App() {
           </div>
         </div>
 
-        {/* FULL-BLEED DARK KEFFIYEH PROJECTS BAND (Exact fop/05_scroll.png) */}
+        {/* FULL-BLEED DARK KEFFIYEH PROJECTS BAND + INSET TOP/BOTTOM CRIMSON THREADS (Image 5) */}
         <section id="projects" class="projects-band">
+          <div class="band-thread top" aria-hidden="true" />
           <div class="wrap projects-band-in">
             <div class="band-head">
               <div>
@@ -758,7 +769,6 @@ export function App() {
                     class="proj-tile"
                     onClick={() => setActiveProject(proj)}
                   >
-                    <span class="proj-stitch" aria-hidden="true" />
                     <span class="proj-icon">
                       <ProjectIcon name={proj.icon} />
                     </span>
@@ -773,10 +783,11 @@ export function App() {
               ))}
             </ul>
           </div>
+          <div class="band-thread bot" aria-hidden="true" />
         </section>
       </main>
 
-      {/* HORIZONTAL KEFFIYEH + ANIMATED OLIVE FOOTER DIVIDER */}
+      {/* HORIZONTAL KEFFIYEH + OLIVE FOOTER DIVIDER */}
       <div class="horiz-keffiyeh" aria-hidden="true">
         <div class="hk-fishnet" />
         <div class="hk-olive" />
@@ -851,8 +862,7 @@ export function App() {
                 href={activeProject.link.url}
                 target="_blank"
                 rel="noreferrer"
-                class="pill-red"
-                style="height:42px;padding:0 20px;font-size:13.5px"
+                class="btn-primary"
               >
                 <span>{activeProject.link.label}</span>
                 <span aria-hidden="true">←</span>
