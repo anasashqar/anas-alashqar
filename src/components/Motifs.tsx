@@ -136,9 +136,9 @@ export function TatreezStar({
       {TATREEZ_STAR_STITCHES.map(([x, y, col], idx) => (
         <path
           key={idx}
-          d={`M${x + 0.18} ${y + 0.18}L${x + 0.82} ${y + 0.82}M${x + 0.82} ${y + 0.18}L${x + 0.18} ${y + 0.82}`}
+          d={`M${x + 0.16} ${y + 0.16}L${x + 0.84} ${y + 0.84}M${x + 0.84} ${y + 0.16}L${x + 0.16} ${y + 0.84}`}
           stroke={STITCH_COLORS[col]}
-          stroke-width="0.28"
+          stroke-width="0.34"
           stroke-linecap="round"
         />
       ))}
