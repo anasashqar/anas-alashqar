@@ -42,18 +42,24 @@ export interface ProjectItem {
   link?: { label: string; url: string };
 }
 
-export interface PolaroidShot {
+export interface JourneyTrack {
+  id: string;
+  meta: string;
+  title: string;
+  desc: string;
+  cta: string;
+  action: { type: 'era'; era: EraFilter } | { type: 'section'; id: string };
+  photos: { src: string; alt: string; pos?: string }[];
+}
+
+export interface GalleryStripItem {
+  id: string;
   src: string;
   title: string;
   caption: string;
-}
-
-export interface ReferenceRow {
-  domain: string;
-  title: string;
-  displayUrl: string;
-  href?: string;
-  copyValue?: string;
+  tag: string;
+  year: string;
+  pos?: string;
 }
 
 export interface BomItem {
@@ -70,10 +76,10 @@ export const SITE = {
   firstName: 'أنس',
   lastName: 'الأشقر',
   fullName: 'أنس يوسف الأشقر',
-  topBarNote: 'أنس يوسف الأشقر · هندسة أنظمة حاسوب بجامعة الأزهر – غزة · مدرّب روبوت منذ 2014',
+  topBarNote: 'أنس يوسف الأشقر · هندسة أنظمة حاسوب بجامعة الأزهر – غزة · مسار STEM والروبوت منذ 2014',
   breadcrumb: ['الملف الشخصي', 'غزة، فلسطين'],
   subtitle:
-    'طالب هندسة أنظمة حاسوب بجامعة الأزهر – غزة، مطوّر أنظمة ويب وذكاء اصطناعي وخرائط جغرافية، ومدرّب روبوت للناشئة منذ 2014.',
+    'طالب هندسة أنظمة حاسوب بجامعة الأزهر – غزة، مطوّر أنظمة ويب وذكاء اصطناعي وخرائط جغرافية، ومسار تعلّم ومشاركات وتدريب في STEM والروبوت منذ 2014.',
   meta: {
     placeLabel: 'المدينة',
     placeVal: 'غزة، فلسطين',
@@ -103,22 +109,158 @@ export const SITE = {
   },
 };
 
-/** 3 distinct personal Polaroids in 01 السيرة (never duplicated below) */
-export const STORY_POLAROIDS: PolaroidShot[] = [
+/** 3 Fanned-Polaroid Journey Track Cards inside 01 السيرة والمسارات */
+export const JOURNEY_TRACKS: JourneyTrack[] = [
   {
+    id: 'track-innovation',
+    meta: '3 محطات · 2026',
+    title: 'الابتكار والذكاء الاصطناعي',
+    desc: 'من «نقاء» الأول عربياً و«ماء عادل» الجيومكاني إلى «مختبري» ومنصة «نبرة» الصوتية.',
+    cta: 'استعرض محطات 2026',
+    action: { type: 'era', era: '2026' },
+    photos: [
+      { src: '/media/pol-cedare-cairo.webp', alt: 'حفل جائزة سيداري بالقاهرة', pos: 'center 25%' },
+      { src: '/media/gal-coastal-water.webp', alt: 'مصلحة مياه بلديات الساحل', pos: 'center 58%' },
+      { src: '/media/gal-gsg-mukhtabari.webp', alt: 'مشروع مختبري في غزة', pos: 'center 35%' },
+    ],
+  },
+  {
+    id: 'track-stem',
+    meta: 'STEM والروبوت · 2014 – 2026',
+    title: 'مسار STEM وتدريب الناشئة',
+    desc: 'تعلّم ومناهج ومشاركات منذ 2014 تطوّرت إلى إشراف وتدريب فرق الروبوت والابتكار في غزة.',
+    cta: 'اطّلع على مبادرة 2027',
+    action: { type: 'section', id: 'initiative' },
+    photos: [
+      { src: '/media/pol-tfp-medal.webp', alt: 'تكريم هاكاثون غزة للتكنولوجيا', pos: 'center 20%' },
+      { src: '/media/gal-nayzak-stage-2023.webp', alt: 'منصة التيك تالنت 2023', pos: 'center 18%' },
+      { src: '/media/gal-malaysia-2022.webp', alt: 'معرض المركز الماليزي للابتكارات', pos: 'center 20%' },
+    ],
+  },
+  {
+    id: 'track-resilience',
+    meta: 'تفوق وهوية · 2018 – 2025',
+    title: 'القرآن والتفوق تحت الضغط',
+    desc: 'إتمام سرد القرآن الكريم في جلسة واحدة والتفوق بالتوجيهي 97.9% بعد أكثر من 13 نزوحاً.',
+    cta: 'اقرأ محطات 2023 – 2025',
+    action: { type: 'era', era: '2023-2025' },
+    photos: [
+      { src: '/media/pol-sanabel-tawjihi.webp', alt: 'الأول على البنين بسنابل', pos: 'center 18%' },
+      { src: '/media/gal-quran-2018.webp', alt: 'تكريم حفظة كتاب الله 2018', pos: 'center 20%' },
+      { src: '/media/gal-clementina-2021.webp', alt: 'توقيع كتاب كلمنتينا 2', pos: 'center 22%' },
+    ],
+  },
+];
+
+/** Curated Full-Bleed Staggered Documentary Gallery Strip */
+export const GALLERY_STRIP: GalleryStripItem[] = [
+  {
+    id: 'g-cedare-cairo',
     src: '/media/pol-cedare-cairo.webp',
-    title: 'حفل جائزة سيداري 2026 — القاهرة',
-    caption: 'تتويج مشروع «نقاء» بالمركز الأول عربياً بحضور عمّي أ. هشام الأشقر وممثّل سفارة فلسطين في القاهرة.',
+    title: 'حفل جائزة سيداري — القاهرة',
+    caption: 'تتويج مشروع «نقاء» بالمركز الأول عربياً بحضور ممثّل سفارة دولة فلسطين وعمّي أ. هشام الأشقر.',
+    tag: 'جوائز عربية',
+    year: '2026',
+    pos: 'center 22%',
   },
   {
+    id: 'g-cedare-remote',
+    src: '/media/gal-cedare-remote.webp',
+    title: 'العرض عن بُعد من غزة',
+    caption: 'تقديم «نقاء» مباشرة من غزة نحو قاعة الحفل بالقاهرة بعد إغلاق المعبر.',
+    tag: 'غزة إلى العالم',
+    year: '2026',
+    pos: 'center 32%',
+  },
+  {
+    id: 'g-gsg-mukhtabari',
+    src: '/media/gal-gsg-mukhtabari.webp',
+    title: 'الملتقى الشبابي الثاني — مختبري',
+    caption: 'نقاشات مشروع «مختبري» الرقمي بتنظيم المجلس الأعلى للتميز ومنصة GazaSkyGeeks.',
+    tag: 'مشاريع',
+    year: '2026',
+    pos: 'center 32%',
+  },
+  {
+    id: 'g-tfp-medal',
+    src: '/media/pol-tfp-medal.webp',
+    title: 'المركز الثالث — هاكاثون غزة',
+    caption: 'مع سجى وسنا الأشقر عقب التتويج عن جهاز الإنذار المبكر للمباني الآيلة للسقوط.',
+    tag: 'إشراف وتدريب',
+    year: '2026',
+    pos: 'center 20%',
+  },
+  {
+    id: 'g-school-robotics',
+    src: '/media/gal-school-robotics.webp',
+    title: 'فريق أوائل وقادة للموهوبين',
+    caption: 'لقاء تأسيسي في غزة لتدريب طلاب الصف الثامن لتحدي علوم المستقبل 2027.',
+    tag: 'فريق 2027',
+    year: '2026',
+    pos: 'center 25%',
+  },
+  {
+    id: 'g-coastal-water',
+    src: '/media/gal-coastal-water.webp',
+    title: 'مصلحة مياه بلديات الساحل',
+    caption: 'زيارة ميدانية خلال بناء متطلبات منصة WaterSync لتنسيق توزيع المياه في غزة.',
+    tag: 'عمل ميداني',
+    year: '2026',
+    pos: 'center 58%',
+  },
+  {
+    id: 'g-zoom-itmain',
+    src: '/media/gal-zoom-itmain.webp',
+    title: 'فريق «اطمئن» — Zoom Challenge',
+    caption: 'جائزة أفضل عرض وفريق ضمن تحدي برنامج تمكين إنسان خلال 6 ساعات.',
+    tag: 'فريق عمل',
+    year: '2026',
+    pos: 'center 25%',
+  },
+  {
+    id: 'g-sanabel-tawjihi',
     src: '/media/pol-sanabel-tawjihi.webp',
-    title: 'الأول على البنين بالتوجيهي 97.9%',
-    caption: 'أثناء تكريمي لحصولي على المرتبة الأولى لفرع الذكور على مستوى مدارس السنابل التعليمية في غزة.',
+    title: 'الأول على البنين — 97.9%',
+    caption: 'تكريم التوجيهي العلمي بمدارس السنابل بعد أكثر من 13 نزوحاً خلال الحرب.',
+    tag: 'تفوق أكاديمي',
+    year: '2025',
+    pos: 'center 18%',
   },
   {
+    id: 'g-nayzak-stage',
+    src: '/media/gal-nayzak-stage-2023.webp',
+    title: 'منصة التيك تالنت — النيزك',
+    caption: 'المركز الثاني بالابتكارات عن جهاز «محفّز عصب جفن العين» الطبي.',
+    tag: 'ابتكار',
+    year: '2023',
+    pos: 'center 18%',
+  },
+  {
+    id: 'g-malaysia',
+    src: '/media/gal-malaysia-2022.webp',
+    title: 'معرض المركز الماليزي بغزة',
+    caption: 'على منصة معرض الابتكارات الإلكترونية والذكاء الاصطناعي بمشروع «أمان».',
+    tag: 'STEM',
+    year: '2022',
+    pos: 'center 20%',
+  },
+  {
+    id: 'g-clementina',
+    src: '/media/gal-clementina-2021.webp',
+    title: 'توقيع كتاب «كلمنتينا 2»',
+    caption: 'على منصة توقيع المجموعة القصصية المشتركة ضمن مشروع الأديب الصغير بغزة.',
+    tag: 'تأليف وثقافة',
+    year: '2021',
+    pos: 'center 22%',
+  },
+  {
+    id: 'g-quran',
     src: '/media/gal-quran-2018.webp',
-    title: 'تكريم حفظة كتاب الله — غرب غزة 2018',
-    caption: 'أثناء تكريمي في المسابقة القرآنية الثالثة في حفظ كتاب الله على مستوى منطقة غرب غزة.',
+    title: 'تكريم حفظة كتاب الله — غرب غزة',
+    caption: 'إحدى محطات المسيرة القرآنية التي تُوّجت بسرد القرآن كاملاً في جلسة واحدة.',
+    tag: 'قرآن وهوية',
+    year: '2018',
+    pos: 'center 20%',
   },
 ];
 
@@ -586,8 +728,8 @@ export const LEGACY_PILLARS: LegacyPillar[] = [
   },
   {
     num: '03',
-    title: 'مرافقة الجيل الأصغر منذ 2014',
-    body: 'نقل الخبرة العملية في الروبوت والإلكترونيات لطلبة المدارس في غزة من أول دائرة وحتى منصات التحكيم، لأن بناء فريق جديد يضاعف الأثر لسنوات.',
+    title: 'مسار STEM والروبوت منذ 2014',
+    body: 'خبرة بدأت بالتعلّم والمناهج والمشاركات المبكرة منذ 2014 وتواصلت حتى تدريب فرق الناشئة في غزة من أول دائرة وحتى منصات التحكيم، لأن بناء فريق جديد يضاعف الأثر لسنوات.',
   },
   {
     num: '04',
@@ -758,46 +900,6 @@ export const PROJECTS: ProjectItem[] = [
     tag: 'تأليف',
     stack: ['كتابة إبداعية', 'وعي بيئي'],
     icon: 'book',
-  },
-];
-
-/** 05 · Hairline Editorial Reference & Verification Rows (exact prof_5.png) */
-export const REFERENCE_ROWS: ReferenceRow[] = [
-  {
-    domain: 'WHATSAPP',
-    title: 'تواصل مباشر عبر واتساب',
-    displayUrl: SITE.contact.whatsappDisplay,
-    href: SITE.contact.whatsappUrl,
-  },
-  {
-    domain: 'EMAIL',
-    title: 'البريد الإلكتروني الرسمي (اضغط للنسخ)',
-    displayUrl: SITE.contact.email,
-    copyValue: SITE.contact.email,
-  },
-  {
-    domain: 'LINKEDIN.COM',
-    title: 'ملف لينكدإن — المنشورات والشهادات',
-    displayUrl: SITE.contact.linkedinDisplay,
-    href: SITE.contact.linkedinUrl,
-  },
-  {
-    domain: 'FACEBOOK.COM',
-    title: 'صفحة فيسبوك — السجل الشخصي منذ 2018',
-    displayUrl: SITE.contact.facebookDisplay,
-    href: SITE.contact.facebookUrl,
-  },
-  {
-    domain: 'GITHUB.COM',
-    title: 'المستودعات البرمجية والمشاريع مفتوحة المصدر',
-    displayUrl: SITE.contact.githubDisplay,
-    href: SITE.contact.githubUrl,
-  },
-  {
-    domain: 'NABRAH.PAGES.DEV',
-    title: 'منصة «نبرة» الحية لتحليل القراءة العربية (ADC 2026)',
-    displayUrl: 'nabrah.pages.dev',
-    href: 'https://nabrah.pages.dev',
   },
 ];
 

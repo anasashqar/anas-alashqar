@@ -91,6 +91,138 @@ export function ArchCrossHalo() {
   );
 }
 
+/** Authentic 8-point Palestinian Tatreez cross-stitch star (13×13 stitch grid: crimson, olive green, ink center) */
+const TATREEZ_STAR_STITCHES: [number, number, 'red' | 'green' | 'ink'][] = [
+  [6, 0, 'red'],
+  [5, 1, 'red'], [6, 1, 'red'], [7, 1, 'red'],
+  [1, 2, 'red'], [4, 2, 'red'], [5, 2, 'red'], [7, 2, 'red'], [8, 2, 'red'], [11, 2, 'red'],
+  [1, 3, 'red'], [2, 3, 'red'], [3, 3, 'red'], [4, 3, 'red'], [8, 3, 'red'], [9, 3, 'red'], [10, 3, 'red'], [11, 3, 'red'],
+  [2, 4, 'red'], [3, 4, 'red'], [6, 4, 'green'], [9, 4, 'red'], [10, 4, 'red'],
+  [1, 5, 'red'], [2, 5, 'red'], [5, 5, 'green'], [6, 5, 'green'], [7, 5, 'green'], [10, 5, 'red'], [11, 5, 'red'],
+  [0, 6, 'red'], [1, 6, 'red'], [4, 6, 'green'], [5, 6, 'green'], [6, 6, 'ink'], [7, 6, 'green'], [8, 6, 'green'], [11, 6, 'red'], [12, 6, 'red'],
+  [1, 7, 'red'], [2, 7, 'red'], [5, 7, 'green'], [6, 7, 'green'], [7, 7, 'green'], [10, 7, 'red'], [11, 7, 'red'],
+  [2, 8, 'red'], [3, 8, 'red'], [6, 8, 'green'], [9, 8, 'red'], [10, 8, 'red'],
+  [1, 9, 'red'], [2, 9, 'red'], [3, 9, 'red'], [4, 9, 'red'], [8, 9, 'red'], [9, 9, 'red'], [10, 9, 'red'], [11, 9, 'red'],
+  [1, 10, 'red'], [4, 10, 'red'], [5, 10, 'red'], [7, 10, 'red'], [8, 10, 'red'], [11, 10, 'red'],
+  [5, 11, 'red'], [6, 11, 'red'], [7, 11, 'red'],
+  [6, 12, 'red'],
+];
+
+const STITCH_COLORS = {
+  red: '#b3202c',
+  green: '#2f5a3a',
+  ink: '#1b1813',
+};
+
+export function TatreezStar({
+  size = 56,
+  className = '',
+  opacity = 1,
+}: {
+  size?: number;
+  className?: string;
+  opacity?: number;
+}) {
+  return (
+    <svg
+      class={`tatreez-star ${className}`.trim()}
+      width={size}
+      height={size}
+      viewBox="0 0 13 13"
+      fill="none"
+      style={opacity !== 1 ? { opacity } : undefined}
+      aria-hidden="true"
+    >
+      {TATREEZ_STAR_STITCHES.map(([x, y, col], idx) => (
+        <path
+          key={idx}
+          d={`M${x + 0.18} ${y + 0.18}L${x + 0.82} ${y + 0.82}M${x + 0.82} ${y + 0.18}L${x + 0.18} ${y + 0.82}`}
+          stroke={STITCH_COLORS[col]}
+          stroke-width="0.28"
+          stroke-linecap="round"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** Full-width horizontal Palestinian embroidered tatreez ribbon with centered circular star medallion (Image 1) */
+export function TatreezRibbonDivider() {
+  return (
+    <div class="tatreez-ribbon" aria-hidden="true">
+      <div class="tr-thread-top" />
+      <div class="tr-stars-strip" />
+      <div class="tr-thread-bot" />
+      <div class="tr-medallion">
+        <TatreezStar size={34} />
+      </div>
+    </div>
+  );
+}
+
+/** Illustrated Palestinian Watermelon motif for the Light Parchment Closing Band */
+export function WatermelonIllustration({ className = '' }: { className?: string }) {
+  return (
+    <svg class={`closing-melon ${className}`.trim()} viewBox="0 0 160 196" aria-hidden="true">
+      <path d="M80 4 4 140Q80 170 156 140Z" fill="#cf313b" />
+      <path d="M80 4 30 94Q80 112 130 94Z" fill="#e4484d" opacity="0.55" />
+      <path d="M4 140Q80 170 156 140l3 8Q80 180 1 148Z" fill="#f4efdd" />
+      <path d="M1 148Q80 180 159 148l1 12Q80 196 0 160Z" fill="#2f5a3a" />
+      <path d="M8 155Q80 184 152 155" fill="none" stroke="#5d8a55" stroke-width="2" stroke-dasharray="10 7" />
+      <ellipse cx="80" cy="52" rx="2.6" ry="4.8" fill="#1b1813" />
+      <ellipse cx="67" cy="76" rx="2.6" ry="4.8" fill="#1b1813" transform="rotate(10.2 67 76)" />
+      <ellipse cx="93" cy="76" rx="2.6" ry="4.8" fill="#1b1813" transform="rotate(-10.2 93 76)" />
+      <ellipse cx="53" cy="101" rx="2.6" ry="4.8" fill="#1b1813" transform="rotate(15.6 53 101)" />
+      <ellipse cx="80" cy="99" rx="2.6" ry="4.8" fill="#1b1813" />
+      <ellipse cx="107" cy="101" rx="2.6" ry="4.8" fill="#1b1813" transform="rotate(-15.6 107 101)" />
+      <ellipse cx="41" cy="124" rx="2.6" ry="4.8" fill="#1b1813" transform="rotate(18 41 124)" />
+      <ellipse cx="66" cy="123" rx="2.6" ry="4.8" fill="#1b1813" transform="rotate(6.7 66 123)" />
+      <ellipse cx="94" cy="123" rx="2.6" ry="4.8" fill="#1b1813" transform="rotate(-6.7 94 123)" />
+      <ellipse cx="119" cy="124" rx="2.6" ry="4.8" fill="#1b1813" transform="rotate(-18 119 124)" />
+    </svg>
+  );
+}
+
+/** Illustrated Palestinian Olive Branch motif for the Light Parchment Closing Band */
+export function OliveBranchIllustration({ className = '' }: { className?: string }) {
+  return (
+    <svg class={`closing-branch ${className}`.trim()} viewBox="0 0 250 200" aria-hidden="true">
+      <path d="M10 26C72 34 134 66 232 148" fill="none" stroke="#5b4a32" stroke-width="3.2" stroke-linecap="round" />
+      <g>
+        <path d="M66.8 40.4q2 9-1 16" fill="none" stroke="#5b4a32" stroke-width="1.6" />
+        <ellipse cx="65.8" cy="67.4" rx="8.5" ry="11.5" fill="#8f9c3a" />
+        <ellipse cx="62.8" cy="62.4" rx="2.2" ry="3.4" fill="#fff" opacity="0.35" />
+      </g>
+      <g>
+        <path d="M101.2 55.9q2 9-1 16" fill="none" stroke="#5b4a32" stroke-width="1.6" />
+        <ellipse cx="100.2" cy="82.9" rx="8.5" ry="11.5" fill="#2c2320" />
+        <ellipse cx="97.2" cy="77.9" rx="2.2" ry="3.4" fill="#fff" opacity="0.35" />
+      </g>
+      <g>
+        <path d="M143.1 80.7q2 9-1 16" fill="none" stroke="#5b4a32" stroke-width="1.6" />
+        <ellipse cx="142.1" cy="107.7" rx="8.5" ry="11.5" fill="#4a3140" />
+        <ellipse cx="139.1" cy="102.7" rx="2.2" ry="3.4" fill="#fff" opacity="0.35" />
+      </g>
+      <g>
+        <path d="M187.6 112.4q2 9-1 16" fill="none" stroke="#5b4a32" stroke-width="1.6" />
+        <ellipse cx="186.6" cy="139.4" rx="8.5" ry="11.5" fill="#8f9c3a" />
+        <ellipse cx="183.6" cy="134.4" rx="2.2" ry="3.4" fill="#fff" opacity="0.35" />
+      </g>
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#6d8150" transform="translate(24.9 28.4) rotate(-27.1) scale(0.80)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#a3b083" transform="translate(39.9 31.8) rotate(52.6) scale(0.96)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#6d8150" transform="translate(57.1 36.9) rotate(-19.4) scale(1.12)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#6d8150" transform="translate(72.7 42.7) rotate(60.0) scale(0.88)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#a3b083" transform="translate(92.8 51.7) rotate(-12.0) scale(1.04)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#6d8150" transform="translate(111.8 61.6) rotate(67.1) scale(0.80)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#6d8150" transform="translate(133.9 74.8) rotate(-5.8) scale(0.96)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#a3b083" transform="translate(152.5 87.0) rotate(72.3) scale(1.12)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#6d8150" transform="translate(177.2 104.6) rotate(-1.5) scale(0.88)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#6d8150" transform="translate(198.2 120.6) rotate(76.1) scale(1.04)" />
+      <path d="M0 0C10-8 30-8 44 0 30 8 10 8 0 0Z" fill="#a3b083" transform="translate(223.3 140.8) rotate(1.5) scale(0.80)" />
+    </svg>
+  );
+}
+
 /** Tiny inline tatreez diamond used beside section kickers */
 export function MiniStar({ size = 14 }: { size?: number }) {
   return (

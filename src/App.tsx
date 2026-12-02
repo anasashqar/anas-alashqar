@@ -1,30 +1,36 @@
 import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
 import {
   SITE,
-  STORY_POLAROIDS,
+  JOURNEY_TRACKS,
+  GALLERY_STRIP,
   ARCHIVE_POSTS,
   LEGACY_PILLARS,
   PROJECTS,
-  REFERENCE_ROWS,
   BOM_ITEMS,
   BOM_TOTAL_ILS,
   type EraFilter,
+  type JourneyTrack,
   type ProjectItem,
 } from './data/profile';
 import {
   ArchTatreezFrame,
   ArchCrossHalo,
+  TatreezStar,
+  TatreezRibbonDivider,
+  WatermelonIllustration,
+  OliveBranchIllustration,
   MiniStar,
   CpuEmblem,
   ProjectIcon,
 } from './components/Motifs';
+import { PalestineMap } from './components/PalestineMap';
 
 const TOC = [
-  { id: 'story', num: '01', label: 'السيرة' },
+  { id: 'story', num: '01', label: 'السيرة والمسارات' },
   { id: 'archive', num: '02', label: 'المحطات والشهادات' },
   { id: 'legacy', num: '03', label: 'ركائز الأثر' },
   { id: 'initiative', num: '04', label: 'فريق غزة 2027' },
-  { id: 'sources', num: '05', label: 'المصادر والتواصل' },
+  { id: 'gaza', num: '05', label: 'من غزة، فلسطين' },
 ];
 
 interface LightboxEntry {
@@ -43,9 +49,13 @@ export function App() {
   const [copied, setCopied] = useState<'site' | 'email' | null>(null);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [lightboxState, setLightboxState] = useState<{ items: LightboxEntry[]; index: number } | null>(null);
+  const [galleryPaused, setGalleryPaused] = useState(false);
 
-  // Direct DOM ref for reading progress bar -> ZERO React re-renders during scroll!
+  // Direct DOM refs -> ZERO React re-renders during scroll or gallery glide!
   const progressRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const galleryHoverRef = useRef(false);
+  const galleryVisibleRef = useRef(false);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -55,7 +65,7 @@ export function App() {
       },
       { rootMargin: '-22% 0px -62% 0px', threshold: 0.01 }
     );
-    [...TOC.map((t) => t.id), 'projects'].forEach((id) => {
+    [...TOC.map((t) => t.id), 'gallery', 'projects'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) obs.observe(el);
     });
@@ -80,6 +90,56 @@ export function App() {
       if (raf) window.cancelAnimationFrame(raf);
     };
   }, []);
+
+  // Smart visibility-aware gentle gallery glide (auto-pauses offscreen, on hover/touch, or reduced-motion)
+  useEffect(() => {
+    const el = galleryRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const visObs = new IntersectionObserver(
+      ([entry]) => {
+        galleryVisibleRef.current = !!entry?.isIntersecting;
+      },
+      { threshold: 0.15 }
+    );
+    visObs.observe(el);
+
+    let rafId = 0;
+    let lastTs = 0;
+    let dir = -1; // RTL starts at 0 and scrolls negative toward left end
+
+    const step = (ts: number) => {
+      rafId = window.requestAnimationFrame(step);
+      if (!lastTs) {
+        lastTs = ts;
+        return;
+      }
+      const dt = Math.min(48, ts - lastTs);
+      lastTs = ts;
+      if (galleryPaused || galleryHoverRef.current || !galleryVisibleRef.current) return;
+
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll <= 10) return;
+
+      const delta = (dt * 0.032) * dir;
+      el.scrollLeft += delta;
+
+      // Gently reverse direction at either end (handles both negative-RTL and positive scrollLeft engines)
+      const absLeft = Math.abs(el.scrollLeft);
+      if (absLeft >= maxScroll - 2) {
+        dir = el.scrollLeft < 0 ? 1 : -1;
+      } else if (absLeft <= 1) {
+        dir = -1;
+      }
+    };
+    rafId = window.requestAnimationFrame(step);
+    return () => {
+      visObs.disconnect();
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [galleryPaused]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -121,28 +181,39 @@ export function App() {
     window.setTimeout(() => setCopied((c) => (c === kind ? null : c)), 2200);
   };
 
+  const handleTrackClick = (track: JourneyTrack) => {
+    if (track.action.type === 'era') {
+      setEraFilter(track.action.era);
+      document.getElementById('archive')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      document.getElementById(track.action.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const scrollGalleryBy = (direction: 'prev' | 'next') => {
+    const el = galleryRef.current;
+    if (!el) return;
+    // In RTL: "next" moves leftward (negative), "prev" moves rightward (positive)
+    const offset = direction === 'next' ? -300 : 300;
+    el.scrollBy({ left: offset, behavior: 'smooth' });
+  };
+
   const currentLb = lightboxState ? lightboxState.items[lightboxState.index] : null;
 
   return (
     <>
-      {/* Top Dark Bar + Heritage Stitch */}
+      {/* Slim Top Utility Strip — Zero Duplicate Nav Links */}
       <div class="topbar">
         <div class="wrap topbar-in">
           <div class="topbar-note">
             <span class="topbar-dot" aria-hidden="true" />
             <span>{SITE.topBarNote}</span>
           </div>
-          <nav class="topbar-links" aria-label="روابط سريعة">
-            <a href="#story">السيرة</a>
-            <a href="#archive">المحطات</a>
-            <a href="#legacy">ركائز الأثر</a>
-            <a href="#initiative">فريق غزة 2027</a>
-            <a href="#projects">المشاريع</a>
-          </nav>
+          <span class="topbar-loc">غزة، فلسطين · ديسمبر 2026</span>
         </div>
       </div>
 
-      {/* Main Sticky Header — Opaque 60fps, Smooth Tab Underlines, Rotating '+' CTA */}
+      {/* Main Sticky Header — Single Authoritative Nav + Spinning '+' CTA */}
       <header class="site-header">
         <div ref={progressRef} class="scroll-progress" aria-hidden="true" />
         <div class="wrap header-main">
@@ -152,17 +223,16 @@ export function App() {
           </a>
 
           <nav class="header-nav" aria-label="التنقل الرئيسي">
-            {TOC.map((t) => (
-              <a key={t.id} href={`#${t.id}`} class={activeSec === t.id ? 'on' : ''}>
-                {t.label}
-              </a>
-            ))}
-            <a href="#projects" class={activeSec === 'projects' ? 'on' : ''}>
-              دليل المشاريع
-            </a>
+            <a href="#story" class={activeSec === 'story' ? 'on' : ''}>السيرة</a>
+            <a href="#archive" class={activeSec === 'archive' ? 'on' : ''}>المحطات</a>
+            <a href="#legacy" class={activeSec === 'legacy' ? 'on' : ''}>الأثر</a>
+            <a href="#initiative" class={activeSec === 'initiative' ? 'on' : ''}>فريق 2027</a>
+            <a href="#gaza" class={activeSec === 'gaza' ? 'on' : ''}>غزة</a>
+            <a href="#gallery" class={activeSec === 'gallery' ? 'on' : ''}>المعرض</a>
+            <a href="#projects" class={activeSec === 'projects' ? 'on' : ''}>المشاريع</a>
           </nav>
 
-          <a href="#sources" class="cta-crimson">
+          <a href="#contact" class="cta-crimson">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
@@ -172,7 +242,7 @@ export function App() {
       </header>
 
       <main id="top">
-        {/* PROFILE HERO — Exact Symmetrical Tatreez Arch + Clean Uncluttered Actions */}
+        {/* PROFILE HERO — Authentic Tatreez 8-Point Stars + Arched Portrait + Keffiyeh Drapes */}
         <section class="profile-hero">
           <div class="hero-drape right" aria-hidden="true">
             <div class="drape-net" />
@@ -182,6 +252,12 @@ export function App() {
             <div class="drape-net" />
             <div class="drape-vine" />
           </div>
+
+          {/* Authentic Palestinian 8-point embroidered tatreez stars framing the hero */}
+          <TatreezStar size={54} className="hero-star hs-1" opacity={0.82} />
+          <TatreezStar size={32} className="hero-star hs-2" opacity={0.44} />
+          <TatreezStar size={64} className="hero-star hs-3" opacity={0.78} />
+          <TatreezStar size={30} className="hero-star hs-4" opacity={0.38} />
 
           <div class="wrap profile-hero-grid">
             <div class="arch-stage">
@@ -226,7 +302,6 @@ export function App() {
                 </div>
               </div>
 
-              {/* Clean, restrained action row (Image 6 — no button crowding) */}
               <div class="btn-cluster">
                 <a href="#archive" class="btn-primary">
                   <span>المحطات والشهادات ({ARCHIVE_POSTS.length})</span>
@@ -241,7 +316,10 @@ export function App() {
           </div>
         </section>
 
-        {/* FULL-WIDTH DARK KEFFIYEH STATEMENT BAND + INSET TOP/BOTTOM CRIMSON THREADS (Image 5) */}
+        {/* HORIZONTAL EMBROIDERED TATREEZ RIBBON + CENTER STAR MEDALLION */}
+        <TatreezRibbonDivider />
+
+        {/* FULL-WIDTH DARK KEFFIYEH STATEMENT BAND + INSET CRIMSON THREADS */}
         <section class="statement-band">
           <div class="band-thread top" aria-hidden="true" />
           <div class="statement-in">
@@ -254,15 +332,15 @@ export function App() {
           <div class="band-thread bot" aria-hidden="true" />
         </section>
 
-        {/* TWO-COLUMN EDITORIAL BODY + STICKY "في هذه الصفحة" SIDEBAR */}
+        {/* TWO-COLUMN EDITORIAL BODY (LIGHT PARCHMENT) + STICKY SIDEBAR */}
         <div class="editorial-layout">
           <div class="wrap editorial-grid">
             <div>
-              {/* 01 · STORY + 3 DISTINCT POLAROIDS */}
+              {/* 01 · STORY + 3 FANNED-POLAROID JOURNEY TRACK CARDS */}
               <section id="story" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">01</span>
-                  <h2>السيرة</h2>
+                  <h2>السيرة والمسارات</h2>
                 </div>
 
                 <div class="story-prose">
@@ -273,42 +351,50 @@ export function App() {
                   <p>{SITE.storyParagraphs[1]}</p>
                 </div>
 
-                <div class="in-pictures-lbl">بالصور · محطات شخصية</div>
-                <div class="polaroid-strip">
-                  {STORY_POLAROIDS.map((shot, idx) => (
+                <div class="tracks-kicker">
+                  <TatreezStar size={15} />
+                  <span>ثلاثة مسارات تختصر الرحلة</span>
+                </div>
+                <div class="journey-grid">
+                  {JOURNEY_TRACKS.map((track) => (
                     <button
                       type="button"
-                      class="mini-polaroid"
-                      key={shot.title}
-                      onClick={() =>
-                        setLightboxState({
-                          items: STORY_POLAROIDS.map((s) => ({
-                            src: s.src,
-                            title: s.title,
-                            caption: s.caption,
-                            badge: 'بالصور',
-                          })),
-                          index: idx,
-                        })
-                      }
+                      class="journey-card"
+                      key={track.id}
+                      onClick={() => handleTrackClick(track)}
                     >
-                      <div class="ph">
-                        <img src={shot.src} alt={shot.title} loading="lazy" />
+                      <div class="journey-fan" aria-hidden="true">
+                        {track.photos.map((ph, idx) => (
+                          <span class={`jf-frame jf-${idx}`} key={ph.src}>
+                            <img
+                              src={ph.src}
+                              alt={ph.alt}
+                              style={ph.pos ? { objectPosition: ph.pos } : undefined}
+                              loading="lazy"
+                            />
+                          </span>
+                        ))}
                       </div>
-                      <span>{shot.title}</span>
+                      <span class="journey-meta">{track.meta}</span>
+                      <h3>{track.title}</h3>
+                      <p>{track.desc}</p>
+                      <span class="journey-cta">
+                        <span>{track.cta}</span>
+                        <span class="jc-arrow" aria-hidden="true">←</span>
+                      </span>
                     </button>
                   ))}
                 </div>
               </section>
 
-              {/* 02 · SEPARATED MILESTONES & CERTIFICATES (3 photos + more!) */}
+              {/* 02 · SEPARATED MILESTONES & CERTIFICATES (3-up photos + more) */}
               <section id="archive" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">02</span>
                   <h2>المحطات والشهادات (2014–2026)</h2>
                 </div>
                 <p class="chapter-sub">
-                  كل محطة مفصولة بتفاصيلها ومنشوراتها وشهاداتها الرسمية — تصفّح الأبرز أو انتقل لأي سنة أو افتح السجل كاملاً.
+                  كل محطة مفصولة بتفاصيلها ومنشوراتها وشهاداتها الرسمية — تصفّح الأبرز أو انتقل لأي مرحلة.
                 </p>
 
                 <div class="filter-pills">
@@ -337,7 +423,6 @@ export function App() {
                   {visibleArchive.map((post) => {
                     const isOpen = !!expandedPosts[post.id];
                     const photos = post.photos || [];
-                    // Image 7: Always show up to 3 thumbnails cleanly, then "+N" on the 3rd if 4+!
                     const previewPhotos = photos.slice(0, 3);
                     const hiddenCount = photos.length - previewPhotos.length;
 
@@ -424,14 +509,14 @@ export function App() {
                 )}
               </section>
 
-              {/* 03 · LEGACY PILLARS — Exact Image 1 Progressive Stitch Bar + Number Tint */}
+              {/* 03 · LEGACY PILLARS — Deliberate Slow Progressive Stitch & Number Tint */}
               <section id="legacy" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">03</span>
                   <h2>ركائز الأثر</h2>
                 </div>
                 <p class="chapter-sub">
-                  ما يجمع بين الهندسة والتدريب والعمل الميداني عبر هذه المسيرة.
+                  ما يجمع بين الهندسة والتعلّم والعمل الميداني عبر هذه المسيرة.
                 </p>
 
                 <div class="legacy-grid">
@@ -613,78 +698,45 @@ export function App() {
                 </div>
               </section>
 
-              {/* 05 · OFFICIAL SOURCES & CONTACT */}
-              <section id="sources" class="chapter">
+              {/* 05 · FROM GAZA, PALESTINE — HISTORIC PALESTINE MAP HIGHLIGHTING GAZA */}
+              <section id="gaza" class="chapter">
                 <div class="chapter-head">
                   <span class="chapter-num ltr">05</span>
-                  <h2>المصادر والتواصل</h2>
+                  <h2>من غزة، فلسطين</h2>
                 </div>
                 <p class="chapter-sub">
-                  الحسابات الرسمية والمنصات الحية للتحقق والتواصل المباشر.
+                  جذور في هذه الأرض، وعمل هندسي وميداني ينطلق منها نحو العالم.
                 </p>
 
-                <ul class="ref-list">
-                  {REFERENCE_ROWS.map((row) => (
-                    <li key={row.domain}>
-                      {row.copyValue ? (
-                        <button
-                          type="button"
-                          class="ref-row"
-                          onClick={() => copyText('email', row.copyValue!)}
-                        >
-                          <span class="ref-domain">{row.domain}</span>
-                          <span>
-                            <span class="ref-title">
-                              {copied === 'email' ? 'تم نسخ البريد الإلكتروني بنجاح ✓' : row.title}
-                            </span>
-                            <span class="ref-url ltr">{row.displayUrl}</span>
-                          </span>
-                          <span class="ref-arrow" aria-hidden="true">
-                            {copied === 'email' ? (
-                              '✓'
-                            ) : (
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17 17L7 7" />
-                                <path d="M7 16V7h9" />
-                              </svg>
-                            )}
-                          </span>
-                        </button>
-                      ) : (
-                        <a class="ref-row" href={row.href} target="_blank" rel="noreferrer">
-                          <span class="ref-domain">{row.domain}</span>
-                          <span>
-                            <span class="ref-title">{row.title}</span>
-                            <span class="ref-url ltr">{row.displayUrl}</span>
-                          </span>
-                          <span class="ref-arrow" aria-hidden="true">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                              <path d="M17 17L7 7" />
-                              <path d="M7 16V7h9" />
-                            </svg>
-                          </span>
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-
-                <div class="stitched-card">
-                  <div class="stitched-inner callout-flex">
-                    <div>
-                      <h3>تعاون هندسي أو دعم لفريق غزة؟</h3>
+                <div class="stitched-card gaza-card">
+                  <div class="stitched-inner gaza-grid">
+                    <div class="gaza-copy">
+                      <span class="gaza-badge">
+                        <MiniStar size={12} />
+                        <span>غزة · فلسطين التاريخية</span>
+                      </span>
+                      <h3>من هذه المدينة وُلدت كل فكرة وكل مشروع.</h3>
                       <p>
-                        صف المشروع أو الفكرة والجدول الزمني عبر واتساب أو البريد الإلكتروني، وسأرد بخطوات واضحة ومباشرة.
+                        أن تكون من غزة يعني أن تصنع الحلول وسط انقطاع الكهرباء وإغلاق المعابر، وأن تواصل التعلّم والتدريب وبناء الأنظمة الجيومكانية والذكية لخدمة الناس على الأرض — بفخر بالانتماء وإيمان بأن العلم والعمل هما أصدق ما يُقدَّم للوطن.
+                      </p>
+                      <div class="gaza-facts">
+                        <div class="gaza-fact">
+                          <small>الانتماء</small>
+                          <strong>غزة، فلسطين</strong>
+                        </div>
+                        <div class="gaza-fact">
+                          <small>التأثير الميداني</small>
+                          <strong>نقاء · ماء عادل · فريق 2027</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="gaza-map-col">
+                      <PalestineMap />
+                      <p class="map-credit">
+                        حدود أقضية فلسطين التاريخية (1945) — Wikimedia Commons (CC BY-SA 4.0)
                       </p>
                     </div>
-                    <a
-                      href={SITE.contact.whatsappUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      class="btn-outline"
-                    >
-                      <span>تواصل عبر واتساب</span>
-                    </a>
                   </div>
                 </div>
               </section>
@@ -703,8 +755,14 @@ export function App() {
                   </li>
                 ))}
                 <li>
-                  <a href="#projects" class={activeSec === 'projects' ? 'active' : ''}>
+                  <a href="#gallery" class={activeSec === 'gallery' ? 'active' : ''}>
                     <span class="toc-num ltr">06</span>
+                    <span>معرض الصور</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#projects" class={activeSec === 'projects' ? 'active' : ''}>
+                    <span class="toc-num ltr">07</span>
                     <span>دليل المشاريع</span>
                   </a>
                 </li>
@@ -724,7 +782,7 @@ export function App() {
                   <span>{copied === 'site' ? 'تم نسخ الرابط ✓' : 'مشاركة الصفحة'}</span>
                 </button>
                 <p>
-                  لأي استفسار أو تعاون، يمكنك التواصل معي مباشرة عبر{' '}
+                  للتعاون أو الاستفسار، تواصل مباشرة عبر{' '}
                   <a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="red-link">
                     واتساب
                   </a>{' '}
@@ -742,7 +800,91 @@ export function App() {
           </div>
         </div>
 
-        {/* FULL-BLEED DARK KEFFIYEH PROJECTS BAND + INSET TOP/BOTTOM CRIMSON THREADS (Image 5) */}
+        {/* FULL-BLEED WARM-SAND INTERACTIVE STAGGERED PHOTO GALLERY STRIP */}
+        <section id="gallery" class="gallery-band">
+          <div class="wrap gallery-head">
+            <div>
+              <div class="gallery-kicker">
+                <TatreezStar size={15} />
+                <span>المعرض الموثّق · {GALLERY_STRIP.length} لقطة</span>
+              </div>
+              <h2 class="gallery-title">
+                لقطات من <em>الميدان والمنصات</em>
+              </h2>
+            </div>
+
+            <div class="gallery-controls">
+              <button
+                type="button"
+                class="gal-ctrl-btn"
+                aria-label="السابق"
+                onClick={() => scrollGalleryBy('prev')}
+              >
+                →
+              </button>
+              <button
+                type="button"
+                class={`gal-ctrl-btn gal-play-btn ${galleryPaused ? '' : 'live'}`}
+                onClick={() => setGalleryPaused((p) => !p)}
+              >
+                {galleryPaused ? 'تشغيل الحركة' : 'إيقاف الحركة'}
+              </button>
+              <button
+                type="button"
+                class="gal-ctrl-btn"
+                aria-label="التالي"
+                onClick={() => scrollGalleryBy('next')}
+              >
+                ←
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={galleryRef}
+            class="gallery-strip"
+            onMouseEnter={() => { galleryHoverRef.current = true; }}
+            onMouseLeave={() => { galleryHoverRef.current = false; }}
+            onTouchStart={() => { galleryHoverRef.current = true; }}
+            onTouchEnd={() => { galleryHoverRef.current = false; }}
+          >
+            {GALLERY_STRIP.map((item, idx) => (
+              <button
+                type="button"
+                key={item.id}
+                class={`gallery-card ${idx % 2 === 1 ? 'stagger' : ''}`}
+                onClick={() =>
+                  setLightboxState({
+                    items: GALLERY_STRIP.map((g) => ({
+                      src: g.src,
+                      title: g.title,
+                      caption: g.caption,
+                      badge: `${g.tag} · ${g.year}`,
+                    })),
+                    index: idx,
+                  })
+                }
+              >
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  style={item.pos ? { objectPosition: item.pos } : undefined}
+                  loading="lazy"
+                />
+                <div class="gc-top">
+                  <span class="gc-tag">{item.tag}</span>
+                  <span class="gc-year ltr">{item.year}</span>
+                </div>
+                <div class="gc-caption">
+                  <h3>{item.title}</h3>
+                  <p>{item.caption}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* FULL-BLEED DARK KEFFIYEH PROJECTS BAND + INSET CRIMSON THREADS */}
         <section id="projects" class="projects-band">
           <div class="band-thread top" aria-hidden="true" />
           <div class="wrap projects-band-in">
@@ -785,6 +927,47 @@ export function App() {
           </div>
           <div class="band-thread bot" aria-hidden="true" />
         </section>
+
+        {/* LIGHT PARCHMENT CLOSING HERITAGE BAND — BREAKS DARK-ON-DARK WITH WATERMELON & OLIVE BRANCH */}
+        <section id="contact" class="closing-band">
+          <WatermelonIllustration className="closing-art right" />
+          <OliveBranchIllustration className="closing-art left" />
+
+          <div class="wrap closing-in">
+            <div class="closing-kicker">
+              <TatreezStar size={16} />
+              <span>تعاون هندسي · تدريب · دعم فريق غزة</span>
+            </div>
+            <h2 class="closing-title">
+              فكرة هندسية أو <em>تعاون قادم؟</em>
+            </h2>
+            <p class="closing-sub">
+              أرحّب بالمشاريع البرمجية والأنظمة الجيومكانية ومبادرات تدريب الطلبة في غزة — تواصل مباشرة عبر واتساب أو البريد الإلكتروني.
+            </p>
+            <div class="closing-actions">
+              <a
+                href={SITE.contact.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                class="btn-primary"
+              >
+                <span>تواصل عبر واتساب</span>
+                <span aria-hidden="true">←</span>
+              </a>
+              <button
+                type="button"
+                class="btn-outline"
+                onClick={() => copyText('email', SITE.contact.email)}
+              >
+                <span>
+                  {copied === 'email'
+                    ? 'تم نسخ البريد الإلكتروني ✓'
+                    : SITE.contact.email}
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* HORIZONTAL KEFFIYEH + OLIVE FOOTER DIVIDER */}
@@ -802,21 +985,22 @@ export function App() {
                 {SITE.firstName} <em>{SITE.lastName}</em>
               </div>
               <p class="footer-bio">
-                طالب هندسة أنظمة حاسوب بجامعة الأزهر – غزة، مطوّر أنظمة ويب وذكاء اصطناعي وخرائط جغرافية، ومدرّب روبوت منذ 2014.
+                طالب هندسة أنظمة حاسوب بجامعة الأزهر – غزة، مطوّر أنظمة ويب وذكاء اصطناعي وخرائط جغرافية، ومسار تعلّم ومشاركات وتدريب في STEM والروبوت منذ 2014.
               </p>
             </div>
             <div class="footer-col">
               <h4>أقسام الموقع</h4>
               <ul>
-                <li><a href="#story">السيرة</a></li>
+                <li><a href="#story">السيرة والمسارات</a></li>
                 <li><a href="#archive">المحطات والشهادات ({ARCHIVE_POSTS.length})</a></li>
-                <li><a href="#legacy">ركائز الأثر</a></li>
                 <li><a href="#initiative">فريق تحدي علوم المستقبل</a></li>
+                <li><a href="#gaza">من غزة، فلسطين</a></li>
+                <li><a href="#gallery">معرض الصور ({GALLERY_STRIP.length})</a></li>
                 <li><a href="#projects">دليل المشاريع ({PROJECTS.length})</a></li>
               </ul>
             </div>
             <div class="footer-col">
-              <h4>التحقق والتواصل</h4>
+              <h4>الحسابات والتواصل</h4>
               <ul>
                 <li><a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="ltr">{SITE.contact.whatsappDisplay}</a></li>
                 <li><a href={`mailto:${SITE.contact.email}`} class="ltr">{SITE.contact.email}</a></li>
