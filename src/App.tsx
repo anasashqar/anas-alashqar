@@ -25,9 +25,9 @@ import {
 import { PalestineMap } from './components/PalestineMap';
 
 const TOC = [
-  { id: 'story', num: '01', label: 'السيرة والمسارات' },
-  { id: 'archive', num: '02', label: 'المحطات والشهادات' },
-  { id: 'legacy', num: '03', label: 'ركائز العمل' },
+  { id: 'story', num: '01', label: 'السيرة والمسيرة' },
+  { id: 'archive', num: '02', label: 'الإنجازات والشهادات' },
+  { id: 'legacy', num: '03', label: 'مجالات الخبرة' },
   { id: 'gaza', num: '04', label: 'من غزة، فلسطين' },
 ];
 
@@ -307,11 +307,11 @@ export function App() {
 
           <nav class="header-nav" aria-label="التنقل الرئيسي">
             <a href="#story" class={activeSec === 'story' ? 'on' : ''}>السيرة</a>
-            <a href="#archive" class={activeSec === 'archive' ? 'on' : ''}>المحطات</a>
-            <a href="#legacy" class={activeSec === 'legacy' ? 'on' : ''}>ركائز العمل</a>
+            <a href="#archive" class={activeSec === 'archive' ? 'on' : ''}>الإنجازات</a>
+            <a href="#legacy" class={activeSec === 'legacy' ? 'on' : ''}>الخبرات</a>
             <a href="#gaza" class={activeSec === 'gaza' ? 'on' : ''}>غزة</a>
             <a href="#gallery" class={activeSec === 'gallery' ? 'on' : ''}>المعرض</a>
-            <a href="#projects" class={activeSec === 'projects' ? 'on' : ''}>المشاريع</a>
+            <a href="#projects" class={activeSec === 'projects' ? 'on' : ''}>الأعمال التقنية</a>
           </nav>
 
           <a href="#contact" class="cta-crimson">
@@ -368,11 +368,11 @@ export function App() {
 
               <div class="btn-cluster">
                 <a href="#archive" class="btn-primary">
-                  <span>المحطات والشهادات</span>
+                  <span>سجل الإنجازات والشهادات</span>
                   <span aria-hidden="true">↓</span>
                 </a>
                 <a href="#projects" class="hero-quiet-link">
-                  <span>مختارات المشاريع ({PROJECTS.length})</span>
+                  <span>الأعمال التقنية ({PROJECTS.length})</span>
                   <span aria-hidden="true">←</span>
                 </a>
               </div>
@@ -404,7 +404,7 @@ export function App() {
               <section id="story" class="chapter reveal" data-reveal>
                 <div class="chapter-head">
                   <span class="chapter-num ltr">01</span>
-                  <h2>السيرة والمسارات</h2>
+                  <h2>السيرة والمسيرة</h2>
                 </div>
 
                 <div class="story-prose">
@@ -417,7 +417,7 @@ export function App() {
 
                 <div class="tracks-kicker">
                   <TatreezStar size={16} />
-                  <span>ثلاثة مسارات تختصر الرحلة</span>
+                  <span>محاور المسيرة الرئيسية</span>
                 </div>
                 <div class="journey-grid">
                   {JOURNEY_TRACKS.map((track) => (
@@ -455,10 +455,10 @@ export function App() {
               <section id="archive" class="chapter reveal" data-reveal>
                 <div class="chapter-head">
                   <span class="chapter-num ltr">02</span>
-                  <h2>المحطات والشهادات</h2>
+                  <h2>سجل الإنجازات والشهادات</h2>
                 </div>
                 <p class="chapter-sub">
-                  أبرز المحطات والشهادات الموثّقة — اضغط على أي صورة لعرضها بكامل وضوحها.
+                  أبرز الجوائز والشهادات والمشاركات الموثّقة — اضغط على أي صورة لعرضها بكامل وضوحها.
                 </p>
 
                 <div class="filter-pills">
@@ -513,6 +513,23 @@ export function App() {
                             </>
                           )}
 
+                          {post.links && post.links.length > 0 && (
+                            <div class="post-links">
+                              {post.links.map((lnk) => (
+                                <a
+                                  key={lnk.url}
+                                  href={lnk.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  class="post-ext-link"
+                                >
+                                  <span>{lnk.label}</span>
+                                  <span aria-hidden="true">↗</span>
+                                </a>
+                              ))}
+                            </div>
+                          )}
+
                           {previewPhotos.length > 0 && (
                             <div class="post-photos">
                               {previewPhotos.map((ph, idx) => {
@@ -565,20 +582,20 @@ export function App() {
                       class="btn-outline"
                       onClick={() => setEraFilter('all')}
                     >
-                      <span>عرض كل المحطات ({ARCHIVE_POSTS.length})</span>
+                      <span>عرض السجل الكامل ({ARCHIVE_POSTS.length})</span>
                     </button>
                   </div>
                 )}
               </section>
 
-              {/* 03 · CORE PILLARS — FULL SOLID CRIMSON NUMBER FILL + PROGRESSIVE RIGHT-TO-LEFT STITCH */}
+              {/* 03 · EXPERIENCE & TECHNICAL PRACTICE */}
               <section id="legacy" class="chapter reveal" data-reveal>
                 <div class="chapter-head">
                   <span class="chapter-num ltr">03</span>
-                  <h2>ركائز العمل</h2>
+                  <h2>مجالات الخبرة والعمل</h2>
                 </div>
                 <p class="chapter-sub">
-                  المبادئ التي تحكم طريقة بنائي للأنظمة والمشاريع.
+                  المجالات التقنية والعملية التي أعمل عليها وأبني فيها مشاريعي.
                 </p>
 
                 <div class="legacy-grid">
@@ -599,7 +616,7 @@ export function App() {
                   <h2>من غزة، فلسطين</h2>
                 </div>
                 <p class="chapter-sub">
-                  جذور في هذه الأرض، وعمل هندسي وميداني ينطلق منها نحو العالم.
+                  جذوري في هذه الأرض، ومنها بدأت رحلتي في التعلّم والبناء.
                 </p>
 
                 <div class="stitched-card gaza-card">
@@ -611,25 +628,12 @@ export function App() {
                       </span>
                       <h3>من هذه المدينة وُلدت كل فكرة وكل مشروع.</h3>
                       <p>
-                        أن تكون من غزة يعني أن تصنع الحلول وسط انقطاع الكهرباء وإغلاق المعابر، وأن تواصل التعلّم وبناء الأنظمة الجيومكانية والذكية لخدمة الناس على الأرض — بفخر بالانتماء وإيمان بأن العلم والعمل هما أصدق ما يُقدَّم للوطن.
+                        العمل من غزة يعني أن تتعلّم وتبني مشاريعك وسط انقطاع الكهرباء وضعف الإنترنت وإغلاق المعابر؛ أن تبحث عن حلول حقيقية لمشاكل تراها أمامك كل يوم، وتواصل التطوير رغم كل الظروف.
                       </p>
-                      <div class="gaza-facts">
-                        <div class="gaza-fact">
-                          <small>الموقع الجغرافي</small>
-                          <strong>ساحل المتوسط · قطاع غزة</strong>
-                        </div>
-                        <div class="gaza-fact">
-                          <small>الامتداد</small>
-                          <strong>مشاريع وجوائز عربية ودولية</strong>
-                        </div>
-                      </div>
                     </div>
 
                     <div class="gaza-map-col">
                       <PalestineMap />
-                      <p class="map-credit">
-                        الحدود الجغرافية لفلسطين وقطاع غزة (geoBoundaries · UN OCHA)
-                      </p>
                     </div>
                   </div>
                 </div>
@@ -657,7 +661,7 @@ export function App() {
                 <li>
                   <a href="#projects" class={activeSec === 'projects' ? 'active' : ''}>
                     <span class="toc-num ltr">06</span>
-                    <span>مختارات المشاريع</span>
+                    <span>الأعمال التقنية</span>
                   </a>
                 </li>
               </ul>
@@ -707,26 +711,43 @@ export function App() {
             <div class="gallery-controls">
               <button
                 type="button"
-                class="gal-ctrl-btn"
+                class="gal-icon-btn gal-arrow-prev"
                 aria-label="السابق"
+                title="السابق"
                 onClick={() => stepGallery('prev')}
               >
-                →
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
               </button>
               <button
                 type="button"
-                class={`gal-ctrl-btn gal-play-btn ${galleryPaused ? '' : 'live'}`}
+                class={`gal-icon-btn gal-play-btn ${galleryPaused ? '' : 'live'}`}
+                aria-label={galleryPaused ? 'تشغيل الحركة' : 'إيقاف الحركة'}
+                title={galleryPaused ? 'تشغيل الحركة' : 'إيقاف الحركة'}
                 onClick={() => setGalleryPaused((p) => !p)}
               >
-                {galleryPaused ? 'تشغيل الحركة' : 'إيقاف الحركة'}
+                {galleryPaused ? (
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.5v13l10-6.5-10-6.5z" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6.5" y="5" width="3.8" height="14" rx="1.2" />
+                    <rect x="13.7" y="5" width="3.8" height="14" rx="1.2" />
+                  </svg>
+                )}
               </button>
               <button
                 type="button"
-                class="gal-ctrl-btn"
+                class="gal-icon-btn gal-arrow-next"
                 aria-label="التالي"
+                title="التالي"
                 onClick={() => stepGallery('next')}
               >
-                ←
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M11 6l-6 6 6 6" />
+                </svg>
               </button>
             </div>
           </div>
@@ -790,14 +811,14 @@ export function App() {
               <div>
                 <div class="band-kicker">
                   <MiniStar size={13} />
-                  <span>الأبرز والأكثر أثراً</span>
+                  <span>أنظمة وتطبيقات منجزة</span>
                 </div>
                 <h2 class="band-title">
-                  مختارات <em>المشاريع.</em>
+                  الأعمال <em>التقنية.</em>
                 </h2>
               </div>
               <p class="band-sub">
-                اضغط على أي مشروع لاستعراض التفاصيل والتقنيات وروابط التحقق.
+                اضغط على أي نظام أو مشروع تقني لاستعراض التفاصيل والتقنيات وروابط التحقق.
               </p>
             </div>
 
@@ -883,18 +904,18 @@ export function App() {
                 {SITE.firstName} <em>{SITE.lastName}</em>
               </div>
               <p class="footer-bio">
-                تطوير أنظمة ويب وذكاء اصطناعي وخرائط جغرافية تنطلق من الاحتياج الواقعي — غزة، فلسطين.
+                طالب هندسة أنظمة الحاسوب بجامعة الأزهر، وتطوير أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية — غزة، فلسطين.
               </p>
             </div>
             <div class="footer-col">
               <h4>أقسام الموقع</h4>
               <ul>
-                <li><a href="#story">السيرة والمسارات</a></li>
-                <li><a href="#archive">المحطات والشهادات</a></li>
-                <li><a href="#legacy">ركائز العمل</a></li>
+                <li><a href="#story">السيرة والمسيرة</a></li>
+                <li><a href="#archive">سجل الإنجازات والشهادات</a></li>
+                <li><a href="#legacy">مجالات الخبرة والعمل</a></li>
                 <li><a href="#gaza">من غزة، فلسطين</a></li>
                 <li><a href="#gallery">معرض الصور</a></li>
-                <li><a href="#projects">مختارات المشاريع</a></li>
+                <li><a href="#projects">الأعمال التقنية</a></li>
               </ul>
             </div>
             <div class="footer-col">
