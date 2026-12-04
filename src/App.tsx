@@ -271,7 +271,12 @@ export function App() {
             <div class="wrap topbar-in">
               <div class="topbar-note">
                 <span class="topbar-dot" aria-hidden="true" />
-                {ANNOUNCEMENT.badge && <span class="topbar-badge">{ANNOUNCEMENT.badge}:</span>}
+                {ANNOUNCEMENT.badge && (
+                  <>
+                    <span class="topbar-badge">{ANNOUNCEMENT.badge}</span>
+                    <span class="topbar-sep" aria-hidden="true">·</span>
+                  </>
+                )}
                 <span class="topbar-text">{ANNOUNCEMENT.text}</span>
                 {ANNOUNCEMENT.ctaLabel && ANNOUNCEMENT.ctaHref && (
                   <a
@@ -282,7 +287,7 @@ export function App() {
                       : {})}
                   >
                     <span>{ANNOUNCEMENT.ctaLabel}</span>
-                    <span aria-hidden="true">←</span>
+                    <span class="topbar-cta-arrow" aria-hidden="true">←</span>
                   </a>
                 )}
               </div>

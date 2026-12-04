@@ -76,7 +76,7 @@ export const ANNOUNCEMENT: AnnouncementConfig = {
   text: 'ساعدوا ثلاثة طلاب من غزة على بناء روبوتهم الأول',
   ctaLabel: 'ادعم الحملة',
   ctaHref: '#contact',
-  dateLabel: 'ديسمبر 2026',
+  dateLabel: '',
 };
 
 export const SITE = {
