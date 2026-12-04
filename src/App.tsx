@@ -457,7 +457,7 @@ export function App() {
 
                 <div class="story-prose">
                   <p>
-                    <span class="story-lead-word">{SITE.storyLeadWord}</span>
+                    <span class="story-lead-word">{SITE.storyLeadWord}</span>{' '}
                     {SITE.storyParagraphs[0]}
                   </p>
                   <p>{SITE.storyParagraphs[1]}</p>
@@ -584,7 +584,11 @@ export function App() {
                                     class="post-ext-link"
                                   >
                                     <span>{lnk.label}</span>
-                                    <span class="ext-arrow" aria-hidden="true">↗</span>
+                                    <span class="ext-arrow" aria-hidden="true">
+                                      <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                                        <path d="M3 9L9 3M4 3h5v5" />
+                                      </svg>
+                                    </span>
                                   </a>
                                 </>
                               ))}
@@ -990,6 +994,7 @@ export function App() {
                 <li><a href="#gaza">من غزة، فلسطين</a></li>
                 <li><a href="#gallery">معرض الصور</a></li>
                 <li><a href="#projects">الأعمال التقنية</a></li>
+                <li><a href="/support">دعم فريق نبراس</a></li>
               </ul>
             </div>
             <div class="footer-col">

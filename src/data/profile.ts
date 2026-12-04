@@ -78,9 +78,9 @@ export interface AnnouncementConfig {
 /** شريط الإعلانات العلوي — تحكّم كامل في التفعيل والنص والرابط */
 export const ANNOUNCEMENT: AnnouncementConfig = {
   enabled: true,
-  badge: 'ادعم حملتنا',
-  text: 'ساعدوا ثلاثة طلاب من غزة على بناء روبوتهم الأول',
-  ctaHref: '#contact',
+  badge: 'ادعم الفريق',
+  text: 'مشينا وما زلنا نمشي: ثلاثة طلاب من غزة وعربة تكتشف حفر الطريق',
+  ctaHref: '/support',
   dateLabel: '',
 };
 

@@ -2514,3 +2514,5 @@ button { font-family: inherit; cursor: pointer; }
     justify-self: center;
   }
 }
+
+.post-ext-link .ext-arrow svg { display: block; }
