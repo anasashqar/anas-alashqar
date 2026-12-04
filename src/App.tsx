@@ -515,17 +515,21 @@ export function App() {
 
                           {post.links && post.links.length > 0 && (
                             <div class="post-links">
-                              {post.links.map((lnk) => (
-                                <a
-                                  key={lnk.url}
-                                  href={lnk.url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  class="post-ext-link"
-                                >
-                                  <span>{lnk.label}</span>
-                                  <span aria-hidden="true">↗</span>
-                                </a>
+                              <span class="post-links-label">مصادر التغطية:</span>
+                              {post.links.map((lnk, idx) => (
+                                <>
+                                  {idx > 0 && <span class="post-links-sep" aria-hidden="true">·</span>}
+                                  <a
+                                    key={lnk.url}
+                                    href={lnk.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    class="post-ext-link"
+                                  >
+                                    <span>{lnk.label}</span>
+                                    <span class="ext-arrow" aria-hidden="true">↗</span>
+                                  </a>
+                                </>
                               ))}
                             </div>
                           )}
@@ -711,7 +715,7 @@ export function App() {
             <div class="gallery-controls">
               <button
                 type="button"
-                class="gal-icon-btn gal-arrow-prev"
+                class="icon-nav-btn gal-arrow-prev"
                 aria-label="السابق"
                 title="السابق"
                 onClick={() => stepGallery('prev')}
@@ -722,7 +726,7 @@ export function App() {
               </button>
               <button
                 type="button"
-                class={`gal-icon-btn gal-play-btn ${galleryPaused ? '' : 'live'}`}
+                class={`icon-nav-btn gal-play-btn ${galleryPaused ? '' : 'live'}`}
                 aria-label={galleryPaused ? 'تشغيل الحركة' : 'إيقاف الحركة'}
                 title={galleryPaused ? 'تشغيل الحركة' : 'إيقاف الحركة'}
                 onClick={() => setGalleryPaused((p) => !p)}
@@ -740,7 +744,7 @@ export function App() {
               </button>
               <button
                 type="button"
-                class="gal-icon-btn gal-arrow-next"
+                class="icon-nav-btn gal-arrow-next"
                 aria-label="التالي"
                 title="التالي"
                 onClick={() => stepGallery('next')}
@@ -957,7 +961,17 @@ export function App() {
                 <MiniStar size={13} />
                 <span>{activeProject.tag} · {activeProject.year}</span>
               </span>
-              <button type="button" class="lightbox-close" onClick={() => setActiveProject(null)}>إغلاق ✕</button>
+              <button
+                type="button"
+                class="icon-nav-btn icon-close-btn"
+                aria-label="إغلاق"
+                title="إغلاق"
+                onClick={() => setActiveProject(null)}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
             </div>
             <h3 class="lb-title">{activeProject.title}</h3>
             <p style="font-size:13.5px;font-weight:700;color:var(--thread-red);margin-bottom:12px">
@@ -1003,29 +1017,45 @@ export function App() {
                   <>
                     <button
                       type="button"
-                      class="lb-nav-btn"
+                      class="icon-nav-btn gal-arrow-prev"
                       aria-label="السابق"
+                      title="السابق"
                       onClick={() =>
                         setLightboxState((s) =>
                           s ? { ...s, index: (s.index - 1 + s.items.length) % s.items.length } : null
                         )
                       }
                     >
-                      →
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
                     </button>
                     <button
                       type="button"
-                      class="lb-nav-btn"
+                      class="icon-nav-btn gal-arrow-next"
                       aria-label="التالي"
+                      title="التالي"
                       onClick={() =>
                         setLightboxState((s) => (s ? { ...s, index: (s.index + 1) % s.items.length } : null))
                       }
                     >
-                      ←
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5M11 6l-6 6 6 6" />
+                      </svg>
                     </button>
                   </>
                 )}
-                <button type="button" class="lightbox-close" onClick={() => setLightboxState(null)}>إغلاق ✕</button>
+                <button
+                  type="button"
+                  class="icon-nav-btn icon-close-btn"
+                  aria-label="إغلاق"
+                  title="إغلاق"
+                  onClick={() => setLightboxState(null)}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
               </div>
             </div>
             <img class="lightbox-img" src={currentLb.src} alt={currentLb.title} />
