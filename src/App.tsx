@@ -492,7 +492,11 @@ export function App() {
 
                     return (
                       <li class="tl-item" key={post.id}>
-                        <div class="tl-node" aria-hidden="true">×</div>
+                        <div class="tl-node" aria-hidden="true">
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                            <path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" />
+                          </svg>
+                        </div>
                         <div class="tl-body">
                           <div class="tl-meta">
                             <span class="tl-year">{post.date}</span>
@@ -515,7 +519,12 @@ export function App() {
 
                           {post.links && post.links.length > 0 && (
                             <div class="post-links">
-                              <span class="post-links-label">مصادر التغطية:</span>
+                              <span class="post-links-icon" title="روابط التغطية" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                </svg>
+                              </span>
                               {post.links.map((lnk, idx) => (
                                 <>
                                   {idx > 0 && <span class="post-links-sep" aria-hidden="true">·</span>}
@@ -677,11 +686,10 @@ export function App() {
                   onClick={() => copyText('site', window.location.href)}
                 >
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                    <polyline points="16 6 12 2 8 6" />
-                    <line x1="12" y1="2" x2="12" y2="15" />
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                   </svg>
-                  <span>{copied === 'site' ? 'تم نسخ الرابط ✓' : 'مشاركة الصفحة'}</span>
+                  <span>{copied === 'site' ? 'تم نسخ الرابط ✓' : 'نسخ رابط الصفحة'}</span>
                 </button>
                 <p>
                   للتعاون أو الاستفسار، تواصل مباشرة عبر{' '}
@@ -696,6 +704,14 @@ export function App() {
                 </p>
               </div>
             </aside>
+          </div>
+        </div>
+
+        {/* KEFFIYEH & OLIVE DIVIDER BETWEEN EDITORIAL BIOGRAPHY AND PHOTO ARCHIVE */}
+        <div class="horiz-keffiyeh" aria-hidden="true">
+          <div class="hk-fishnet" />
+          <div class="hk-olive">
+            <div class="hk-olive-track" />
           </div>
         </div>
 
@@ -896,7 +912,9 @@ export function App() {
       {/* HORIZONTAL KEFFIYEH + OLIVE FOOTER DIVIDER */}
       <div class="horiz-keffiyeh" aria-hidden="true">
         <div class="hk-fishnet" />
-        <div class="hk-olive" />
+        <div class="hk-olive">
+          <div class="hk-olive-track" />
+        </div>
       </div>
 
       {/* DARK FOOTER WITH MONUMENTAL WATERMARK */}
