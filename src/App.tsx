@@ -73,26 +73,20 @@ export function App() {
     });
 
     // Bidirectional cinematic reveal (enters smoothly scrolling down OR up!)
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const revNodes = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
-    let revObs: IntersectionObserver | null = null;
-    if (reduced) {
-      revNodes.forEach((n) => n.classList.add('in-view'));
-    } else {
-      revObs = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add('in-view');
-            } else {
-              e.target.classList.remove('in-view');
-            }
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+          } else {
+            e.target.classList.remove('in-view');
           }
-        },
-        { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
-      );
-      revNodes.forEach((n) => revObs!.observe(n));
-    }
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+    );
+    revNodes.forEach((n) => revObs.observe(n));
 
     const syncTopbarHeight = () => {
       if (!chromeRef.current) return;
@@ -134,10 +128,10 @@ export function App() {
       if (y <= 24) {
         setBarHidden(false);
         accum = 0;
-      } else if (accum > 10 && y > 56) {
+      } else if (accum > 10 && y > 64) {
         setBarHidden(true);
         accum = 0;
-      } else if (accum < -8) {
+      } else if (accum < -4) {
         setBarHidden(false);
         accum = 0;
       }
@@ -151,7 +145,7 @@ export function App() {
 
     return () => {
       spyObs.disconnect();
-      revObs?.disconnect();
+      revObs.disconnect();
       ro?.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', syncTopbarHeight);
@@ -173,7 +167,6 @@ export function App() {
     );
     visObs.observe(vp);
 
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     let rafId = 0;
     let lastTs = 0;
 
@@ -199,7 +192,7 @@ export function App() {
       }
 
       // Continuous calm cinematic drift when visible, active, and not hovered
-      if (!reduced && !galleryPaused && !galleryHoverRef.current && galleryVisibleRef.current) {
+      if (!galleryPaused && !galleryHoverRef.current && galleryVisibleRef.current) {
         galleryOffsetRef.current -= (dt / 1000) * 42; // 42px/sec silky sub-pixel motion
       }
 
