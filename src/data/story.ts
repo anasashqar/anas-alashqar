@@ -63,7 +63,7 @@ export const STORY: Block[] = [
   mark('كيف عرف الروبوت أن هناك خللًا في الطريق؟', 'How did the robot know something was wrong with the road?'),
 
   h('progress', 'أين وصلنا', 'Where we are'),
-  strong('مشينا، وما زلنا نمشي، وسنكمل رغم كل الظروف، بدعمكم أو بدونه.', 'We started, we are still walking, and we will carry on despite everything, with your support or without it.'),
+  strong('التدريب قائم منذ أسابيع، وسنكمله مهما كانت الظروف. دعمكم هو ما يحوّله إلى عربة حقيقية.', 'Training has been running for weeks and we will see it through. Your support is what turns it into a real rover.'),
   p('بدأنا من الصفر، وأنجزنا ثلاثة لقاءات تأسيسية بنظام لقاء أسبوعي وجاهي ومتابعة عن بُعد، وبنينا مع الطلاب نموذج ذكاء اصطناعي لتصنيف خمس فئات من إشارات المرور ومحاكاة للسيارة ذاتية القيادة.', 'We began from zero and held three foundation sessions, one in person each week with follow-up at a distance. With the students we built an AI model that sorts five kinds of traffic signs, and a self-driving car simulation.'),
   p('وبين 5 نوفمبر و2 ديسمبر أرسل الطلاب 34 مشاركة مصورة وصوتية. من محطاتها:', 'Between 5 November and 2 December the students sent 34 video and audio submissions. Some milestones:'),
   { k: 'road' },

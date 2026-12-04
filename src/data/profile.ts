@@ -79,7 +79,7 @@ export interface AnnouncementConfig {
 export const ANNOUNCEMENT: AnnouncementConfig = {
   enabled: true,
   badge: 'ادعم الفريق',
-  text: 'مشينا وما زلنا نمشي: ثلاثة طلاب من غزة وعربة تكتشف حفر الطريق',
+  text: 'ثلاثة طلاب من غزة يبنون عربة تكتشف حفر الطريق',
   ctaHref: '/support',
   dateLabel: '',
 };
