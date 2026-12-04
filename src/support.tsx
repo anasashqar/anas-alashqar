@@ -29,12 +29,12 @@ for (let t = Date.parse(FIRST_DAY); t <= Date.parse(LAST_DAY); t += 86400000) DA
 
 const ROAD: { date: L; title: L; imgs?: string[] }[] = [
   { date: ['أكتوبر', 'October'], title: ['تشكّل الفريق في مدرسة أوائل وقادة', 'The team forms at Awael wa Qada School'] },
-  { date: ['8 نوفمبر', '8 Nov'], title: ['أول ضوء يشتعل بدائرة من صنعهم', 'First light from a circuit of their own'], imgs: ['d-1108'] },
+  { date: ['8 نوفمبر', '8 Nov'], title: ['ضوء يشتعل بدائرة من صنعهم', 'A light from a circuit of their own'], imgs: ['d-1108'] },
   { date: ['12 نوفمبر', '12 Nov'], title: ['تدريب نموذج ذكاء اصطناعي يميّز الصور', 'Training an AI model to tell images apart'], imgs: ['ai-classifier'] },
   { date: ['14 نوفمبر', '14 Nov'], title: ['مجد يشغّل الأضواء بالأزرار', 'Majd switches lights with buttons'], imgs: ['c-buttons'] },
   { date: ['19 نوفمبر', '19 Nov'], title: ['ضوء ملوّن يتغيّر بالكود', 'A colour light driven by code'], imgs: ['d-1119'] },
   { date: ['22 نوفمبر', '22 Nov'], title: ['في المدرسة: سيارة تقف للمشاة على الشاشة', 'At school: an on-screen car that stops for people'], imgs: ['sim', 'school'] },
-  { date: ['29 نوفمبر', '29 Nov'], title: ['أول محرك يدور', 'The first motor turns'], imgs: ['c-motor'] },
+  { date: ['29 نوفمبر', '29 Nov'], title: ['محرك يدور بضغطة زر', 'A motor turns at the press of a button'], imgs: ['c-motor'] },
   { date: ['2 ديسمبر', '2 Dec'], title: ['قراءة الحساسات لحظة بلحظة', 'Reading sensors live'], imgs: ['c-analog'] },
 ];
 const src = (n: string) => (n === 'school' ? '/media/gal-school-robotics.webp' : `${M}/${n}.webp`);
