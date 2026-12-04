@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
 import {
   SITE,
+  ANNOUNCEMENT,
   JOURNEY_TRACKS,
   GALLERY_STRIP,
   ARCHIVE_POSTS,
@@ -47,6 +48,8 @@ export function App() {
   const [galleryPaused, setGalleryPaused] = useState(false);
 
   // Direct DOM refs -> ZERO React re-renders during scroll or 60fps gallery glide!
+  const chromeRef = useRef<HTMLDivElement>(null);
+  const topbarRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const galleryViewportRef = useRef<HTMLDivElement>(null);
   const galleryTrackRef = useRef<HTMLDivElement>(null);
@@ -91,13 +94,52 @@ export function App() {
       revNodes.forEach((n) => revObs!.observe(n));
     }
 
+    const syncTopbarHeight = () => {
+      if (!chromeRef.current) return;
+      const h = topbarRef.current ? topbarRef.current.offsetHeight : 0;
+      chromeRef.current.style.setProperty('--topbar-h', `${h}px`);
+    };
+    syncTopbarHeight();
+    const ro = topbarRef.current && 'ResizeObserver' in window ? new ResizeObserver(syncTopbarHeight) : null;
+    if (ro && topbarRef.current) ro.observe(topbarRef.current);
+
     let raf = 0;
+    let lastY = window.scrollY;
+    let accum = 0;
+    let isBarHidden = false;
+
+    const setBarHidden = (next: boolean) => {
+      if (isBarHidden === next) return;
+      isBarHidden = next;
+      chromeRef.current?.classList.toggle('topbar-hidden', next);
+    };
+
     const updateProgress = () => {
       raf = 0;
+      const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${pct})`;
+      }
+
+      // Direction-Aware Sticky Header (Headroom pattern) — GPU-only, zero layout thrash
+      const dy = y - lastY;
+      lastY = y;
+      if ((dy > 0 && accum < 0) || (dy < 0 && accum > 0)) {
+        accum = 0;
+      }
+      accum += dy;
+
+      if (y <= 24) {
+        setBarHidden(false);
+        accum = 0;
+      } else if (accum > 10 && y > 56) {
+        setBarHidden(true);
+        accum = 0;
+      } else if (accum < -8) {
+        setBarHidden(false);
+        accum = 0;
       }
     };
     const onScroll = () => {
@@ -105,11 +147,14 @@ export function App() {
     };
     updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', syncTopbarHeight, { passive: true });
 
     return () => {
       spyObs.disconnect();
       revObs?.disconnect();
+      ro?.disconnect();
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', syncTopbarHeight);
       if (raf) window.cancelAnimationFrame(raf);
     };
   }, []);
@@ -226,19 +271,35 @@ export function App() {
 
   return (
     <>
-      {/* Minimal Top Heritage Strip — Zero Duplication */}
-      <div class="topbar">
-        <div class="wrap topbar-in">
-          <div class="topbar-note">
-            <span class="topbar-dot" aria-hidden="true" />
-            <span>{SITE.topBarNote}</span>
+      {/* Unified Sticky Chrome: Configurable Announcement Bar + Direction-Aware Sticky Header */}
+      <div ref={chromeRef} class="site-chrome">
+        {ANNOUNCEMENT.enabled && (
+          <div ref={topbarRef} class="topbar" role="region" aria-label="شريط الإعلانات">
+            <div class="wrap topbar-in">
+              <div class="topbar-note">
+                <span class="topbar-dot" aria-hidden="true" />
+                {ANNOUNCEMENT.badge && <span class="topbar-badge">{ANNOUNCEMENT.badge}:</span>}
+                <span class="topbar-text">{ANNOUNCEMENT.text}</span>
+                {ANNOUNCEMENT.ctaLabel && ANNOUNCEMENT.ctaHref && (
+                  <a
+                    href={ANNOUNCEMENT.ctaHref}
+                    class="topbar-cta"
+                    {...(ANNOUNCEMENT.ctaHref.startsWith('http')
+                      ? { target: '_blank', rel: 'noreferrer' }
+                      : {})}
+                  >
+                    <span>{ANNOUNCEMENT.ctaLabel}</span>
+                    <span aria-hidden="true">←</span>
+                  </a>
+                )}
+              </div>
+              {ANNOUNCEMENT.dateLabel && <span class="topbar-loc">{ANNOUNCEMENT.dateLabel}</span>}
+            </div>
           </div>
-          <span class="topbar-loc">ديسمبر 2026</span>
-        </div>
-      </div>
+        )}
 
-      {/* Main Sticky Header — Single Authoritative Nav + 360° Spinning '+' CTA */}
-      <header class="site-header">
+        {/* Main Sticky Header — Single Authoritative Nav + Smooth Reverse-Spin '+' CTA */}
+        <header class="site-header">
         <div ref={progressRef} class="scroll-progress" aria-hidden="true" />
         <div class="wrap header-main">
           <a href="#top" class="wordmark">
@@ -263,6 +324,7 @@ export function App() {
           </a>
         </div>
       </header>
+      </div>
 
       <main id="top">
         {/* PROFILE HERO — Bold Visible Tatreez 8-Point Stars + Cinematic Arch Portrait + Clean Unrepeated Copy */}
@@ -852,8 +914,17 @@ export function App() {
           <div class="footer-watermark" aria-hidden="true">{SITE.fullName}</div>
 
           <div class="footer-bottom">
-            <span>© 2026 {SITE.fullName} · غزة، فلسطين</span>
-            <a href="#top">العودة للأعلى ↑</a>
+            <span class="ltr">© 2026 Made By Anas Ashqar</span>
+            <span class="footer-inspired">
+              مستلهم من{' '}
+              <a href="https://facesofpalestine.org" target="_blank" rel="noreferrer" class="ltr">
+                facesofpalestine
+              </a>
+            </span>
+            <a href="#top" class="back-to-top">
+              <span>العودة للأعلى</span>
+              <span class="btt-circle" aria-hidden="true">↑</span>
+            </a>
           </div>
         </div>
       </footer>

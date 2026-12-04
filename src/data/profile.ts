@@ -60,6 +60,25 @@ export interface GalleryStripItem {
   pos?: string;
 }
 
+export interface AnnouncementConfig {
+  enabled: boolean;
+  badge?: string;
+  text: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  dateLabel?: string;
+}
+
+/** شريط الإعلانات العلوي — تحكّم كامل في التفعيل والنص والرابط */
+export const ANNOUNCEMENT: AnnouncementConfig = {
+  enabled: true,
+  badge: 'ادعم حملتنا',
+  text: 'ساعدوا ثلاثة طلاب من غزة على بناء روبوتهم الأول',
+  ctaLabel: 'ادعم الحملة',
+  ctaHref: '#contact',
+  dateLabel: 'ديسمبر 2026',
+};
+
 export const SITE = {
   firstName: 'أنس',
   lastName: 'الأشقر',
