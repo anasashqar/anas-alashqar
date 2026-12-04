@@ -80,7 +80,6 @@ export const ANNOUNCEMENT: AnnouncementConfig = {
   enabled: true,
   badge: 'ادعم حملتنا',
   text: 'ساعدوا ثلاثة طلاب من غزة على بناء روبوتهم الأول',
-  ctaLabel: 'ادعم الحملة',
   ctaHref: '#contact',
   dateLabel: '',
 };

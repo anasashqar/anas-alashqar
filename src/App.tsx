@@ -23,6 +23,7 @@ import {
   ProjectIcon,
 } from './components/Motifs';
 import { PalestineMap } from './components/PalestineMap';
+import { generateQrMatrix } from './utils/qr';
 
 const TOC = [
   { id: 'story', num: '01', label: 'السيرة والمسيرة' },
@@ -43,6 +44,8 @@ export function App() {
   const [expandedPosts, setExpandedPosts] = useState<Record<string, boolean>>({});
   const [activeSec, setActiveSec] = useState('story');
   const [copied, setCopied] = useState<'site' | 'email' | null>(null);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [showQr, setShowQr] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [lightboxState, setLightboxState] = useState<{ items: LightboxEntry[]; index: number } | null>(null);
   const [galleryPaused, setGalleryPaused] = useState(false);
@@ -218,6 +221,7 @@ export function App() {
       if (e.key === 'Escape') {
         if (lightboxState) setLightboxState(null);
         else if (activeProject) setActiveProject(null);
+        else if (shareOpen) setShareOpen(false);
       } else if (lightboxState && lightboxState.items.length > 1) {
         if (e.key === 'ArrowLeft') {
           setLightboxState((s) => (s ? { ...s, index: (s.index + 1) % s.items.length } : null));
@@ -228,7 +232,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxState, activeProject]);
+  }, [lightboxState, activeProject, shareOpen]);
 
   const visibleArchive = useMemo(() => {
     if (eraFilter === 'all') return ARCHIVE_POSTS;
@@ -244,6 +248,35 @@ export function App() {
     navigator.clipboard?.writeText(text).catch(() => {});
     setCopied(kind);
     window.setTimeout(() => setCopied((c) => (c === kind ? null : c)), 2200);
+  };
+
+  const shareUrl =
+    typeof window !== 'undefined' ? window.location.origin + window.location.pathname : 'https://anas-alashqar.pages.dev';
+  const qrMatrix = useMemo(() => generateQrMatrix(shareUrl), [shareUrl]);
+
+  const downloadVCard = () => {
+    const vcf = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Alashqar;Anas Yousef;;;',
+      `FN:${SITE.fullName}`,
+      'ORG:جامعة الأزهر - غزة | هندسة أنظمة الحاسوب',
+      'TITLE:تطوير أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية',
+      'TEL;TYPE=CELL,VOICE:+970592215136',
+      `EMAIL;TYPE=INTERNET:${SITE.contact.email}`,
+      `URL:${shareUrl}`,
+      'ADR;TYPE=HOME:;;غزة;;فلسطين;;Palestine',
+      'END:VCARD',
+    ].join('\r\n');
+    const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Anas-Yousef-Alashqar.vcf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   };
 
   const handleTrackClick = (track: JourneyTrack) => {
@@ -273,23 +306,23 @@ export function App() {
                 <span class="topbar-dot" aria-hidden="true" />
                 {ANNOUNCEMENT.badge && (
                   <>
-                    <span class="topbar-badge">{ANNOUNCEMENT.badge}</span>
+                    {ANNOUNCEMENT.ctaHref ? (
+                      <a
+                        href={ANNOUNCEMENT.ctaHref}
+                        class="topbar-badge-link"
+                        {...(ANNOUNCEMENT.ctaHref.startsWith('http')
+                          ? { target: '_blank', rel: 'noreferrer' }
+                          : {})}
+                      >
+                        {ANNOUNCEMENT.badge}
+                      </a>
+                    ) : (
+                      <span class="topbar-badge">{ANNOUNCEMENT.badge}</span>
+                    )}
                     <span class="topbar-sep" aria-hidden="true">·</span>
                   </>
                 )}
                 <span class="topbar-text">{ANNOUNCEMENT.text}</span>
-                {ANNOUNCEMENT.ctaLabel && ANNOUNCEMENT.ctaHref && (
-                  <a
-                    href={ANNOUNCEMENT.ctaHref}
-                    class="topbar-cta"
-                    {...(ANNOUNCEMENT.ctaHref.startsWith('http')
-                      ? { target: '_blank', rel: 'noreferrer' }
-                      : {})}
-                  >
-                    <span>{ANNOUNCEMENT.ctaLabel}</span>
-                    <span class="topbar-cta-arrow" aria-hidden="true">←</span>
-                  </a>
-                )}
               </div>
               {ANNOUNCEMENT.dateLabel && <span class="topbar-loc">{ANNOUNCEMENT.dateLabel}</span>}
             </div>
@@ -375,6 +408,21 @@ export function App() {
                   <span>الأعمال التقنية ({PROJECTS.length})</span>
                   <span aria-hidden="true">←</span>
                 </a>
+                <button
+                  type="button"
+                  class="hero-quiet-link hero-share-trigger"
+                  onClick={() => {
+                    setShowQr(false);
+                    setShareOpen(true);
+                  }}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                    <polyline points="16 6 12 2 8 6" />
+                    <line x1="12" y1="2" x2="12" y2="15" />
+                  </svg>
+                  <span>مشاركة</span>
+                </button>
               </div>
             </div>
           </div>
@@ -683,13 +731,17 @@ export function App() {
                 <button
                   type="button"
                   class="toc-share-btn"
-                  onClick={() => copyText('site', window.location.href)}
+                  onClick={() => {
+                    setShowQr(false);
+                    setShareOpen(true);
+                  }}
                 >
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                    <polyline points="16 6 12 2 8 6" />
+                    <line x1="12" y1="2" x2="12" y2="15" />
                   </svg>
-                  <span>{copied === 'site' ? 'تم نسخ الرابط ✓' : 'نسخ رابط الصفحة'}</span>
+                  <span>مشاركة الصفحة</span>
                 </button>
                 <p>
                   للتعاون أو الاستفسار، تواصل مباشرة عبر{' '}
@@ -1012,6 +1064,177 @@ export function App() {
                 <span aria-hidden="true">←</span>
               </a>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Editorial Share Dialog + vCard + Scannable QR Code */}
+      {shareOpen && (
+        <div class="lightbox" role="dialog" aria-modal="true" onClick={() => setShareOpen(false)}>
+          <div class="share-dialog" onClick={(e) => e.stopPropagation()}>
+            <aside class="share-card-side">
+              <div class="share-arch-frame">
+                <img src="/media/anas-portrait.webp" alt={SITE.fullName} />
+              </div>
+              <div class="share-card-info">
+                <h3>{SITE.fullName}</h3>
+                <p>طالب هندسة أنظمة الحاسوب · جامعة الأزهر</p>
+              </div>
+              <div class="share-card-domain ltr">
+                <span class="share-domain-diamond" aria-hidden="true" />
+                <span>anas-alashqar.pages.dev</span>
+              </div>
+            </aside>
+
+            <div class="share-main-side">
+              <div class="share-main-head">
+                <span class="share-kicker">مشاركة</span>
+                <button
+                  type="button"
+                  class="icon-nav-btn icon-close-btn"
+                  aria-label="إغلاق"
+                  title="إغلاق"
+                  onClick={() => setShareOpen(false)}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <h3 class="share-title">شارك صفحة أنس</h3>
+              <p class="share-sub">كل مشاركة تسهم في إيصال السيرة والأعمال التقنية والحملة الطلابية لجمهور أوسع.</p>
+
+              <div class="share-grid">
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(`${SITE.fullName} — ${shareUrl}`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="share-platform-btn"
+                >
+                  <span class="sp-badge sp-wa" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                  </span>
+                  <span>واتساب</span>
+                </a>
+
+                <a
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="share-platform-btn"
+                >
+                  <span class="sp-badge sp-fb" aria-hidden="true">f</span>
+                  <span>فيسبوك</span>
+                </a>
+
+                <a
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(SITE.fullName)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="share-platform-btn"
+                >
+                  <span class="sp-badge sp-x" aria-hidden="true">𝕏</span>
+                  <span>منصة X</span>
+                </a>
+
+                <a
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="share-platform-btn"
+                >
+                  <span class="sp-badge sp-li" aria-hidden="true">in</span>
+                  <span>لينكدإن</span>
+                </a>
+
+                <a
+                  href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(SITE.fullName)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="share-platform-btn"
+                >
+                  <span class="sp-badge sp-tg" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                    </svg>
+                  </span>
+                  <span>تيليجرام</span>
+                </a>
+
+                <a
+                  href={`mailto:?subject=${encodeURIComponent(SITE.fullName)}&body=${encodeURIComponent(`${SITE.fullName}\n${shareUrl}`)}`}
+                  class="share-platform-btn"
+                >
+                  <span class="sp-badge sp-mail" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </span>
+                  <span>البريد</span>
+                </a>
+              </div>
+
+              <div class="share-copy-bar">
+                <span class="share-url-readout ltr">{shareUrl}</span>
+                <button
+                  type="button"
+                  class={`share-copy-btn ${copied === 'site' ? 'copied' : ''}`}
+                  onClick={() => copyText('site', shareUrl)}
+                >
+                  {copied === 'site' ? 'تم النسخ ✓' : 'نسخ الرابط'}
+                </button>
+              </div>
+
+              <div class="share-extras">
+                <button type="button" class="share-extra-btn" onClick={downloadVCard}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <circle cx="9" cy="10" r="2" />
+                    <path d="M15 8h2M15 12h2M7 16h10" />
+                  </svg>
+                  <span>حفظ بطاقة التواصل (vCard)</span>
+                </button>
+                <button
+                  type="button"
+                  class={`share-extra-btn ${showQr ? 'on' : ''}`}
+                  onClick={() => setShowQr((q) => !q)}
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                    <path d="M14 14h3v3h-3zM20 14v3M14 20h7M20 20v0" />
+                  </svg>
+                  <span>{showQr ? 'إخفاء رمز QR' : 'عرض رمز QR'}</span>
+                </button>
+              </div>
+
+              {showQr && (
+                <div class="share-qr-box">
+                  <svg
+                    class="share-qr-svg"
+                    viewBox={`-2 -2 ${qrMatrix.length + 4} ${qrMatrix.length + 4}`}
+                    role="img"
+                    aria-label="رمز الاستجابة السريع لصفحة أنس الأشقر"
+                  >
+                    <rect x="-2" y="-2" width={qrMatrix.length + 4} height={qrMatrix.length + 4} fill="#fffaf1" />
+                    {qrMatrix.map((row, r) =>
+                      row.map((dark, c) =>
+                        dark ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#161310" /> : null
+                      )
+                    )}
+                  </svg>
+                  <div class="share-qr-meta">
+                    <strong>امسح الرمز بكاميرا الهاتف</strong>
+                    <span class="ltr">anas-alashqar.pages.dev</span>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
