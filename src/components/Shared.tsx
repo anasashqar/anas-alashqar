@@ -333,7 +333,7 @@ export function DonateDialog({ en, remind, onClose }: { en?: boolean; remind?: b
                 <a class="btn-outline" href={wa(T(`السلام عليكم، حوّلت${sum} لفريق نبراس، وهذا الإيصال:`, `Hello, I sent${sum} to Team Nibras. Here is the receipt:`))} {...out}>{T('أرسل الإيصال بواتساب', 'Send receipt on WhatsApp')}</a>
               </section>
             </div>
-            <p class="don-org">{T('المنظّم', 'Organizer')}: {o.name[i]}{T('، ', ', ')}{o.country[i]}{T('، ', ', ')}{o.relation[i]}</p>
+            <p class="don-org">{T('المنظّم', 'Organiser')}: {o.name[i]}{T('، ', ', ')}{o.country[i]}{T('، ', ', ')}{o.relation[i]}</p>
           </>
         ) : (
           <a class="btn-primary don-wa" href={wa(T(`السلام عليكم، أريد التبرع${sum ? ` بمبلغ${sum}` : ''} لفريق نبراس.`, `Hello, I would like to donate${sum} to Team Nibras.`))} {...out}>

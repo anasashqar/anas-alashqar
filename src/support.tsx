@@ -93,7 +93,7 @@ function Page() {
             <table class="camp-table camp-prices">
               <thead><tr>{b.head.map((h) => <th key={h[1]}>{t(h)}</th>)}</tr></thead>
               <tbody>
-                {b.items.map((x) => <tr key={x.n[1]}><td>{t(x.n)}</td><td><bdi dir="ltr">{x.world}</bdi></td><td><bdi>{x.ils} {T('شيكل', 'ILS')}</bdi></td></tr>)}
+                {b.items.map((x) => <tr key={x.n[1]}><td>{t(x.n)}</td><td><bdi dir="ltr">{x.world}</bdi></td><td><bdi>{en ? `ILS ${x.ils}` : `${x.ils} شيكل`}</bdi></td></tr>)}
               </tbody>
             </table>
             <p class="camp-small">{t(b.note)}</p>
@@ -104,7 +104,7 @@ function Page() {
           <div key={i}>
             <h3 class="camp-sub">{t(b.h)}</h3>
             <table class="camp-table camp-parts">
-              <thead><tr><th>{T('القطعة', 'Part')}</th><th>{T('العدد', 'Qty')}</th><th>{T('سعر الواحدة ₪', 'Unit ₪')}</th><th>{T('المجموع ₪', 'Sum ₪')}</th></tr></thead>
+              <thead><tr><th>{T('القطعة', 'Part')}</th><th>{T('العدد', 'Quantity')}</th><th>{T('سعر الواحدة ₪', 'Unit Price (ILS)')}</th><th>{T('المجموع ₪', 'Total (ILS)')}</th></tr></thead>
               <tbody>
                 {b.rows.map((r) => <tr key={r.n[1]}><td>{t(r.n)}{r.est && ' *'}</td><td>{r.q}</td><td>{r.ils}</td><td>{r.q * r.ils}</td></tr>)}
                 <tr class="sum"><td colSpan={3}>{T('الإجمالي', 'Total')}</td><td>{b.total.toLocaleString('en-US')}</td></tr>

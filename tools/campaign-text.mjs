@@ -42,7 +42,7 @@ function body(i) {
       case 'concept': return `<p><i>${t(b.t)}</i></p>`;
       case 'money': return `<p>${t(moneyAtLaunch())}</p>`;
       case 'table': return `<table>${row(b.head, 'th')}${b.rows.map((r) => row(r, 'td')).join('')}${b.total ? `<tr>${b.total.map((c) => `<td><b>${t(c)}</b></td>`).join('')}</tr>` : ''}</table>`;
-      case 'prices': return `<h3>${t(b.h)}</h3><table><tr>${b.head.map((h) => `<th>${t(h)}</th>`).join('')}</tr>${b.items.map((x) => `<tr><td>${t(x.n)}</td><td><bdi dir="ltr">${x.world}</bdi></td><td>${x.ils} ${i ? 'ILS' : 'شيكل'}</td></tr>`).join('')}</table><p><i>${t(b.note)}</i></p>`;
+      case 'prices': return `<h3>${t(b.h)}</h3><table><tr>${b.head.map((h) => `<th>${t(h)}</th>`).join('')}</tr>${b.items.map((x) => `<tr><td>${t(x.n)}</td><td><bdi dir="ltr">${x.world}</bdi></td><td>${i ? `ILS ${x.ils}` : `${x.ils} شيكل`}</td></tr>`).join('')}</table><p><i>${t(b.note)}</i></p>`;
       case 'parts': return `<h3>${t(b.h)}</h3><ul>${b.rows.map((r) => `<li>${t(r.n)}${r.est ? ' *' : ''}: ${r.q} × ${r.ils} ₪ = ${r.q * r.ils} ₪</li>`).join('')}</ul>`;
       case 'note': return `<p><i>${t(b.t)}</i></p>`;
       case 'packs': return `<h3>${t(b.h)}</h3><ul>${CAMPAIGN.packages.map((k) => `<li><b>${money(k.v)}</b>: ${t(k.long)}</li>`).join('')}</ul>`;
