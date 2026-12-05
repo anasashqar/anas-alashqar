@@ -13,4 +13,4 @@ npm run dev
 2. من لوحة **Cloudflare Pages** ← **Connect to Git** ← اختر المستودع:
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-3. ملف الـ PDF التوثيقي مرفق في `public/dossier.pdf` للتحميل المباشر من الموقع، كما يمكن طباعة الصفحة كـ PDF من المتصفح (`@media print` مخصّص).
+3. النشر تلقائي مع كل دفع إلى فرع `main`.

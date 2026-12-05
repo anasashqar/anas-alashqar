@@ -244,30 +244,7 @@ button { font-family: inherit; cursor: pointer; }
 .topbar-text {
   color: rgba(246, 240, 228, 0.92);
 }
-.topbar-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-inline-start: 4px;
-  padding-bottom: 1px;
-  border-bottom: 1px solid rgba(243, 136, 146, 0.52);
-  color: #f38892;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: color .2s var(--ease), border-color .2s var(--ease);
-}
-.topbar-cta-arrow {
-  display: inline-block;
-  transition: transform .24s var(--ease);
-}
-.topbar-cta:hover {
-  color: #fff;
-  border-color: var(--thread-red);
-}
-.topbar-cta:hover .topbar-cta-arrow {
-  transform: translateX(-3px);
-}
+
 .topbar-loc {
   position: absolute;
   left: clamp(1rem, 3vw, 2rem);
@@ -402,19 +379,20 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute;
   top: 0;
   bottom: 0;
-  width: clamp(46px, 4.2vw, 84px);
   display: flex;
+  direction: ltr;
   pointer-events: none;
   opacity: 0.52;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
 }
-.hero-drape.right { right: 0; flex-direction: row; }
-.hero-drape.left { left: 0; flex-direction: row-reverse; }
+.hero-drape.right { right: 0; flex-direction: row-reverse; }
+.hero-drape.left { left: 0; flex-direction: row; }
 .drape-net {
-  flex: 1;
+  flex: none;
+  width: 48px;
   background-image: var(--pat-fishnet);
-  background-size: 22px 22px;
+  background-size: 24px 24px;
   opacity: 0.42;
 }
 .drape-vine {
@@ -435,9 +413,7 @@ button { font-family: inherit; cursor: pointer; }
   z-index: 1;
 }
 .hs-1 { top: 30px; left: clamp(68px, 6.8vw, 140px); }
-.hs-2 { top: 38px; right: clamp(72px, 5vw, 128px); }
 .hs-3 { bottom: 30px; left: clamp(78px, 8vw, 160px); }
-.hs-4 { bottom: 48px; right: clamp(72px, 5vw, 128px); }
 
 /* Full-width Horizontal Embroidered Tatreez Ribbon + Centered Circular Medallion (Image 1) */
 .tatreez-ribbon {
@@ -457,7 +433,7 @@ button { font-family: inherit; cursor: pointer; }
 .tr-stars-strip {
   height: 26px;
   background-image: var(--pat-tatreez-tile);
-  background-repeat: repeat-x;
+  background-repeat: round no-repeat;
   background-position: center;
   background-size: 36px 26px;
   opacity: 0.88;
@@ -503,13 +479,6 @@ button { font-family: inherit; cursor: pointer; }
   margin: 0 auto;
   cursor: default;
   user-select: none;
-}
-.arch-halo {
-  position: absolute;
-  inset: -10px -34px -10px -34px;
-  width: calc(100% + 68px);
-  height: calc(100% + 20px);
-  pointer-events: none;
 }
 .arch-photo-mask {
   position: absolute;
@@ -591,28 +560,6 @@ button { font-family: inherit; cursor: pointer; }
 }
 .hero-rule { border: none; border-top: 1px dashed var(--line-strong); margin-bottom: 18px; }
 
-.meta-cols { display: flex; flex-wrap: wrap; gap: 16px 34px; margin-bottom: 24px; }
-.meta-col small {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--thread-red);
-  letter-spacing: 0.04em;
-  margin-bottom: 4px;
-}
-.meta-col span { font-size: 15px; font-weight: 700; color: var(--ink); }
-.path-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: var(--card);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
-  padding: 3px 10px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-}
 .mini-star { flex: none; }
 
 /* Restrained, unified 8px buttons (Image 6 — no bulky cylindrical pills!) */
@@ -701,11 +648,6 @@ button { font-family: inherit; cursor: pointer; }
 .band-thread.top { top: 14px; }
 .band-thread.bot { bottom: 14px; }
 
-/* Keffiyeh net on every dark surface */
-.statement-band::before, .projects-band::before, .site-footer::before { content: ''; position: absolute; inset: 0; background-image: var(--pat-fishnet-light); background-size: 30px 30px; pointer-events: none; }
-.statement-band::before { opacity: 0.2; -webkit-mask-image: radial-gradient(ellipse 62% 72% at center, rgba(0, 0, 0, 0.3) 35%, #000 100%); mask-image: radial-gradient(ellipse 62% 72% at center, rgba(0, 0, 0, 0.3) 35%, #000 100%); }
-.projects-band::before { opacity: 0.16; }
-.site-footer::before { opacity: 0.1; }
 .site-footer > .wrap { position: relative; }
 
 .statement-in {
@@ -1064,16 +1006,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: var(--r-xs);
   font-variant-numeric: tabular-nums;
 }
-.tl-source {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--ink-2);
-  background: var(--paper-2);
-  border: 1px solid var(--line);
-  padding: 2px 8px;
-  border-radius: var(--r-xs);
-}
-.tl-cat { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+
 .tl-body h3 {
   font-family: var(--fd);
   font-size: 21px;
@@ -1338,80 +1271,6 @@ button { font-family: inherit; cursor: pointer; }
 }
 .stitched-inner { position: relative; z-index: 2; }
 
-.fsc-top {
-  display: grid;
-  grid-template-columns: 1.35fr 0.95fr;
-  gap: 22px;
-  align-items: center;
-  margin-bottom: 18px;
-}
-.fsc-copy p { font-family: var(--fs); font-size: 16.8px; line-height: 1.8; color: var(--ink-2); margin-bottom: 12px; }
-.fsc-copy p:last-child { margin-bottom: 0; }
-.fsc-photos { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 10px; align-items: stretch; }
-.fsc-thumb {
-  border: 1px solid rgba(27, 24, 19, 0.16);
-  border-radius: var(--r-md);
-  overflow: hidden;
-  padding: 4px;
-  background: var(--card);
-  height: 200px;
-  transition: transform .52s var(--ease-spring), border-color .32s var(--ease);
-}
-.fsc-thumb:hover { transform: translateY(-2px); border-color: var(--thread-red); }
-.fsc-thumb img { width: 100%; height: 100%; border-radius: 4px; object-fit: cover; transition: transform .56s var(--ease-spring); }
-.fsc-thumb:hover img { transform: scale(1.04); }
-
-.bom-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
-.stat-pill {
-  background: var(--paper);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
-  padding: 4px 12px;
-  font-size: 13px;
-  color: var(--ink-2);
-}
-.stat-pill b { color: var(--ink); font-weight: 800; }
-.stat-pill.red { background: var(--thread-red); border-color: var(--thread-red); color: var(--paper); }
-.stat-pill.red b { color: var(--paper); }
-
-.bom-toggle-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line-strong);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 700;
-  transition: background-color .18s, border-color .18s;
-}
-.bom-toggle-btn:hover { background: var(--paper-2); border-color: var(--ink); }
-.bom-chev { display: inline-block; transition: transform .24s var(--ease); color: var(--thread-red); }
-.bom-toggle-btn[aria-expanded='true'] .bom-chev { transform: rotate(180deg); }
-
-.bom-drawer { margin-top: 14px; }
-.bom-wrap { background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-sm); overflow-x: auto; }
-.bom-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.bom-tbl th {
-  background: var(--paper-2);
-  color: var(--ink);
-  font-weight: 700;
-  text-align: right;
-  padding: 10px 12px;
-  border-bottom: 1.5px solid var(--line-strong);
-  white-space: nowrap;
-}
-.bom-tbl td { padding: 9px 12px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
-.bom-tbl tr:last-child td { border-bottom: none; }
-.bom-tbl td.num, .bom-tbl th.num { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bom-tbl td.en { font-weight: 700; color: var(--ink); direction: ltr; text-align: left; }
-.bom-tbl tfoot td { background: var(--ink-dark); color: var(--paper); font-weight: 800; padding: 12px 14px; }
-.bom-note { margin-top: 10px; font-size: 13px; color: var(--ink-3); }
-
 /* =========================================================
    05 FROM GAZA, PALESTINE — HISTORIC PALESTINE MAP
    ========================================================= */
@@ -1421,19 +1280,7 @@ button { font-family: inherit; cursor: pointer; }
   gap: 28px;
   align-items: center;
 }
-.gaza-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: var(--paper);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-xs);
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--thread-red);
-  margin-bottom: 12px;
-}
+
 .gaza-copy h3 {
   font-family: var(--fd);
   font-size: clamp(23px, 2.3vw, 28px);
@@ -1449,29 +1296,7 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--ink-2);
   margin-bottom: 18px;
 }
-.gaza-facts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-.gaza-fact {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  padding: 10px 12px;
-}
-.gaza-fact small {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--thread-red);
-  margin-bottom: 3px;
-}
-.gaza-fact strong {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--ink);
-}
+
 .gaza-map-col {
   display: flex;
   flex-direction: column;
@@ -1538,11 +1363,6 @@ button { font-family: inherit; cursor: pointer; }
   stroke-width: 4px;
   stroke-linejoin: round;
   user-select: none;
-}
-.map-credit {
-  font-size: 11px;
-  color: var(--ink-3);
-  text-align: center;
 }
 
 /* =========================================================
@@ -1787,19 +1607,9 @@ button { font-family: inherit; cursor: pointer; }
   flex-wrap: wrap;
   margin-bottom: 32px;
 }
-.band-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #e86b76;
-  letter-spacing: 0.06em;
-  margin-bottom: 10px;
-}
+
 .band-title { font-family: var(--fd); font-size: clamp(34px, 4vw, 50px); line-height: 1.15; color: #fff; font-weight: 700; }
 .band-title em { font-style: normal; color: var(--thread-red); font-weight: 400; }
-.band-sub { font-size: 15px; color: rgba(246, 240, 228, 0.7); max-width: 440px; }
 
 .proj-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .proj-tile {
@@ -1957,47 +1767,12 @@ button { font-family: inherit; cursor: pointer; }
 /* =========================================================
    HORIZONTAL KEFFIYEH + OLIVE DIVIDER BAND (Image 7 + Image 2 crisp two-tone)
    ========================================================= */
-.horiz-keffiyeh {
-  background: var(--paper);
-}
-.hk-fishnet {
-  position: relative;
-  height: 28px;
-  background: var(--paper);
-  border-top: 1px solid rgba(27, 24, 19, 0.34);
-}
-.hk-fishnet::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--pat-fishnet);
-  background-size: 22px 22px;
-  opacity: 0.56;
-  pointer-events: none;
-}
-.hk-olive {
-  background: var(--paper);
-  border-top: 3px solid #2e2922;
-  border-bottom: 3px solid #2e2922;
-  padding: 2px 0;
-}
-.hk-olive-track {
-  position: relative;
-  height: 30px;
-  border-top: 1.5px solid #2e2922;
-  border-bottom: 1.5px solid #2e2922;
-}
-.hk-olive-track::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--pat-olive-h);
-  background-repeat: repeat-x;
-  background-position: 0 center;
-  background-size: 40px 26px;
-  opacity: 0.9;
-  pointer-events: none;
-}
+.horiz-keffiyeh { background: var(--paper); border-block: 1px solid rgba(27, 24, 19, 0.34); }
+.hk-fishnet { position: relative; height: 24px; }
+.hk-fishnet::before { content: ''; position: absolute; inset: 0; background: var(--pat-fishnet) 0 0 / 24px 24px; background-repeat: round no-repeat; opacity: 0.56; pointer-events: none; }
+.hk-olive { border-top: 1.5px solid #2e2922; }
+.hk-olive-track { position: relative; height: 30px; }
+.hk-olive-track::before { content: ''; position: absolute; inset: 0; background: var(--pat-olive-h) 0 center / 40px 26px; background-repeat: round no-repeat; opacity: 0.9; pointer-events: none; }
 
 .site-footer {
   background: var(--ink-dark);
@@ -2351,7 +2126,6 @@ dialog.viewer::backdrop { background: #12100d; }
 .closing-title.long { max-width: 24ch; margin-inline: auto; margin-bottom: 14px; font-size: clamp(25px, 2.9vw, 36px); line-height: 1.5; text-wrap: balance; }
 .closing-title.long em { display: block; }
 .closing-text { max-width: 56ch; margin: 0 auto 22px; font-family: var(--fs); font-size: 16.5px; line-height: 1.8; color: var(--ink-2); }
-.cc-mail { justify-self: center; font-size: 12.5px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Donation dialog */
 .don-box .lb-title { margin: 0; }
@@ -2374,8 +2148,8 @@ dialog.viewer::backdrop { background: #12100d; }
 
 /* Note: Keep user-requested UI transitions active even when OS window animations are disabled */
 
-@media (max-width: 1460px) {
-  .hs-2, .hs-4 { display: none; }
+@media (max-width: 1300px) {
+  .drape-net { width: 24px; }
 }
 @media (max-width: 1080px) {
   .hero-drape { display: none; }
@@ -2397,6 +2171,7 @@ dialog.viewer::backdrop { background: #12100d; }
 }
 @media (max-width: 640px) {
   .topbar-loc { display: none; }
+  .topbar-sep { display: none; }
   .share-dialog { grid-template-columns: 1fr; }
   .share-card-side { display: none; }
   .share-main-side { padding: 20px; }
@@ -2414,14 +2189,14 @@ dialog.viewer::backdrop { background: #12100d; }
   .share-fab { width: 48px; height: 48px; padding: 0; justify-content: center; bottom: 14px; inset-inline-end: 14px; }
   .share-fab span { display: none; }
   .vw-nav { width: 36px; height: 36px; background: rgba(18, 16, 13, 0.6); }
-  .hs-2, .hs-3, .hs-4 { display: none; }
+  .hs-3 { display: none; }
   .hs-1 { width: 58px; height: 58px; top: 18px; left: 14px; }
   .cta-crimson { height: 38px; padding: 0 13px; font-size: 13.5px; }
   .arch-stage { width: 304px; height: 368px; }
   .arch-svg { height: 354px; }
   .arch-photo-mask { top: 18px; left: 18px; right: 18px; bottom: 26px; }
   .arch-medallion { width: 52px; height: 52px; bottom: -2px; }
-  .journey-grid, .legacy-grid, .proj-grid, .gaza-facts { grid-template-columns: 1fr; }
+  .journey-grid, .legacy-grid, .proj-grid { grid-template-columns: 1fr; }
   .post-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-card { flex: 0 0 218px; height: 286px; }
   .closing-art { display: none; }

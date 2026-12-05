@@ -54,43 +54,6 @@ export function ArchTatreezFrame() {
   );
 }
 
-/** Symmetrical Palestinian Tatreez geometric '×' stitch clusters flanking the arch (exact Image 3!) */
-export function ArchCrossHalo() {
-  // Structured tatreez grid coordinates matching Image 3: upright crisp blush '×' motifs in balanced left/right columns
-  const step = 38;
-  const cols: [number, number][] = [
-    // Left flank diamond clusters
-    [20, 74], [20, 112],
-    [58, 112],
-    [20, 198], [20, 236], [-18, 236], [58, 236], [20, 274],
-    [20, 344], [20, 382], [58, 382],
-    // Right flank mirror clusters
-    [360, 74], [360, 112],
-    [322, 112],
-    [360, 198], [360, 236], [398, 236], [322, 236], [360, 274],
-    [360, 344], [360, 382], [322, 382],
-    // Top crown accent stitches
-    [114, 18], [266, 18],
-  ];
-  void step;
-
-  return (
-    <svg class="arch-halo" viewBox="-40 -10 460 460" fill="none" aria-hidden="true">
-      {cols.map(([x, y], i) => (
-        <g key={i} transform={`translate(${x},${y})`}>
-          <path
-            d="M-11 -11L11 11M11 -11L-11 11"
-            stroke="#b3202c"
-            stroke-opacity="0.11"
-            stroke-width="6.5"
-            stroke-linecap="round"
-          />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 /** Authentic 8-point Palestinian Tatreez cross-stitch star (13×13 stitch grid: crimson, olive green, ink center) */
 const TATREEZ_STAR_STITCHES: [number, number, 'red' | 'green' | 'ink'][] = [
   [6, 0, 'red'],

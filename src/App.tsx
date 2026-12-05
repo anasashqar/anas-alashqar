@@ -12,7 +12,6 @@ import {
 } from './data/profile';
 import {
   ArchTatreezFrame,
-  ArchCrossHalo,
   TatreezStar,
   MiniStar,
   CpuEmblem,
@@ -172,7 +171,6 @@ export function App() {
         <HeroShell
           media={
             <div class="arch-stage">
-              <ArchCrossHalo />
               <div class="arch-photo-mask">
                 <img src="/media/anas-portrait.webp" alt={SITE.fullName} fetchpriority="high" />
               </div>
@@ -194,7 +192,7 @@ export function App() {
           <hr class="hero-rule" />
           <div class="btn-cluster">
             <a href="#archive" class="btn-primary">
-              <span>سجل الإنجازات والشهادات</span>
+              <span>الإنجازات والشهادات</span>
               <span aria-hidden="true">↓</span>
             </a>
             <a href="#projects" class="btn-outline">
@@ -240,7 +238,7 @@ export function App() {
 
                 <div class="tracks-kicker">
                   <TatreezStar size={16} />
-                  <span>محاور المسيرة الرئيسية</span>
+                  <span>المحاور</span>
                 </div>
                 <div class="journey-grid">
                   {JOURNEY_TRACKS.map((track) => (
@@ -453,10 +451,6 @@ export function App() {
                 <div class="stitched-card gaza-card">
                   <div class="stitched-inner gaza-grid">
                     <div class="gaza-copy">
-                      <span class="gaza-badge">
-                        <MiniStar size={12} />
-                        <span>قطاع غزة · فلسطين</span>
-                      </span>
                       <h3>من هذه المدينة وُلدت كل فكرة وكل مشروع.</h3>
                       <p>
                         العمل من غزة يعني أن تتعلّم وتبني مشاريعك وسط انقطاع الكهرباء وضعف الإنترنت وإغلاق المعابر؛ أن تبحث عن حلول حقيقية لمشاكل تراها أمامك كل يوم، وتواصل التطوير رغم كل الظروف.
@@ -501,7 +495,7 @@ export function App() {
                 <span>المعرض · {GALLERY_STRIP.length} لقطة</span>
               </div>
               <h2 class="gallery-title">
-                لقطات من <em>الميدان والمنصات</em>
+                من <em>الميدان والمنصات</em>
               </h2>
             </div>
 
@@ -608,10 +602,6 @@ export function App() {
           <div class="wrap projects-band-in reveal" data-reveal>
             <div class="band-head">
               <div>
-                <div class="band-kicker">
-                  <MiniStar size={13} />
-                  <span>أنظمة وتطبيقات منجزة</span>
-                </div>
                 <h2 class="band-title">
                   الأعمال <em>التقنية.</em>
                 </h2>
@@ -643,7 +633,7 @@ export function App() {
           <div class="band-thread bot" aria-hidden="true" />
         </section>
 
-        <ClosingBand id="contact" kicker="تعاون هندسي · تطوير أنظمة" title="فكرة هندسية أو" em="تعاون قادم؟">
+        <ClosingBand id="contact" kicker="تواصل" title="فكرة هندسية أو" em="تعاون قادم؟">
           <a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="btn-primary">
             <span>تواصل عبر واتساب</span>
             <span aria-hidden="true">←</span>

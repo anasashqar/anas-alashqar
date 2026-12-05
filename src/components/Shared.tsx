@@ -186,9 +186,7 @@ export function HeroShell({ media, wide, children }: { media: ComponentChildren;
       {!wide && (
         <>
           <TatreezStar size={94} className="hero-star hs-1" opacity={0.92} />
-          <TatreezStar size={44} className="hero-star hs-2" opacity={0.55} />
           <TatreezStar size={84} className="hero-star hs-3" opacity={0.88} />
-          <TatreezStar size={40} className="hero-star hs-4" opacity={0.48} />
         </>
       )}
       <div class={`wrap profile-hero-grid ${wide ? 'wide' : ''}`}>
@@ -388,7 +386,7 @@ export function SiteFooter({ en, links }: { en?: boolean; links: NavLink[] }) {
           <div class="footer-grid">
             <div>
               <div class="footer-brand">{en ? 'Anas' : SITE.firstName} <em>{en ? 'Al-Ashqar' : SITE.lastName}</em></div>
-              <p class="footer-bio">{en ? SITE.subtitleEn : SITE.subtitle}</p>
+              <p class="footer-bio">{en ? SITE.locationEn : SITE.location}</p>
             </div>
             <div class="footer-col">
               <h4>{en ? 'Pages' : 'الأقسام'}</h4>
