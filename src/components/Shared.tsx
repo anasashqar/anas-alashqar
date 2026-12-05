@@ -82,7 +82,7 @@ export function useSpy(ids: string[]) {
 }
 
 export interface NavLink { href: string; label: string }
-export interface Action extends NavLink { onClick?: () => void }
+export interface Action extends NavLink { onClick?: () => void; heart?: boolean }
 
 const act = (a: Action) => a.onClick && ((e: Event) => { e.preventDefault(); a.onClick!(); });
 
@@ -164,8 +164,10 @@ export function SiteHeader({ en, home, nav, active, cta, tools, announce }: {
           </nav>
           <div class="header-tools">
             {tools}
-            <a href={cta.href} class="cta-crimson" onClick={act(cta) || undefined}>
-              <svg {...stroke}><path d="M12 5v14M5 12h14" /></svg>
+            <a href={cta.href} class={`cta-crimson ${cta.heart ? 'heart' : ''}`} onClick={act(cta) || undefined}>
+              {cta.heart
+                ? <svg {...stroke}><path d="M12 20s-8-4.8-8-11a4.4 4.4 0 0 1 8-2.5 4.4 4.4 0 0 1 8 2.5c0 6.2-8 11-8 11z" /></svg>
+                : <svg {...stroke}><path d="M12 5v14M5 12h14" /></svg>}
               <span>{cta.label}</span>
             </a>
           </div>
@@ -181,10 +183,14 @@ export function HeroShell({ media, wide, children }: { media: ComponentChildren;
       {['right', 'left'].map((side) => (
         <div class={`hero-drape ${side}`} key={side} aria-hidden="true"><div class="drape-net" /><div class="drape-vine" /></div>
       ))}
-      <TatreezStar size={94} className="hero-star hs-1" opacity={0.92} />
-      <TatreezStar size={44} className="hero-star hs-2" opacity={0.55} />
-      {!wide && <TatreezStar size={84} className="hero-star hs-3" opacity={0.88} />}
-      <TatreezStar size={40} className="hero-star hs-4" opacity={0.48} />
+      {!wide && (
+        <>
+          <TatreezStar size={94} className="hero-star hs-1" opacity={0.92} />
+          <TatreezStar size={44} className="hero-star hs-2" opacity={0.55} />
+          <TatreezStar size={84} className="hero-star hs-3" opacity={0.88} />
+          <TatreezStar size={40} className="hero-star hs-4" opacity={0.48} />
+        </>
+      )}
       <div class={`wrap profile-hero-grid ${wide ? 'wide' : ''}`}>
         {media}
         <div class="hero-copy-col">{children}</div>
@@ -199,8 +205,16 @@ export function ShareFab({ label, url, title, onOpen }: { label: string; url: st
     if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ url, title }).catch(() => {});
     else onOpen();
   };
+  // it appears once the visitor has read past the first screen
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const check = () => setShown(window.scrollY > window.innerHeight * 0.6);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    return () => window.removeEventListener('scroll', check);
+  }, []);
   return (
-    <button type="button" class="share-fab" onClick={share} aria-label={label} title={label}>
+    <button type="button" class={`share-fab ${shown ? 'on' : ''}`} onClick={share} aria-label={label} title={label}>
       <ShareIcon />
       <span>{label}</span>
     </button>

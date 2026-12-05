@@ -5,11 +5,11 @@ import './styles/support.css';
 import { MiniStar, TatreezRibbonDivider } from './components/Motifs';
 import {
   CampaignCard, ClosingBand, DonateDialog, HeroShell, Lightbox, ShareDialog, ShareFab, ShareIcon, SiteFooter, SiteHeader,
-  moneyLine, useReveal, useSpy, type LightboxState,
+  money, moneyLine, useReveal, useSpy, type LightboxState,
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
 import { SETTINGS } from './data/settings';
-import { CLOSING, COVER, KICKER, LEAD, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
+import { CLOSING, COVER, HERO_GOAL, HERO_LINE, KICKER, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
 
 type Lang = 'ar' | 'en';
 const M = '/media/support';
@@ -158,7 +158,7 @@ function Page() {
         home="/"
         nav={nav}
         active={active}
-        cta={{ ...donate, label: T('تبرّع', 'Donate') }}
+        cta={{ ...donate, label: T('تبرّع', 'Donate'), heart: true }}
         tools={<button type="button" class="hero-quiet-link" onClick={() => setLang(en ? 'ar' : 'en')}>{T('English', 'عربي')}</button>}
       />
 
@@ -174,7 +174,7 @@ function Page() {
                 aria-label={T('شاهد الفريق', 'Watch the team')}
               >
                 <img src={`${M}/students/coach-team.webp`} alt={t(COVER)} />
-                <i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg></i>
+                <i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg>{T('شاهد', 'Watch')}</i>
               </button>
               <figcaption>{t(COVER)}</figcaption>
             </figure>
@@ -182,7 +182,8 @@ function Page() {
         >
           <div class="breadcrumb"><MiniStar size={11} /><span>{t(KICKER)}</span></div>
           <h1 class="profile-title camp-title">{heading.replace(em, '')}<em>{em}</em></h1>
-          <p class="profile-sub camp-lead">{t(LEAD)}</p>
+          <p class="profile-sub camp-lead">{t(HERO_LINE)}</p>
+          <p class="camp-goal"><b class="ltr">{money(CAMPAIGN.goal)}</b><span>{t(HERO_GOAL)}</span></p>
           <div class="btn-cluster">
             {donateButton}
             <a class="btn-outline" href="#desk">{T('اقرأ القصة', 'Read the story')}</a>

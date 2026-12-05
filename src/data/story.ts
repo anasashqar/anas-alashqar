@@ -29,6 +29,9 @@ export const LEAD: L = [
   'أدرّب مجد والبراء وعلي، ثلاثة طلاب في الصف الثامن، لخوض الموسم السادس من «تحدي علوم المستقبل» بعربة تكتشف حفر الطريق. تدريبنا قطع شوطاً على شاشة اللابتوب، لكن المسابقة لا تقبل مشروعاً بلا عتاد حقيقي، وآخر موعد للتسليم 17 مارس 2027. أحتاج 1,790 دولاراً لشراء القطع وتشغيل التدريب حتى نضع عربتهم على الأرض.',
   'I am coaching Majd, Al-Baraa and Ali, three eighth graders, for Season 6 of the Future Science Challenge with a rover that detects potholes. Our training has come a long way on a laptop screen, but the competition accepts no project without real hardware, and the final deadline is 17 March 2027. I need $1,790 to buy parts and keep the training running until their rover is on the ground.',
 ];
+/** سطرا الشاشة الأولى، وتحتهما المبلغ والموعد */
+export const HERO_LINE: L = ['أدرّب مجد والبراء وعلي على بناء عربة تكتشف حفر الطريق، والمسابقة لا تقبل مشروعاً بلا عتاد حقيقي.', 'I am coaching Majd, Al-Baraa and Ali to build a pothole-finding rover, and the competition accepts no project without real hardware.'];
+export const HERO_GOAL: L = ['للقطع والتدريب، وآخر موعد للتسليم 17 مارس 2027', 'for parts and training. Final submission: 17 March 2027'];
 export const COVER: L = ['أنس الأشقر مع مجد والبراء وعلي أثناء جلسة التدريب، غزة، نوفمبر 2026', 'Anas Al-Ashqar with Majd, Al-Baraa and Ali during a training session, Gaza, November 2026'];
 
 export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
