@@ -38,7 +38,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
   {
     id: 'desk',
     h: ['القصة تبدأ من طاولة فارغة', 'The story starts at an empty table'],
-    nav: ['الطاولة', 'The table'],
+    nav: ['القصة', 'Story'],
     blocks: [
       p('في كل لقاء مع فريق «نبراس»، نجلس حول طاولة مدرسية واحدة؛ ثلاث شاشات مفتوحة، ودفاتر صغيرة، ولا شيء آخر فوق الخشب. يجرّ مجد سلكاً افتراضياً بالفأرة داخل متصفح الإنترنت، فيضيء مصباح أخضر صغير على الشاشة. يكتب البراء بضعة أسطر، فيدور محرك مرسوم داخل المحاكي. يبتسم علي وهو يرى العجلات تتحرك، ثم يرفع رأسه إلى طاولة لا تحمل مقاومةً واحدة ولا بطاريةً واحدة.', 'At every session of Team Nibras we sit around one school table: three open screens, small notebooks, and nothing else on the wood. Majd drags a virtual wire with the mouse inside a browser, and a small green lamp lights up on screen. Al-Baraa writes a few lines and a drawn motor spins inside the simulator. Ali smiles as the wheels move, then looks up at a table that holds not one resistor and not one battery.'),
       p('أنا أنس الأشقر، طالب هندسة أنظمة الحاسوب في جامعة الأزهر بغزة، وبدأت علاقتي بالروبوتات والإلكترونيات عام 2014. أعرف جيداً الفرق بين أن ترى محركاً يدور على شاشة، وبين أن تشعر به يرتجّ للمرة الأولى بين أصابعك. تلك اللحظة تحديداً هي التي حوّلتني من مستخدم للتقنية إلى صانع لها، وهي اللحظة التي أريد أن يعيشها هؤلاء الفتيان اليوم، رغم أنني فقدت في الحرب أدوات التدريب التي كنت أعمل بها.', 'I am Anas Al-Ashqar, a computer systems engineering student at Al-Azhar University in Gaza, and I started with robotics and electronics in 2014. I know the difference between watching a motor turn on a screen and feeling it shudder between your fingers for the first time. That moment turned me from someone who uses technology into someone who makes it, and it is the moment I want these boys to have now, even though I lost my training tools in the war.'),
@@ -49,7 +49,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
   {
     id: 'start',
     h: ['شرطٌ واحد يفصلنا عن خط البداية', 'One condition stands between us and the starting line'],
-    nav: ['خط البداية', 'Starting line'],
+    nav: ['المسابقة', 'Competition'],
     blocks: [
       p('تنظم مؤسسة حمدان بن راشد آل مكتوم للعلوم الطبية والتربوية الموسم السادس من «تحدي علوم المستقبل» للطلبة العرب تحت عنوان «مستقبل الطرق والتنقل» وشعار «الطريق الأذكى». فريقنا مسجّل ومقبول، وتنص قواعد المسابقة بوضوح على أن يجمع كل مشروع بين البرمجة وعتاد حقيقي، وأن يُسلّم كاملاً بين 18 فبراير و17 مارس 2027، قبل إعلان النتائج في 29 أبريل.', 'The Hamdan bin Rashid Al Maktoum Foundation for Medical and Educational Sciences runs Season 6 of the Future Science Challenge for Arab students under the theme of the future of roads and mobility, “The Smarter Road”. Our team is registered and accepted. The rules are clear: every project must combine software with real hardware, and be submitted complete between 18 February and 17 March 2027, with results announced on 29 April.'),
       p('نحن في سباق مع الوقت ومع السوق المحلي؛ ندرّب في غزة وسط انقطاع الكهرباء وندرة القطع وارتفاع أسعارها أضعافاً. ومع ذلك لا نريد أن يدخل مجد والبراء وعلي المسابقة بصفة «حالة إنسانية» يُغضّ الطرف عن نقص مشروعها. نريد أن يقفوا أمام المحكّمين بعربة تعمل فعلاً، يشرحون دوائرها بثقة، ويدافعون عن قراراتهم الهندسية كأي فريق منافس.', 'We are racing both time and the local market, training in Gaza through power cuts, scarce parts and prices several times higher. Even so, we do not want Majd, Al-Baraa and Ali to enter as a “humanitarian case” whose incomplete project gets waved through. We want them to stand before the judges with a rover that actually works, explain its circuits with confidence, and defend their engineering choices like any competing team.'),
@@ -59,7 +59,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
   {
     id: 'build',
     h: ['من شوارعنا المكسّرة إلى مسار الاختبار', 'From our broken streets to the test track'],
-    nav: ['العربة', 'The rover'],
+    nav: ['المشروع', 'Project'],
     blocks: [
       p('طلب الموسم السادس من الطلاب أن ينظروا إلى الطرق من حولهم، ويلتقطوا مشكلة حقيقية يحلّونها بالتقنية. في غزة، لا يحتاج الطالب إلى خيال واسع ليجد مشكلة في الطريق؛ يكفي أن يمشي دقائق قليلة وسط الشوارع المتضررة والحفر الغارقة بمياه الشتاء وهو في طريقه إلى الجلسة التدريبية.', 'This season asks students to look at the roads around them and pick a real problem to solve with technology. In Gaza that takes little imagination: a few minutes’ walk to a training session, through damaged streets and potholes full of winter water, is enough.'),
       p('من هنا خرج سؤالنا البسيط: هل نستطيع بناء عربة صغيرة تمشي على مسار، فتشعر بالحفرة، وتلتقط لها صورة، وتثبّت مكانها تلقائياً على خريطة؟', 'From there came our simple question: can we build a small rover that drives a track, feels a pothole, photographs it and pins its place on a map by itself?'),
@@ -111,7 +111,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
   {
     id: 'who',
     h: ['من يقود الفريق، وكيف تحفظون حقكم في المتابعة؟', 'Who leads the team, and how you keep track'],
-    nav: ['المدرب', 'The coach'],
+    nav: ['المدرب', 'Coach'],
     blocks: [
       p('أتولى الإشراف التقني والمالي الميداني على المبادرة بنفسي. تخرجتُ في مدرسة عرفات للموهوبين، وأدرس هندسة أنظمة الحاسوب في جامعة الأزهر بغزة، وأعمل في تطوير أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية. وخلال السنوات الماضية حملتُ مشاريع من غزة، بنيتُها أو أشرفتُ عليها، إلى منصات عربية ودولية:', 'I handle the technical and financial supervision on the ground myself. I graduated from Arafat School for the Gifted, study computer systems engineering at Al-Azhar University in Gaza, and develop web, AI and mapping systems. Over the past years I have carried projects from Gaza, ones I built or mentored, to Arab and international stages:'),
       { k: 'wins' },
