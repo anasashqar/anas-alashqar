@@ -1,12 +1,11 @@
 /// <reference types="vite/client" />
 /** الهيكل المشترك بين الموقع وصفحة الدعم: أي تعديل هنا يظهر في الصفحتين. */
 import type { ComponentChildren } from 'preact';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { CAMPAIGN, type L } from '../data/campaign';
 import { moneyAtLaunch } from '../data/money';
 import { ANNOUNCEMENT, SITE } from '../data/profile';
 import { SETTINGS } from '../data/settings';
-import { generateQrMatrix } from '../utils/qr';
 import { MiniStar, OliveBranchIllustration, TatreezStar, WatermelonIllustration } from './Motifs';
 
 export const money = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -480,9 +479,7 @@ export function ShareDialog({ en, url, heading, text, card, onClose }: {
   card: { image: string; name: string; sub: string };
   onClose: () => void;
 }) {
-  const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
-  const qr = useMemo(() => generateQrMatrix(url), [url]);
   const T = (ar: string, english: string) => (en ? english : ar);
   const u = encodeURIComponent(url);
   const s = encodeURIComponent(text);
@@ -494,22 +491,6 @@ export function ShareDialog({ en, url, heading, text, card, onClose }: {
       window.setTimeout(() => setCopied(false), 2200);
     }).catch(() => {});
   };
-  const downloadVCard = () => {
-    const vcf = [
-      'BEGIN:VCARD', 'VERSION:3.0', 'N:Alashqar;Anas Yousef;;;', `FN:${SITE.fullName}`,
-      'ORG:جامعة الأزهر - غزة | هندسة أنظمة الحاسوب',
-      'TITLE:تطوير أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية',
-      `TEL;TYPE=CELL,VOICE:${SITE.contact.whatsappDisplay.replace(/\s/g, '')}`,
-      `EMAIL;TYPE=INTERNET:${SITE.contact.email}`, `URL:${url}`, 'ADR;TYPE=HOME:;;غزة;;فلسطين;;Palestine', 'END:VCARD',
-    ].join('\r\n');
-    const href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = href;
-    a.download = 'Anas-Yousef-Alashqar.vcf';
-    a.click();
-    URL.revokeObjectURL(href);
-  };
-
   const targets: [string, string, string, ComponentChildren][] = [
     [`https://wa.me/?text=${s}%20${u}`, T('واتساب', 'WhatsApp'), 'sp-wa', <svg {...stroke}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>],
     [`https://www.facebook.com/sharer/sharer.php?u=${u}`, T('فيسبوك', 'Facebook'), 'sp-fb', 'f'],
@@ -543,19 +524,6 @@ export function ShareDialog({ en, url, heading, text, card, onClose }: {
             <span class="share-url-readout ltr">{url}</span>
             <button type="button" class={`share-copy-btn ${copied ? 'copied' : ''}`} onClick={copy}>{copied ? T('تم النسخ', 'Copied') : T('نسخ الرابط', 'Copy link')}</button>
           </div>
-          <div class="share-extras">
-            <button type="button" class="share-extra-btn" onClick={downloadVCard}>{T('بطاقة التواصل (vCard)', 'Contact card (vCard)')}</button>
-            <button type="button" class={`share-extra-btn ${showQr ? 'on' : ''}`} onClick={() => setShowQr(!showQr)}>{T('رمز QR', 'QR code')}</button>
-          </div>
-          {showQr && (
-            <div class="share-qr-box">
-              <svg class="share-qr-svg" viewBox={`-2 -2 ${qr.length + 4} ${qr.length + 4}`} role="img" aria-label="QR">
-                <rect x="-2" y="-2" width={qr.length + 4} height={qr.length + 4} fill="#fffaf1" />
-                {qr.map((row, r) => row.map((dark, c) => (dark ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#161310" /> : null)))}
-              </svg>
-              <div class="share-qr-meta"><strong>{T('امسح الرمز بكاميرا الهاتف', 'Scan with your phone camera')}</strong><span class="ltr">{host}</span></div>
-            </div>
-          )}
         </div>
       </div>
     </Modal>
