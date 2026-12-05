@@ -16,23 +16,28 @@ export type Block =
   | { k: 'sessions' }
   | { k: 'table'; head: [L, L]; rows: [L, L][]; total?: [L, L] }
   | { k: 'prices'; h: L; items: { n: L; world: string; ils: number; usd: number }[]; note: L }
+  | { k: 'packs'; h: L }
+  | { k: 'dots'; h: L; items: L[] }
   | { k: 'wins' }
   | { k: 'money' };
 
 const p = (ar: string, en: string, lead?: L): Block => ({ k: 'p', t: [ar, en], lead });
 
-export const KICKER: L = ['حملة جارية · غزة · تحدي علوم المستقبل (الموسم السادس)', 'Ongoing campaign · Gaza · Future Science Challenge (Season 6)'];
-export const TITLE: L = ['ثلاثة طلاب في غزة يجهّزون عربة ذكية لمسابقة عربية، ولم يلمسوا سلكاً واحداً بعد', 'Three students in Gaza are preparing a smart rover for an Arab competition, and have not touched a single wire yet'];
+export const KICKER: L = ['تحدي علوم المستقبل · الموسم السادس', 'Future Science Challenge · Season 6'];
+export const TITLE: L = ['ثلاثة طلاب في غزة يصمّمون عربة تكشف حفر الطريق، ولم يلمسوا سلكاً واحداً بعد', 'Three students in Gaza are designing a pothole rover, and have not touched a single wire yet'];
 /** الكلمات المميّزة بالأحمر في آخر العنوان */
 export const TITLE_EM: L = ['ولم يلمسوا سلكاً واحداً بعد', 'and have not touched a single wire yet'];
 export const LEAD: L = [
   'أدرّب مجد والبراء وعلي، ثلاثة طلاب في الصف الثامن، لخوض الموسم السادس من «تحدي علوم المستقبل» بعربة تكتشف حفر الطريق. تدريبنا قطع شوطاً على شاشة اللابتوب، لكن المسابقة لا تقبل مشروعاً بلا عتاد حقيقي، وآخر موعد للتسليم 17 مارس 2027. أحتاج 1,790 دولاراً لشراء القطع وتشغيل التدريب حتى نضع عربتهم على الأرض.',
   'I am coaching Majd, Al-Baraa and Ali, three eighth graders, for Season 6 of the Future Science Challenge with a rover that detects potholes. Our training has come a long way on a laptop screen, but the competition accepts no project without real hardware, and the final deadline is 17 March 2027. I need $1,790 to buy parts and keep the training running until their rover is on the ground.',
 ];
-/** سطرا الشاشة الأولى، وتحتهما المبلغ والموعد */
-export const HERO_LINE: L = ['أدرّب مجد والبراء وعلي على بناء عربة تكتشف حفر الطريق، والمسابقة لا تقبل مشروعاً بلا عتاد حقيقي.', 'I am coaching Majd, Al-Baraa and Ali to build a pothole-finding rover, and the competition accepts no project without real hardware.'];
-export const HERO_GOAL: L = ['للقطع والتدريب، وآخر موعد للتسليم 17 مارس 2027', 'for parts and training. Final submission: 17 March 2027'];
-export const COVER: L = ['أنس الأشقر مع مجد والبراء وعلي أثناء جلسة التدريب، غزة، نوفمبر 2026', 'Anas Al-Ashqar with Majd, Al-Baraa and Ali during a training session, Gaza, November 2026'];
+/** الشاشة الأولى: كل معلومة تظهر مرة واحدة بين العنوان وهذا السطر والرقمين وتعليق الصورة */
+export const HERO_LINE: L = ['المسابقة لا تقبل مشروعاً بلا عتاد حقيقي.', 'The competition accepts no project without real hardware.'];
+export const HERO_FACTS: { v: L; t: L }[] = [
+  { v: ['$1,790', '$1,790'], t: ['للقطع والتدريب', 'Parts and training'] },
+  { v: ['17 مارس 2027', '17 March 2027'], t: ['آخر موعد للتسليم', 'Submission deadline'] },
+];
+export const COVER: L = ['مجد والبراء وعلي مع مدربهم أنس، نوفمبر 2026', 'Majd, Al-Baraa and Ali with their coach Anas, November 2026'];
 
 export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
   {
@@ -100,7 +105,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
         [['رسوم الدفع والتحويل وفرق الصرف (تقدير)', 'Payment, transfer and exchange fees (estimate)'], ['$100', '$100']],
       ], total: [['الإجمالي', 'Total'], ['$1,790', '$1,790']] },
       { k: 'strong', t: ['بمجرد جمع أول 800 دولار، أبدأ فوراً بشراء قطع العربة ووضع أول دائرة حقيقية بين أيدي الطلاب.', 'As soon as the first $800 is in, I start buying the rover parts and putting the first real circuit in the students’ hands.'] },
-      p('ولا يشترط أن تغطي المبلغ وحدك؛ مساهمة بقيمة 25 دولاراً تشتري أول حساس يلمسه طالب، و75 دولاراً تضع لوحة Arduino وحساس مسافة بين يدي طالب، و150 دولاراً تؤمّن تشغيل لقاءاتنا شهراً ونصف الشهر، و400 دولار تغطي قطع العربة كاملة.', 'You need not cover it alone: $25 buys the first sensor a student touches, $75 puts an Arduino board and a distance sensor in a student’s hands, $150 keeps our sessions running for about six weeks, and $400 covers all the rover parts.'),
+      { k: 'packs', h: ['ولا يشترط أن تغطي المبلغ وحدك', 'You need not cover it alone'] },
       { k: 'prices', h: ['القطعة في العالم مقابل غزة', 'Global price vs. Gaza market price'], items: [
         { n: ['لوحة Arduino Uno', 'Arduino Uno'], world: '$6', ils: 130, usd: 40 },
         { n: ['حساس المسافة Ultrasonic', 'Ultrasonic sensor'], world: '$2', ils: 70, usd: 22 },
@@ -113,10 +118,16 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     h: ['من يقود الفريق، وكيف تحفظون حقكم في المتابعة؟', 'Who leads the team, and how you keep track'],
     nav: ['المدرب', 'Coach'],
     blocks: [
-      p('أتولى الإشراف التقني والمالي الميداني على المبادرة بنفسي. تخرجتُ في مدرسة عرفات للموهوبين، وأدرس هندسة أنظمة الحاسوب في جامعة الأزهر بغزة، وأعمل في تطوير أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية. وخلال السنوات الماضية حملتُ مشاريع من غزة، بنيتُها أو أشرفتُ عليها، إلى منصات عربية ودولية:', 'I handle the technical and financial supervision on the ground myself. I graduated from Arafat School for the Gifted, study computer systems engineering at Al-Azhar University in Gaza, and develop web, AI and mapping systems. Over the past years I have carried projects from Gaza, ones I built or mentored, to Arab and international stages:'),
+      p('أتولى الإشراف التقني والمالي الميداني على المبادرة بنفسي. تخرجتُ في مدرسة عرفات للموهوبين، وأعمل في تطوير أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية. وخلال السنوات الماضية حملتُ مشاريع من غزة، بنيتُها أو أشرفتُ عليها، إلى منصات عربية ودولية:', 'I handle the technical and financial supervision on the ground myself. I graduated from Arafat School for the Gifted and develop web, AI and mapping systems. Over the past years I have carried projects from Gaza, ones I built or mentored, to Arab and international stages:'),
       { k: 'wins' },
       { k: 'money' },
-      p('ونلتزم أمام كل من يضع ثقته فينا بأن ننشر تحديثاً مصوراً كل أسبوعين بموافقة أولياء الأمور، ونحتفظ بفواتير كل قطعة نشتريها ونعرض أسعارها بشفافية، ونختم الرحلة بعرض تجريبي يشرح فيه مجد والبراء وعلي عربتهم أمام الكاميرا، مع تقرير مالي ختامي يوضح كل دولار دُفع وأين صُرف. وإن تعذّرت قطعة أو تغيّر سعر، نُعلم الداعمين قبل أي تعديل.', 'To everyone who trusts us we commit to a photo update every two weeks with parents’ consent, receipts and open prices for every part we buy, and a closing demo in which Majd, Al-Baraa and Ali explain their rover on camera, with a final financial report showing every dollar and where it went. If a part cannot be found or a price changes, we tell supporters before changing anything.'),
+      { k: 'dots', h: ['التزامنا لكل داعم', 'Our promise to every supporter'], items: [
+        ['تحديث مصوّر كل أسبوعين بموافقة أولياء الأمور', 'A photo update every two weeks, with parents’ consent'],
+        ['فواتير كل قطعة نشتريها وأسعارها بشفافية', 'Receipts and open prices for every part we buy'],
+        ['عرض تجريبي ختامي يشرح فيه مجد والبراء وعلي عربتهم أمام الكاميرا', 'A closing demo: Majd, Al-Baraa and Ali explain their rover on camera'],
+        ['تقرير مالي ختامي يوضح كل دولار دُفع وأين صُرف', 'A final financial report showing every dollar and where it went'],
+        ['إبلاغ الداعمين قبل أي تعديل إن تعذّرت قطعة أو تغيّر سعر', 'Word to supporters before any change, if a part cannot be found or a price moves'],
+      ] },
     ],
   },
 ];
@@ -131,8 +142,8 @@ export const CLOSING = {
 export const MONEY_NOW: L = ['يرد عليكم المدرب أنس بنفسه على واتساب، ويحدد معكم مستلم المبلغ وطريقة وصوله إلى غزة.', 'Coach Anas answers you himself on WhatsApp, and sets out who receives the money and how it reaches Gaza.'];
 
 export const SHARE_TEXT: L = [
-  'ثلاثة طلاب صف ثامن في غزة يجهّزون عربة ذكية لمسابقة عربية، ولم يلمسوا سلكاً واحداً بعد. ساعدونا نضع القطع على طاولتهم',
-  'Three eighth graders in Gaza are preparing a smart rover for an Arab competition and have not touched a single wire yet. Help put the parts on their table',
+  'ثلاثة طلاب صف ثامن في غزة يصمّمون عربة تكشف حفر الطريق، ولم يلمسوا سلكاً واحداً بعد. ساعدونا نضع القطع على طاولتهم',
+  'Three eighth graders in Gaza are designing a pothole rover and have not touched a single wire yet. Help put the parts on their table',
 ];
 
 /** من سجل الإنجازات في الموقع نفسه (السنة والدور والصورة والمصدر)، والسطر الإضافي خاص بالحملة */

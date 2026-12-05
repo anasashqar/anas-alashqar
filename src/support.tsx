@@ -9,7 +9,7 @@ import {
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
 import { SETTINGS } from './data/settings';
-import { CLOSING, COVER, HERO_GOAL, HERO_LINE, KICKER, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
+import { CLOSING, COVER, HERO_FACTS, HERO_LINE, KICKER, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
 
 type Lang = 'ar' | 'en';
 const M = '/media/support';
@@ -103,6 +103,22 @@ function Page() {
             <small>{t(b.note)}</small>
           </div>
         );
+      case 'packs':
+        return (
+          <div key={i}>
+            <h3 class="camp-sub">{t(b.h)}</h3>
+            <ul class="camp-packs">
+              {CAMPAIGN.packages.map((k) => <li key={k.v}><b class="ltr">{money(k.v)}</b><span>{t(k.t)}</span></li>)}
+            </ul>
+          </div>
+        );
+      case 'dots':
+        return (
+          <div key={i}>
+            <h3 class="camp-sub">{t(b.h)}</h3>
+            <ul class="camp-dots">{b.items.map((x) => <li key={x[1]}>{t(x)}</li>)}</ul>
+          </div>
+        );
       case 'sessions':
         return (
           <ul key={i} class="camp-sessions">
@@ -183,7 +199,9 @@ function Page() {
           <div class="breadcrumb"><MiniStar size={11} /><span>{t(KICKER)}</span></div>
           <h1 class="profile-title camp-title">{heading.replace(em, '')}<em>{em}</em></h1>
           <p class="profile-sub camp-lead">{t(HERO_LINE)}</p>
-          <p class="camp-goal"><b class="ltr">{money(CAMPAIGN.goal)}</b><span>{t(HERO_GOAL)}</span></p>
+          <dl class="camp-facts">
+            {HERO_FACTS.map((f) => <div key={f.t[1]}><dt>{t(f.t)}</dt><dd>{t(f.v)}</dd></div>)}
+          </dl>
           <div class="btn-cluster">
             {donateButton}
             <a class="btn-outline" href="#desk">{T('اقرأ القصة', 'Read the story')}</a>

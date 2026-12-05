@@ -1,10 +1,14 @@
 /* Only what is particular to the campaign article. Tokens, header, hero, buttons, footer and dialogs live in main.css. */
 
 .profile-hero-grid.wide { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); }
-.camp-title { font-size: clamp(25px, 2.5vw, 34px); line-height: 1.45; text-wrap: balance; }
-.camp-lead { font-size: 17px; line-height: 1.8; margin-bottom: 14px; }
-.camp-goal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 20px; padding-block: 12px; border-block: 1px dashed var(--line-strong); font-size: 13.5px; color: var(--ink-2); }
-.camp-goal b { font-family: var(--fd); font-size: 34px; line-height: 1.2; color: var(--thread-red); }
+.camp-title { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.35; margin-bottom: 14px; text-wrap: balance; }
+.camp-lead { font-size: 17px; line-height: 1.8; margin-bottom: 22px; }
+.camp-facts { display: flex; flex-wrap: wrap; gap: 14px 0; margin-bottom: 24px; }
+.camp-facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-inline: 24px; border-inline-start: 1px dashed var(--line-strong); }
+.camp-facts div:first-child { padding-inline-start: 0; border: 0; }
+.camp-facts dt { font-size: 13px; color: var(--ink-3); }
+.camp-facts dd { margin: 0; font-family: var(--fd); font-weight: 700; font-size: 28px; line-height: 1.4; color: var(--ink); }
+.camp-facts div:first-child dd { color: var(--thread-red); }
 .camp-cover figcaption { margin-top: 16px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
 .camp-cover .camp-photo { display: block; width: 100%; }
 .camp-title em { display: block; }
@@ -25,6 +29,10 @@
 .camp-dots { list-style: none; display: grid; gap: 6px; }
 .camp-dots li { position: relative; padding-inline-start: 20px; }
 .camp-dots li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .75em; width: 7px; height: 7px; background: var(--thread-red); transform: rotate(45deg); }
+.camp-packs { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.camp-packs li { display: flex; flex-direction: column; padding: 12px 8px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); font: 400 12.5px/1.7 var(--fb); }
+.camp-packs b { font-family: var(--fd); font-size: 25px; line-height: 1.4; color: var(--thread-red); }
+.camp-sub + .camp-dots { margin-top: 10px; }
 .camp-figure { position: relative; border-radius: var(--r-card); overflow: hidden; }
 .camp-figure img { width: 100%; }
 .camp-figure.photo { max-width: 500px; margin-inline: auto; }
@@ -68,7 +76,7 @@
 [dir='ltr'] .scroll-progress { transform-origin: left center; }
 
 @media (max-width: 980px) {
-  .camp-goal { justify-content: center; }
+  .camp-facts { justify-content: center; }
   .profile-hero-grid.wide, .camp-grid { grid-template-columns: minmax(0, 1fr); }
   .camp-photo { width: min(500px, 100% - 12px); margin-inline: auto; }
   .camp-aside { position: static; order: -1; }
@@ -79,6 +87,13 @@
   .camp-sessions li:first-child { grid-column: 1 / -1; }
   .camp-sessions button { height: 140px; }
   .camp-prices ul { grid-template-columns: minmax(0, 1fr); }
+  .camp-packs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .camp-facts { flex-wrap: nowrap; }
+  .camp-facts div { padding-inline: 16px; }
+  .camp-facts dd { font-size: 22px; }
+  /* the bottom bar is the one donate button on a phone; the card returns once it has progress to show */
+  .hero-copy-col .btn-cluster .btn-primary { display: none; }
+  .camp-aside:not(:has(.cc-meter)) { display: none; }
   .camp-prose .camp-table { font-size: 12.5px; }
 }
 /* on phones the donate button lives at the bottom, under the thumb */
