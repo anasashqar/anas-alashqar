@@ -6,8 +6,8 @@ export const CAMPAIGN = {
   /** أقل مبلغ يظهر عنده شريط التقدم */
   progressFrom: 300,
   team: ['فريق نبراس', 'Team Nibras'] as L,
-  line: ['ثلاثة طلاب في غزة برمجوا على الشاشة، وبقي أن يلمسوا القطع', 'Three students in Gaza coded on screen. Now they need the parts'] as L,
-  sub: ['الكود يعمل على الشاشة، والطاولة أمامنا فارغة.', 'The code runs on screen. Our table is still empty.'] as L,
+  line: ['ثلاثة طلاب في غزة يجهّزون عربة ذكية لمسابقة عربية', 'Three students in Gaza are preparing a smart rover for an Arab competition'] as L,
+  sub: ['التدريب قطع شوطاً على الشاشة، والطاولة أمامنا فارغة.', 'Training has come far on screen. Our table is still empty.'] as L,
   /** باقات الأثر، محسوبة من بنود الميزانية */
   packages: [
     { v: 25, t: ['أول حساس حقيقي', 'A first real sensor'] as L },
