@@ -169,6 +169,13 @@ img { max-width: 100%; display: block; }
 button { font-family: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--thread-red); outline-offset: 2px; }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+/* desktop screens are drawn larger, as if the browser were at 120%. Heights in dvh are divided back by --zoom */
+:root { --zoom: 1; }
+@media (min-width: 1200px) { :root { --zoom: 1.1; } }
+@media (min-width: 1360px) { :root { --zoom: 1.2; } }
+html { zoom: var(--zoom); }
+dialog.viewer { zoom: calc(1 / var(--zoom)); }
+
 .wrap { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
 
 /* ---------- Unified Sticky Chrome (Headroom / Direction-Aware Sticky Reveal) ---------- */
@@ -1872,7 +1879,7 @@ dialog.modal::backdrop { background: rgba(22, 19, 16, 0.74); }
 dialog.sheet { width: min(620px, 100% - 32px); }
 dialog.don-sheet { width: min(640px, 100% - 32px); }
 dialog.share-sheet { width: min(720px, 100% - 32px); }
-.sheet-in { max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; padding: 20px 24px 24px; background: var(--paper); border-radius: 16px; animation: dialog-in .2s var(--ease) both; }
+.sheet-in { max-height: calc(100dvh / var(--zoom) - 32px); overflow: auto; overscroll-behavior: contain; padding: 20px 24px 24px; background: var(--paper); border-radius: 16px; animation: dialog-in .2s var(--ease) both; }
 
 /* Media viewer: the picture owns the screen */
 dialog.viewer { width: 100%; height: 100%; height: 100dvh; background: #12100d; color: var(--paper); }
@@ -1914,7 +1921,7 @@ dialog.viewer::backdrop { background: #12100d; }
   display: grid;
   grid-template-columns: 244px 1fr;
   width: 100%;
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100dvh / var(--zoom) - 32px);
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--paper);
@@ -2159,8 +2166,7 @@ dialog.viewer::backdrop { background: #12100d; }
   .drape-net { width: 24px; }
 }
 @media (max-width: 1080px) {
-  .hero-drape { display: none; }
-  .profile-hero > .wrap { padding-inline: clamp(1rem, 3vw, 2rem); }
+  .profile-hero > .wrap { padding-inline: 60px; }
   .closing-art { opacity: 0.24; }
 }
 @media (max-width: 980px) {
@@ -2175,6 +2181,12 @@ dialog.viewer::backdrop { background: #12100d; }
   .gaza-grid { grid-template-columns: 1fr; }
   .proj-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
+}
+/* the side embroidery stays at every width and browser zoom; narrow screens keep the olive vine only */
+@media (max-width: 700px) {
+  .drape-net { display: none; }
+  .drape-vine { width: 16px; background-size: 16px 25px; }
+  .profile-hero > .wrap { padding-inline: 24px; }
 }
 @media (max-width: 640px) {
   .topbar-loc { display: none; }
@@ -2213,3 +2225,12 @@ dialog.viewer::backdrop { background: #12100d; }
 }
 
 .post-ext-link .ext-arrow svg { display: block; }
+
+/* desktop: one section per screen, so the next one does not peek in. 55px is the header; 143px and 97px add what shares the first screen with the hero */
+@media (min-width: 981px) and (min-height: 600px) {
+  .profile-hero, .statement-band, .gallery-band, .projects-band, .closing-band { display: flex; flex-direction: column; justify-content: center; }
+  .profile-hero { min-height: calc(100svh / var(--zoom) - 143px); }
+  .profile-hero:has(.camp-cover) { min-height: calc(100svh / var(--zoom) - 97px); }
+  .statement-band, .gallery-band, .projects-band, .closing-band, .editorial-grid .chapter { min-height: calc(100svh / var(--zoom) - 55px); }
+  .statement-in { width: 100%; }
+}
