@@ -1,0 +1,10 @@
+# Cloudflare Pages settings (downloaded from the project, plus the reminders database).
+# The dashboard password is not here: it is the ADMIN_PASSWORD secret of the project.
+name = "anas-alashqar"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nibras-reminders"
+database_id = "a4daf825-3205-4f6c-b3e3-616dda8da8d7"

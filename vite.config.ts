@@ -10,7 +10,7 @@ export default defineConfig({
     outDir: 'dist',
     assetsInlineLimit: 4096,
     rollupOptions: {
-      input: { main: page('./index.html'), support: page('./support.html') },
+      input: { main: page('./index.html'), support: page('./support.html'), admin: page('./admin.html') },
     },
   },
 });

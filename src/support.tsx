@@ -202,7 +202,7 @@ function Page() {
               ))}
             </article>
             <aside class="camp-aside" id="give">
-              <CampaignCard en={en} action={donate} remind={pageUrl} />
+              <CampaignCard en={en} action={donate} remind />
             </aside>
           </div>
         </div>
@@ -231,7 +231,7 @@ function Page() {
           onClose={() => setShareOpen(false)}
         />
       )}
-      {donating && <DonateDialog en={en} remind={pageUrl} onClose={() => setDonating(false)} />}
+      {donating && <DonateDialog en={en} remind onClose={() => setDonating(false)} />}
       <Lightbox en={en} state={zoom} onChange={setZoom} />
     </>
   );
