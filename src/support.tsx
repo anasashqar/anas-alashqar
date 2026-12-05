@@ -9,7 +9,7 @@ import {
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
 import { SETTINGS } from './data/settings';
-import { CLOSING, COVER, KICKER, LEAD, MONEY_NOW, ROAD, SECTIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
+import { CLOSING, COVER, KICKER, LEAD, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
 
 type Lang = 'ar' | 'en';
 const M = '/media/support';
@@ -102,6 +102,19 @@ function Page() {
             </ul>
             <small>{t(b.note)}</small>
           </div>
+        );
+      case 'sessions':
+        return (
+          <ul key={i} class="camp-sessions">
+            {SESSIONS.map((x, n) => (
+              <li key={x.img} class={x.wide ? 'wide' : ''}>
+                <button type="button" onClick={() => setZoom({ items: SESSIONS.map((y) => ({ src: y.img, title: t(y.t) })), index: n })}>
+                  <img src={x.img} alt={t(x.t)} style={{ objectPosition: x.pos }} loading="lazy" />
+                  <span>{t(x.t)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         );
       case 'road':
         return (

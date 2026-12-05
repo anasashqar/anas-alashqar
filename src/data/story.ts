@@ -13,6 +13,7 @@ export type Block =
   | { k: 'figure'; src: string; t: L }
   | { k: 'concept'; t: L }
   | { k: 'road' }
+  | { k: 'sessions' }
   | { k: 'table'; head: [L, L]; rows: [L, L][]; total?: [L, L] }
   | { k: 'prices'; h: L; items: { n: L; world: string; ils: number; usd: number }[]; note: L }
   | { k: 'wins' }
@@ -69,6 +70,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     nav: ['ما أنجزناه', 'Progress'],
     blocks: [
       p('لم أفتح هذه الحملة على وعود ورقية. بدأت مع طلاب مدرسة أوائل وقادة من الصفر: أربعة لقاءات ميدانية، كل منها ثلاث ساعات، ولقاءان مع منظمي المسابقة، ومتابعة أسبوعية عن بُعد. وكتدريب تمهيدي قبل عربة الحفر، أتمّ الفريق تجارب على محاكي Tinkercad، وبنوا محاكاة لسيارة ذاتية القيادة تتوقف للمشاة، ودرّبوا نموذج ذكاء اصطناعي يميّز خمس حالات لإشارات المرور.', 'This campaign does not rest on promises. I began from zero with students of Awael wa Qada School: four in-person sessions of three hours each, two meetings with the competition organizers, and weekly remote follow-up. As warm-up training before the pothole rover, the team ran experiments in the Tinkercad simulator, built a self-driving car simulation that stops for pedestrians, and trained an AI model to recognize five traffic-sign states.'),
+      { k: 'sessions' },
       p('وبين 5 نوفمبر و2 ديسمبر أرسل الطلاب 34 مقطعاً مصوراً وصوتياً يوثّقون فيها ما صنعوه بأنفسهم:', 'Between 5 November and 2 December the students sent 34 video and audio clips documenting what they made themselves:'),
       { k: 'road' },
       p('داخل الفريق نعمل معاً بلا أدوار جامدة؛ أميل مع مجد نحو البرمجة ومنطق التحكم، وأتابع مع البراء تسجيل قراءات الحساسات ومقارنة التجارب، وأشتغل مع علي على الهيكل وتثبيت المحركات وتوازن الحركة. وندوّر المهام بينهم حتى لا يبقى أحدهم متفرجاً على جزء لا يفهمه.', 'Inside the team there are no fixed roles. I lean in with Majd on code and control logic, follow Al-Baraa’s sensor readings and comparisons, and work with Ali on the chassis, motor mounting and balance. Tasks rotate, so nobody is left watching a part they do not understand.'),
@@ -132,7 +134,7 @@ export const SHARE_TEXT: L = [
 
 /** من سجل الإنجازات في الموقع نفسه (السنة والدور والصورة والمصدر)، والسطر الإضافي خاص بالحملة */
 const NOTES: Record<string, L> = {
-  'cedare-2026': ['عن منظومة «نقاء» (NaqaaSync) لإدارة النفايات في غزة، من بين 237 مشروعاً', 'For “Naqaa” (NaqaaSync), a waste management system for Gaza, among 237 projects'],
+  'cedare-2026': ['في النسخة الأولى من الجائزة، عن منظومة «نقاء» (NaqaaSync) لإدارة النفايات في غزة، من بين 237 مشروعاً', 'In the award’s first edition, for “Naqaa” (NaqaaSync), a waste management system for Gaza, among 237 projects'],
   'watersync-hcie-2026': ['من بين أكثر من 60 فريقاً', 'Among more than 60 teams'],
   'tfp-2026': ['هاكاثون غزة للشباب', 'Gaza youth hackathon'],
   'srilanka-2022': ['عن مشروع «السيارة الآمنة»، مسار النقل', 'For “The Safety Smart Car”, transport track'],
@@ -150,6 +152,15 @@ export const WINS = ['cedare-2026', 'watersync-hcie-2026', 'watersync-intl-2026'
 });
 
 const M = '/media/support';
+
+/** صور من اللقاءات في مدرسة أوائل وقادة */
+export const SESSIONS: { t: L; img: string; pos?: string; wide?: boolean }[] = [
+  { t: ['مع إدارة مدرسة أوائل وقادة', 'With the school administration'], img: '/media/gal-school-robotics.webp', pos: 'center 55%', wide: true },
+  { t: ['شرح على اللوح', 'At the whiteboard'], img: `${M}/sessions/board.webp`, pos: 'center 22%' },
+  { t: ['تجربة محاكاة القيادة', 'Trying the driving simulation'], img: `${M}/sessions/drive.webp`, pos: 'center 38%' },
+  { t: ['إنصات أثناء الشرح', 'Listening in'], img: `${M}/sessions/listen.webp`, pos: 'center 30%' },
+  { t: ['نقاش حول الفكرة', 'Talking the idea through'], img: `${M}/sessions/talk.webp`, pos: 'center 30%' },
+];
 export const ROAD: { date: L; t: L; img: string; wide?: boolean }[] = [
   { date: ['8 نوفمبر', '8 Nov'], t: ['أول مصباح يضيء بدائرة من تصميمهم', 'First LED lit by a circuit they designed'], img: `${M}/d-1108.webp` },
   { date: ['12 نوفمبر', '12 Nov'], t: ['تدريب أول نموذج ذكاء اصطناعي لتمييز الصور', 'Their first image-classification AI model'], img: `${M}/ai-classifier.webp`, wide: true },
