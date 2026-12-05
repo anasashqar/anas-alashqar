@@ -4,7 +4,7 @@ import './styles/main.css';
 import './styles/support.css';
 import { MiniStar, TatreezRibbonDivider } from './components/Motifs';
 import {
-  CampaignCard, ClosingBand, DonateDialog, FactsBar, HeroShell, Lightbox, ShareDialog, ShareIcon, SiteFooter, SiteHeader,
+  CampaignCard, ClosingBand, DonateDialog, HeroShell, Lightbox, ShareDialog, ShareFab, ShareIcon, SiteFooter, SiteHeader,
   showLaunchData, useReveal, useSpy, type LightboxState,
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
@@ -147,16 +147,6 @@ function Page() {
 
         <TatreezRibbonDivider />
 
-        <FactsBar
-          items={[
-            { label: T('الهدف: تحدي علوم المستقبل', 'Goal: Future Science Challenge'), href: '#goal' },
-            { label: T('مدرسة أوائل وقادة', 'Awael wa Qada School') },
-            { label: T('التسليم: فبراير ومارس 2027', 'Submission: Feb–Mar 2027'), href: '#left' },
-          ]}
-          shareLabel={T('شارك الحملة', 'Share')}
-          onShare={() => setShareOpen(true)}
-        />
-
         <div class="editorial-layout">
           <div class="wrap editorial-grid camp-grid">
             <article>
@@ -175,7 +165,6 @@ function Page() {
 
         <ClosingBand kicker={t(CAMPAIGN.team)} title={T('ساعدوهم يصلوا إلى', 'Help them reach the')} em={T('المسابقة', 'competition')}>
           {donateButton}
-          <button type="button" class="btn-outline" onClick={() => setShareOpen(true)}><ShareIcon /><span>{T('شارك الحملة', 'Share')}</span></button>
         </ClosingBand>
       </main>
 
@@ -191,7 +180,11 @@ function Page() {
           onClose={() => setShareOpen(false)}
         />
       )}
-      <div class="camp-dock">{donateButton}</div>
+      <ShareFab label={T('شارك الحملة', 'Share')} url={SETTINGS.pageUrl} title={heading} onOpen={() => setShareOpen(true)} />
+      <div class="camp-dock">
+        {donateButton}
+        <button type="button" class="btn-outline" aria-label={T('شارك الحملة', 'Share')} onClick={() => setShareOpen(true)}><ShareIcon /></button>
+      </div>
       {donating && <DonateDialog en={en} onClose={() => setDonating(false)} />}
       <Lightbox en={en} state={zoom} onChange={setZoom} />
     </>

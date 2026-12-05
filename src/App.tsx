@@ -14,7 +14,6 @@ import {
   ArchTatreezFrame,
   ArchCrossHalo,
   TatreezStar,
-  TatreezRibbonDivider,
   MiniStar,
   CpuEmblem,
   ProjectIcon,
@@ -22,11 +21,11 @@ import {
 import {
   CampaignCard,
   ClosingBand,
-  FactsBar,
   HeroShell,
   KeffiyehDivider,
   Lightbox,
   ShareDialog,
+  ShareFab,
   SiteFooter,
   SiteHeader,
   Modal,
@@ -205,17 +204,7 @@ export function App() {
         </HeroShell>
 
         {/* HORIZONTAL EMBROIDERED TATREEZ RIBBON + CENTER STAR MEDALLION */}
-        <TatreezRibbonDivider />
-
-        <FactsBar
-          items={[
-            { label: 'الأول عربياً، سيداري 2026', href: '#archive' },
-            { label: 'الأول بهاكاثون الإعمار 2026', href: '#archive' },
-            { label: 'روبوت وإلكترونيات منذ 2014', href: '#story' },
-          ]}
-          shareLabel="شارك"
-          onShare={() => setShareOpen(true)}
-        />
+        <KeffiyehDivider />
 
         {/* FULL-WIDTH DARK KEFFIYEH STATEMENT BAND */}
         <section class="statement-band">
@@ -611,6 +600,8 @@ export function App() {
           </div>
         </section>
 
+        <KeffiyehDivider />
+
         {/* FULL-BLEED DARK KEFFIYEH CURATED FLAGSHIP PROJECTS BAND (6 Priority Works) */}
         <section id="projects" class="projects-band">
           <div class="band-thread top" aria-hidden="true" />
@@ -710,6 +701,13 @@ export function App() {
           </div>
         </Modal>
       )}
+
+      <ShareFab
+        label="شارك"
+        url="https://anas-alashqar.pages.dev/"
+        title={SITE.fullName}
+        onOpen={() => setShareOpen(true)}
+      />
 
       {shareOpen && (
         <ShareDialog

@@ -191,21 +191,17 @@ export function HeroShell({ media, wide, children }: { media: ComponentChildren;
   );
 }
 
-export function FactsBar({ items, shareLabel, onShare }: { items: { label: string; href?: string }[]; shareLabel: string; onShare: () => void }) {
+/** زر المشاركة العائم: على الجوال يفتح قائمة المشاركة في النظام مباشرة، وإلا نافذتنا */
+export function ShareFab({ label, url, title, onOpen }: { label: string; url: string; title: string; onOpen: () => void }) {
+  const share = () => {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ url, title }).catch(() => {});
+    else onOpen();
+  };
   return (
-    <div class="facts-bar">
-      <div class="wrap facts-in">
-        <ul>
-          {items.map((f) => (
-            <li key={f.label}>
-              <MiniStar size={11} />
-              {f.href ? <a href={f.href}>{f.label}</a> : <span>{f.label}</span>}
-            </li>
-          ))}
-        </ul>
-        <button type="button" class="btn-outline" onClick={onShare}><ShareIcon /><span>{shareLabel}</span></button>
-      </div>
-    </div>
+    <button type="button" class="share-fab" onClick={share} aria-label={label} title={label}>
+      <ShareIcon />
+      <span>{label}</span>
+    </button>
   );
 }
 

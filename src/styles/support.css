@@ -58,7 +58,10 @@
 /* on phones the donate button lives at the bottom, under the thumb */
 @media (max-width: 640px) {
   .header-tools .cta-crimson { display: none; }
-  .camp-dock { display: block; position: fixed; z-index: 60; inset: auto 0 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(27, 24, 19, 0.1); }
-  .camp-dock .btn-primary { width: 100%; height: 48px; justify-content: center; font-size: 16px; }
+  .share-fab { display: none; }
+  .camp-dock { display: flex; gap: 8px; position: fixed; z-index: 60; inset: auto 0 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(27, 24, 19, 0.1); }
+  .camp-dock .btn-primary { flex: 1; height: 48px; justify-content: center; font-size: 16px; }
+  .camp-dock .btn-outline { flex: none; width: 52px; height: 48px; padding: 0; justify-content: center; }
+  .camp-dock .btn-outline svg { width: 19px; height: 19px; }
   .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 }

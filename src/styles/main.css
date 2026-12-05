@@ -687,15 +687,6 @@ button { font-family: inherit; cursor: pointer; }
   text-align: center;
   overflow: hidden;
 }
-.statement-band::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--pat-fishnet-light);
-  background-size: 26px 26px;
-  opacity: 0.05;
-  pointer-events: none;
-}
 /* Exact Image 5: Inset horizontal crimson dashed thread lines top & bottom inside dark sections */
 .band-thread {
   position: absolute;
@@ -708,6 +699,13 @@ button { font-family: inherit; cursor: pointer; }
 }
 .band-thread.top { top: 14px; }
 .band-thread.bot { bottom: 14px; }
+
+/* Keffiyeh net on every dark surface */
+.statement-band::before, .projects-band::before, .site-footer::before { content: ''; position: absolute; inset: 0; background-image: var(--pat-fishnet-light); background-size: 30px 30px; pointer-events: none; }
+.statement-band::before { opacity: 0.2; -webkit-mask-image: radial-gradient(ellipse 62% 72% at center, rgba(0, 0, 0, 0.3) 35%, #000 100%); mask-image: radial-gradient(ellipse 62% 72% at center, rgba(0, 0, 0, 0.3) 35%, #000 100%); }
+.projects-band::before { opacity: 0.16; }
+.site-footer::before { opacity: 0.1; }
+.site-footer > .wrap { position: relative; }
 
 .statement-in {
   position: relative;
@@ -1779,15 +1777,6 @@ button { font-family: inherit; cursor: pointer; }
   overflow: hidden;
   scroll-margin-top: 112px;
 }
-.projects-band::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--pat-fishnet-light);
-  background-size: 24px 24px;
-  opacity: 0.06;
-  pointer-events: none;
-}
 .projects-band-in { position: relative; z-index: 2; }
 .band-head {
   display: flex;
@@ -2012,7 +2001,7 @@ button { font-family: inherit; cursor: pointer; }
 .site-footer {
   background: var(--ink-dark);
   color: rgba(246, 240, 228, 0.8);
-  padding: 56px 0 26px;
+  padding: 56px 0 82px;
   position: relative;
   overflow: hidden;
 }
@@ -2402,12 +2391,10 @@ dialog.viewer::backdrop { background: #12100d; }
    SHARED BY BOTH PAGES — header tools, facts bar, campaign card
    ========================================================= */
 .header-tools { display: flex; align-items: center; gap: 12px; }
-.facts-bar { background: var(--paper-2); border-block: 1px solid var(--line); }
-.facts-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-block: 10px; }
-.facts-in ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.facts-in li { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 13px; font-weight: 700; }
-.facts-in li a:hover { color: var(--thread-red); }
-.facts-in .btn-outline { height: 34px; padding: 0 15px; font-size: 13px; }
+.share-fab { position: fixed; z-index: 40; bottom: 20px; inset-inline-end: 20px; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border: 1.5px solid rgba(179, 32, 44, 0.55); border-radius: 99px; background: var(--card); color: var(--ink); font-size: 14px; font-weight: 800; box-shadow: 0 8px 26px rgba(22, 19, 16, 0.28); transition: background-color .18s var(--ease), color .18s var(--ease), transform .18s var(--ease); }
+.share-fab svg { width: 17px; height: 17px; color: var(--thread-red); }
+.share-fab:hover { background: var(--thread-red); color: var(--paper); transform: translateY(-2px); }
+.share-fab:hover svg { color: var(--paper); }
 
 .campaign-card { position: relative; display: grid; gap: 10px; padding: 20px; background: var(--card); border: 1px solid rgba(27, 24, 19, 0.1); border-radius: var(--r-card); box-shadow: var(--shadow-sm); }
 .cc-kicker { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; color: var(--thread-red); }
@@ -2478,6 +2465,8 @@ dialog.viewer::backdrop { background: #12100d; }
   .sheet-in, .share-dialog { max-height: 94dvh; border-radius: 18px 18px 0 0; animation: sheet-up .26s var(--ease) both; }
   .sheet-in { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
   .vw-stage { padding: 0 6px; }
+  .share-fab { width: 48px; height: 48px; padding: 0; justify-content: center; bottom: 14px; inset-inline-end: 14px; }
+  .share-fab span { display: none; }
   .vw-nav { width: 36px; height: 36px; background: rgba(18, 16, 13, 0.6); }
   .hs-2, .hs-3, .hs-4 { display: none; }
   .hs-1 { width: 58px; height: 58px; top: 18px; left: 14px; }
