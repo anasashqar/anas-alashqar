@@ -154,12 +154,10 @@ export const WINS = ['cedare-2026', 'watersync-hcie-2026', 'watersync-intl-2026'
 const M = '/media/support';
 
 /** صور من اللقاءات في مدرسة أوائل وقادة */
-export const SESSIONS: { t: L; img: string; pos?: string; wide?: boolean }[] = [
-  { t: ['مع إدارة مدرسة أوائل وقادة', 'With the school administration'], img: '/media/gal-school-robotics.webp', pos: 'center 55%', wide: true },
+export const SESSIONS: { t: L; img: string; pos?: string }[] = [
+  { t: ['مع إدارة مدرسة أوائل وقادة', 'With the school administration'], img: '/media/gal-school-robotics.webp', pos: 'center 55%' },
   { t: ['شرح على اللوح', 'At the whiteboard'], img: `${M}/sessions/board.webp`, pos: 'center 22%' },
-  { t: ['تجربة محاكاة القيادة', 'Trying the driving simulation'], img: `${M}/sessions/drive.webp`, pos: 'center 38%' },
   { t: ['إنصات أثناء الشرح', 'Listening in'], img: `${M}/sessions/listen.webp`, pos: 'center 30%' },
-  { t: ['نقاش حول الفكرة', 'Talking the idea through'], img: `${M}/sessions/talk.webp`, pos: 'center 30%' },
 ];
 export const ROAD: { date: L; t: L; img: string; wide?: boolean }[] = [
   { date: ['8 نوفمبر', '8 Nov'], t: ['أول مصباح يضيء بدائرة من تصميمهم', 'First LED lit by a circuit they designed'], img: `${M}/d-1108.webp` },

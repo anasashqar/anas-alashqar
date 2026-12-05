@@ -107,7 +107,7 @@ function Page() {
         return (
           <ul key={i} class="camp-sessions">
             {SESSIONS.map((x, n) => (
-              <li key={x.img} class={x.wide ? 'wide' : ''}>
+              <li key={x.img}>
                 <button type="button" onClick={() => setZoom({ items: SESSIONS.map((y) => ({ src: y.img, title: t(y.t) })), index: n })}>
                   <img src={x.img} alt={t(x.t)} style={{ objectPosition: x.pos }} loading="lazy" />
                   <span>{t(x.t)}</span>

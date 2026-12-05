@@ -107,7 +107,7 @@ ${card('Share message', 'Copy', `<p>${esc(SHARE[1])}</p>`, EN)}
 <li>الغلاف: المدرب مع الطلاب الثلاثة (public/media/support/students/coach-team.webp)، وتحته: أنس الأشقر مع مجد والبراء وعلي أثناء جلسة التدريب، غزة، نوفمبر 2026.</li>
 <li>بجانب «أربعة وثلاثون دليلاً»: نموذج تمييز الصور (public/media/support/ai-classifier.webp).</li>
 <li>المدرب يشرح محاكاة السيارة: coach-sim.webp</li>
-<li>صور اللقاءات: public/media/support/sessions (اللوح، المحاكاة، الإنصات، النقاش)، ولقاء إدارة المدرسة gal-school-robotics.webp.</li>
+<li>صور اللقاءات: public/media/support/sessions (اللوح، الإنصات)، ولقاء إدارة المدرسة gal-school-robotics.webp.</li>
 <li>تصور العربة، مع كتابة أنه تصور وأنها لم تُبنَ بعد.</li>
 <li>شهادة سيداري.</li>
 <li>فيديو 60–90 ثانية: المدرب يعمل مع الطلاب، وكل طالب يقول اسمه الأول وماذا يريد أن يبني.</li>
