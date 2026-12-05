@@ -46,7 +46,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     nav: ['القصة', 'Story'],
     blocks: [
       p('في لقاءات فريق «نبراس»، نجلس حول طاولة مدرسية وأمامنا شاشة واحدة مفتوحة على محاكي الدوائر الإلكترونية. يجرّب مجد توصيل الأسلاك افتراضياً، ويكتب البراء الأوامر البرمجية لتشغيل المحرك، ويتابع علي ما يحدث على الشاشة. نعيد التجارب ونناقش نتائجها حتى يفهم كل واحد منهم كيف تعمل الدائرة وما الذي يحتاج إلى تعديل.', 'At Team Nibras sessions we sit around a school table with one screen open on a circuit simulator. Majd tries wiring virtually, Al-Baraa writes the code that runs the motor, and Ali follows what happens on screen. We repeat experiments and discuss the results until each of them understands how the circuit works and what needs changing.'),
-      p('كانت المحاكاة وسيلتنا الأولى للتعلم والتجربة، لكن بناء عربة تكشف حفر الطريق يحتاج إلى أكثر من ذلك. نحتاج الآن إلى قطع إلكترونية حقيقية وأدوات تسمح للطلاب ببناء الدوائر وتشغيلها واختبار العربة بأنفسهم.', 'Simulation was our first way to learn and experiment, but building a rover that detects potholes takes more. We now need real electronic parts and tools so the students can build the circuits, run them and test the rover themselves.'),
+      p('بدأنا بالمحاكاة، ثم انتقل الطلاب إلى تجارب عملية بسيطة شغّلوا فيها مصابيح ومحركاً، وتعلموا قراءة بيانات بعض الحساسات. لكن هذه التجارب لا تكفي لبناء العربة التي نعمل عليها؛ فما زلنا نحتاج إلى مكونات إضافية وأدوات تدريب تساعدهم على تجميعها واختبارها بأنفسهم.', 'We started with simulation, then the students moved on to simple hands-on experiments in which they ran lamps and a motor and learned to read data from some sensors. These experiments are not enough to build our rover: we still need more components and training tools so they can assemble and test it themselves.'),
       p('أنا أنس الأشقر، طالب هندسة أنظمة الحاسوب في جامعة الأزهر بغزة. بدأت علاقتي بالروبوتات والإلكترونيات عام 2014، ومنذ ذلك الوقت أعمل على تعلم هذه التقنيات وتطبيقها في مشاريع مختلفة.', 'I am Anas Al-Ashqar, a computer systems engineering student at Al-Azhar University in Gaza. I started with robotics and electronics in 2014, and have been learning these technologies and applying them in different projects ever since.'),
       p('أعرف من تجربتي أن فهم الدائرة على الشاشة يختلف عن بنائها وتشغيلها بنفسك. لذلك يهمني أن يحصل الطلاب على فرصة للتعامل مع المكونات الإلكترونية وتجربة أفكارهم عملياً، وليس الاكتفاء بمشاهدة الشروحات أو استخدام المحاكاة.', 'I know from experience that understanding a circuit on screen is different from building and running it yourself. So it matters to me that the students get to handle real components and try their ideas in practice, not only watch explanations or use a simulator.'),
       p('خلال الحرب فقدت الأدوات التي كنت أستخدمها في التدريب، لكنني واصلت العمل مع الطلاب بما توفر لدينا من إمكانات.', 'During the war I lost the tools I used for training, but I kept working with the students with what we had.'),
@@ -76,10 +76,10 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
       p('من هنا جاءت فكرة المشروع: بناء عربة صغيرة تتحرك على مسار تجريبي، وتتعرف على الحفر والمطبات باستخدام الحساسات، ثم تلتقط صوراً لها وتحدد موقعها لتظهر النتائج على خريطة.', 'Hence the idea: a small rover that drives a test track, recognises potholes and bumps with sensors, then photographs them and locates them so the results appear on a map.'),
       p('سيعتمد المشروع على مجموعة من المكونات الإلكترونية والبرمجية تعمل معاً:', 'The project relies on electronic and software parts working together:'),
       { k: 'dots', items: [
-        ['يقرأ حساس الحركة والاهتزاز MPU6050 حركة العربة والتغيرات التي تتعرض لها أثناء السير.', 'An MPU6050 motion sensor reads the rover’s movement and the jolts it takes while driving.'],
+        ['يقيس حساس MPU6050 التسارع ومعدل الدوران والاهتزازات التي تتعرض لها العربة أثناء الحركة.', 'An MPU6050 sensor measures the acceleration, rotation rate and vibration the rover undergoes while moving.'],
         ['يستقبل متحكم ESP32 البيانات ويعالجها، ويستخدم نموذج تصنيف للتمييز بين الطريق السليم والمطب والحفرة.', 'An ESP32 controller processes the data and uses a classification model to tell flat road from bump from pothole.'],
         ['عند رصد حفرة، تلتقط كاميرا ESP32-CAM صورة لها.', 'When a pothole is detected, an ESP32-CAM photographs it.'],
-        ['يعدّ حساس IR دورات العجلة لتحديد موضع العربة على المسار.', 'An IR sensor counts wheel turns to place the rover on the test track.'],
+        ['يعدّ حساس IR دورات العجلة للمساعدة في تقدير المسافة التي قطعتها العربة على مسار الاختبار.', 'An IR sensor counts wheel turns to help estimate the distance the rover has covered on the test track.'],
         ['تسجّل وحدة GPS (NEO-6M) إحداثيات الحفرة في التجارب الخارجية، وتُعرض على خريطة المشروع.', 'A GPS module (NEO-6M) records pothole coordinates in outdoor trials, shown on the project map.'],
       ] },
       p('بهذه الطريقة نريد بناء نموذج يجمع بين البرمجة والذكاء الاصطناعي والإلكترونيات، ويعرض كيف يمكن استخدام التقنية في التعامل مع مشكلة واقعية.', 'This way we aim to build a model that brings together code, AI and electronics, and shows how technology can address a real problem.'),
@@ -150,13 +150,13 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
         { n: ['جهاز قياس رقمي (ملتيمتر)', 'Digital multimeter'], q: 1, ils: 150, est: true },
       ] },
       { k: 'table', head: [['التشغيل ودعم المدرب · 390$', 'Running and coach support · $390'], ['التكلفة', 'Cost']], rows: [
-        [['دعم رمزي لوقت المدرب المتطوع', 'Token support for the volunteer coach’s time'], ['$150', '$150']],
+        [['مساهمة رمزية مقابل وقت الإشراف والتدريب', 'Token payment for supervision and training time'], ['$150', '$150']],
         [['الكهرباء وشحن الأجهزة', 'Power and device charging'], ['$90', '$90']],
         [['الإنترنت', 'Internet'], ['$60', '$60']],
         [['مواصلات اللقاءات', 'Transport to sessions'], ['$60', '$60']],
         [['التوثيق', 'Documentation'], ['$30', '$30']],
       ] },
-      { k: 'note', t: ['* سعر تقديري لقطعة خارج كشف السوق. الحساب على 3.2 شيكل للدولار، والقائمة قابلة للتعديل مع تقدم العمل.', '* Estimated price for a part outside our market sheet. Converted at 3.2 ILS per dollar; the list may change as work progresses.'] },
+      { k: 'note', t: ['الأسعار المعلّمة بعلامة (*) تقديرية لعدم توفر عرض سعر محلي مؤكد لها وقت إعداد الميزانية. حُسبت القيم بالدولار على أساس 3.2 شيكل للدولار، وقد تتغير مع توفر القطع وتحديث الأسعار.', 'Prices marked (*) are estimates, as no confirmed local quote was available when the budget was prepared. Dollar values assume 3.2 ILS per dollar and may change with parts availability and price updates.'] },
       { k: 'strong', t: ['نبدأ بقطع العربة فور توفر 575 دولاراً، وننشر فواتير المشتريات وتحديثات التجهيز.', 'We start with the rover parts as soon as $575 is in, and publish receipts and preparation updates.'] },
       { k: 'packs', h: ['يمكنك المساهمة بأي مبلغ', 'You can give any amount'] },
       { k: 'prices', h: ['لماذا تكلفنا القطع أكثر في غزة؟', 'Why do parts cost us more in Gaza?'], head: [['القطعة', 'Part'], ['السعر التقريبي خارج غزة', 'Approx. price outside Gaza'], ['السعر المرصود في غزة', 'Price found in Gaza']], items: [
@@ -198,7 +198,7 @@ export const CLOSING = {
 };
 
 /** سطر المستلم ما دامت بيانات الإطلاق تجريبية؛ السطر الكامل في money.ts */
-export const MONEY_NOW: L = ['للتبرع أو الاستفسار تواصلوا معي مباشرة عبر واتساب، وسنوضح آلية استلام المساهمة ووصولها إلى غزة حال توفرها.', 'To donate or ask a question, contact me directly on WhatsApp. We will set out how contributions are received and reach Gaza once that is in place.'];
+export const MONEY_NOW: L = ['للتبرع أو الاستفسار، تواصلوا معي عبر واتساب. سأوضح لكم وسيلة التحويل واسم المستلم وآلية توثيق وصول المبلغ إلى غزة قبل إتمام المساهمة.', 'To donate or ask a question, contact me on WhatsApp. Before you complete a contribution I will explain the transfer method, the recipient’s name and how arrival of the money in Gaza is documented.'];
 
 export const SHARE_TEXT: L = [
   'ثلاثة طلاب صف ثامن في غزة يستعدون لبناء عربة ترصد حفر الطرق. ساعدونا في توفير القطع والأدوات التي يحتاجونها',
