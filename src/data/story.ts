@@ -2,7 +2,10 @@
  * نص حملة فريق نبراس: مقال واحد، كل معلومة تظهر مرة واحدة.
  * مختصر من نص أنس الأصلي وملف الدعم.
  */
-export type L = [ar: string, en: string];
+import type { L } from './campaign';
+import { ARCHIVE_POSTS, SITE } from './profile';
+
+export type { L };
 
 export type Block =
   | { k: 'p'; t: L }
@@ -11,6 +14,8 @@ export type Block =
   | { k: 'table'; head: [L, L]; rows: [L, L][]; total?: [L, L] }
   | { k: 'concept' }
   | { k: 'road' }
+  | { k: 'organizer' }
+  | { k: 'needs'; items: { h: L; t: L }[] }
   | { k: 'wins' };
 
 const p = (ar: string, en: string): Block => ({ k: 'p', t: [ar, en] });
@@ -18,7 +23,9 @@ const mark = (ar: string, en: string): Block => ({ k: 'mark', t: [ar, en] });
 const li = (ar: string, en: string) => ({ t: [ar, en] as L });
 const who = (name: L, ar: string, en: string) => ({ b: name, t: [ar, en] as L });
 
-export const TITLE: L = ['ساعدوا ثلاثة طلاب من غزة على بناء روبوتهم الأول', 'Help three students in Gaza build their first robot'];
+export const TITLE: L = ['ثلاثة طلاب من غزة برمجوا سيارة ذكية على الشاشة. ساعدوهم يبنوا عربة تكتشف الحفر على الأرض', 'Three students in Gaza coded a smart car on screen. Help them build a pothole-finding rover for real'];
+/** الكلمات المميّزة بالأحمر في آخر العنوان */
+export const TITLE_EM: L = ['ساعدوهم يبنوا عربة تكتشف الحفر على الأرض', 'Help them build a pothole-finding rover for real'];
 
 export const INTRO: Block[] = [
   p('في غزة، قد يبدو تعليم ثلاثة طلاب بناء روبوت أمرًا صغيرًا أمام حجم التحديات. لكنه بالنسبة إلينا بداية لشيء أكبر: أن يكتشفوا قدرتهم على صناعة التكنولوجيا، لا الاكتفاء باستخدامها.', 'In Gaza, teaching three students to build a robot may look small against everything else. For us it is the start of something bigger: that they discover they can make technology, not only use it.'),
@@ -26,9 +33,24 @@ export const INTRO: Block[] = [
   mark('لا نجمع المال لشراء روبوت جاهز، بل ليصمم الطلاب روبوتهم ويبرمجوه ويختبروه بأيديهم.', 'We are not buying a ready-made robot. The students will design, program and test their own.'),
 ];
 
-export const SECTIONS: { h: L; blocks: Block[] }[] = [
+export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
   {
+    id: 'goal',
+    h: ['هدفنا: المسابقة', 'Our goal: the competition'],
+    nav: ['الهدف', 'Goal'],
+    blocks: [
+      p('نريد أن يقف مجد والبراء وعلي في الموسم السادس من «تحدي علوم المستقبل»، الذي تنظمه مؤسسة حمدان بن راشد آل مكتوم للعلوم الطبية والتربوية، ضمن محور «الطريق الأذكى»، بعربة بنوها بأيديهم. الفوز ليس شرط النجاح؛ يكفينا أن يعرضوا تصميمهم ويجيبوا عن الأسئلة الفنية.', 'We want Majd, Al-Baraa and Ali to stand in season six of the Future Science Challenge, run by the Hamdan bin Rashid Al Maktoum Foundation for Medical and Educational Sciences, in the “Smarter Road” track, with a rover they built themselves. Winning is not the measure; presenting their design and answering technical questions is.'),
+      { k: 'needs', items: [
+        { h: ['أدوات غير متوفرة', 'Tools we cannot get'], t: ['القطع الإلكترونية شحيحة في غزة، وسعر المتوفر منها يفوق طاقتنا.', 'Electronic parts are scarce in Gaza, and what can be found is beyond our means.'] },
+        { h: ['تدريب مكلف', 'Costly training'], t: ['كل لقاء يحتاج كهرباء وشحناً وإنترنت ومواصلات، ولا شيء منها رخيص هنا.', 'Every session needs electricity, charging, internet and transport, and none of it is cheap here.'] },
+      ] },
+      mark('الطلاب مستعدون والخطة جاهزة. ينقصنا ما نبني به.', 'The students are ready and so is the plan. What we lack is what to build with.'),
+    ],
+  },
+  {
+    id: 'team',
     h: ['الفريق', 'The team'],
+    nav: ['الفريق', 'Team'],
     blocks: [
       { k: 'ul', items: [
         who(['مجد، البرمجة والتحكم', 'Majd, programming and control'], 'يحوّل التعليمات البرمجية إلى قرارات تحرّك الروبوت.', 'Turns code into decisions that move the robot.'),
@@ -39,7 +61,9 @@ export const SECTIONS: { h: L; blocks: Block[] }[] = [
     ],
   },
   {
+    id: 'build',
     h: ['ماذا نصنع؟', 'What are we building?'],
+    nav: ['العربة', 'Rover'],
     blocks: [
       p('بدأنا بسؤال: هل يمكننا صنع آلة تكتشف حفر الطريق، ثم تبلّغ بنفسها عن مكانها؟', 'We started with a question: can we make a machine that finds potholes, then reports where they are?'),
       p('عربة صغيرة تمرّ على مسار فيه مطب وحفر، فيصنّف الذكاء الاصطناعي كل صدمة: طريق عادي أو مطب أو حفرة، وتصوّر كاميرا الحفرة، فتظهر فورًا على خريطة.', 'A small rover drives a track with a speed bump and potholes. AI labels each jolt as road, bump or pothole, a camera photographs the pothole, and it appears at once on a map.'),
@@ -54,14 +78,18 @@ export const SECTIONS: { h: L; blocks: Block[] }[] = [
     ],
   },
   {
+    id: 'progress',
     h: ['أين وصلنا', 'Where we are'],
+    nav: ['أين وصلنا', 'Progress'],
     blocks: [
       p('بدأنا من الصفر: ثلاثة لقاءات تأسيسية وجاهية ومتابعة عن بُعد، ونموذج ذكاء اصطناعي يصنّف خمس فئات من إشارات المرور، ومحاكاة لسيارة ذاتية القيادة. وبين 5 نوفمبر و2 ديسمبر أرسل الطلاب 34 مشاركة مصورة وصوتية.', 'We began from zero: three in-person foundation sessions with remote follow-up, an AI model that sorts five kinds of traffic signs, and a self-driving car simulation. Between 5 November and 2 December the students sent 34 video and audio submissions.'),
       { k: 'road' },
     ],
   },
   {
+    id: 'left',
     h: ['ما تبقّى', 'What is left'],
+    nav: ['ما تبقّى', 'Next'],
     blocks: [
       { k: 'table', head: [['الموعد', 'When'], ['العمل', 'Work']], rows: [
         [['ديسمبر', 'December'], ['شراء المتحكم والحساس والكاميرا', 'Buy controller, sensor and camera']],
@@ -70,53 +98,58 @@ export const SECTIONS: { h: L; blocks: Block[] }[] = [
         [['فبراير ومارس 2027', 'Feb–Mar 2027'], ['التوثيق والفيديو والتسليم', 'Documentation, video, submission']],
       ] },
       p('قد يتغير التوقيت تبعًا لتوافر المعدات وظروف غزة.', 'Timing may shift with parts and conditions in Gaza.'),
-      p('نطمح بعدها إلى الموسم السادس من «تحدي علوم المستقبل»، الذي تنظمه مؤسسة حمدان بن راشد آل مكتوم للعلوم الطبية والتربوية، ضمن محور «الطريق الأذكى». الفوز ليس شرط النجاح؛ يكفينا أن يعرض الطلاب تصميمهم ويجيبوا عن الأسئلة الفنية.', 'Our aim is season six of the Future Science Challenge, run by the Hamdan bin Rashid Al Maktoum Foundation for Medical and Educational Sciences, in the “Smarter Road” track. Winning is not the measure; students who can present and defend their design are.'),
     ],
   },
   {
+    id: 'budget',
     h: ['الميزانية', 'Budget'],
+    nav: ['الميزانية', 'Budget'],
     blocks: [
-      p('فقدتُ أدواتي السابقة، وأسعار القطع الإلكترونية في غزة ارتفعت بشدة.', 'I lost my earlier tools, and electronics prices in Gaza have risen sharply.'),
       { k: 'table', head: [['الاحتياج', 'Need'], ['التكلفة', 'Cost']], rows: [
-        [['قطع إلكترونية ومختبر: 28 بنداً من سوق غزة بقيمة ₪6,610', 'Electronics and lab: 28 items quoted in the Gaza market, ₪6,610'], ['$2,060', '$2,060']],
-        [['قطع العربة والمسار (تقدير)', 'Rover and track parts (estimate)'], ['$400', '$400']],
-        [['اللقاءات والتشغيل: مواصلات وإنترنت وشحن وتوثيق (تقدير)', 'Sessions: transport, internet, charging, documentation (estimate)'], ['$390', '$390']],
-        [['رسوم الدفع والتحويل وفرق الصرف (تقدير)', 'Payment, transfer and exchange fees (estimate)'], ['$150', '$150']],
-      ], total: [['الإجمالي', 'Total'], ['$3,000', '$3,000']] },
+        [['قطع العربة والمسار: متحكم، كاميرا، حساسات، هيكل، محركات، بطاريات', 'Rover and track parts: controller, camera, sensors, chassis, motors, batteries'], ['$400', '$400']],
+        [['عدة التدريب العملي وقطع إلكترونية احتياطية للطلاب الثلاثة، بأسعار سوق غزة المرتفعة وتعويضاً عن أدوات سابقة فُقدت', 'Hands-on training kits and spare electronics for the three students, at high Gaza market prices, replacing earlier tools that were lost'], ['$900', '$900']],
+        [['اللقاءات والتشغيل حتى مارس: مواصلات، إنترنت، شحن كهرباء، توثيق', 'Sessions and running costs to March: transport, internet, electricity charging, documentation'], ['$390', '$390']],
+        [['رسوم الدفع والتحويل وفرق الصرف (تقدير)', 'Payment, transfer and exchange fees (estimate)'], ['$100', '$100']],
+      ], total: [['الإجمالي', 'Total'], ['$1,790', '$1,790']] },
+      mark('أول $800 تكفي لبدء بناء العربة على الأرض فوراً.', 'The first $800 lets us start building the rover on the ground right away.'),
       p('لا تشمل السفر أو الإقامة أو رسوم أي مسابقة.', 'It does not cover travel, lodging or competition fees.'),
     ],
   },
   {
+    id: 'coach',
     h: ['المدرب أنس الأشقر', 'Coach Anas Al-Ashqar'],
+    nav: ['المدرب', 'Coach'],
     blocks: [
-      p('أنا طالب هندسة أنظمة حاسوب بجامعة الأزهر بغزة، خريج مدرسة عرفات للموهوبين، وبدأت رحلتي مع الروبوت والإلكترونيات عام 2014.', 'A computer systems engineering student at Al-Azhar University in Gaza and a graduate of Arafat School for the Gifted, working with robotics and electronics since 2014.'),
+      p(`${SITE.subtitle} بدأت رحلتي مع الروبوت والإلكترونيات عام 2014.`, `${SITE.subtitleEn} Working with robotics and electronics since 2014.`),
       { k: 'wins' },
     ],
   },
   {
+    id: 'trust',
     h: ['ثقتكم', 'Your trust'],
+    nav: ['ثقتكم', 'Trust'],
     blocks: [
       { k: 'ul', items: [
-        li('نتفق على طريقة آمنة للإيصال قبل أي تحويل.', 'We agree on a safe way to send before any transfer.'),
         li('ننشر ما نشتريه وتكلفته، ونحتفظ بالفواتير.', 'We publish what we buy and its cost, and keep receipts.'),
         li('نشارك صور التدريب ومقاطعه بموافقة أولياء الأمور.', 'We share training photos and clips with parents’ consent.'),
         li('نختم بعرض تجريبي وتقرير بالمساهمات والمصروفات والنتائج.', 'We close with a demo and a report of gifts, spending and results.'),
         li('إن تغيرت الظروف نوضح ذلك، ولا ننقل المال إلى غرض آخر دون شفافية.', 'If circumstances change we say so; money does not move to another purpose without openness.'),
       ] },
+      { k: 'organizer' },
     ],
   },
 ];
 
-export const WAFA =
-  'https://www.wafa.ps/news/2026/10/4/%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-%D8%AA%D8%AD%D8%B5%D8%AF-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A3%D9%88%D9%84-%D9%81%D9%8A-%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9';
-
-export const WINS: { y: string; t: L; link?: { t: L; url: string }; img?: string }[] = [
-  { y: '2026', t: ['الأول عربياً بجائزة سيداري للابتكار البيئي عن «نقاء»، من بين 237 مشروعاً.', 'First in the Arab world, CEDARE environmental innovation award, “Naqaa”, among 237 projects.'], link: { t: ['خبر وفا', 'WAFA'], url: WAFA }, img: '/media/gal-cedare-cert.webp' },
-  { y: '2026', t: ['الأول بهاكاثون البناء والإعمار بين أكثر من 60 فريقاً، ثم الثاني دولياً في التقنيات الجغرافية لإعمار غزة.', 'First at the reconstruction hackathon among 60+ teams, then second internationally in geospatial tech for Gaza reconstruction.'], link: { t: ['صفحة الفائزين', 'Winners'], url: 'https://gazaspeaks.net/archive/winners' } },
-  { y: '2025–26', t: ['مشرف الفريق الثالث في هاكاثون غزة للشباب (Tech From Palestine).', 'Mentored the third-place team, Gaza youth hackathon (Tech From Palestine).'], img: '/media/pol-tfp-medal.webp' },
-  { y: '2022–23', t: ['فضية دولية في مسار النقل بمعرض سريلانكا للمخترعين عن «السيارة الآمنة».', 'International silver, transport track, Sri Lanka inventors’ exhibition, “The Safety Smart Car”.'], img: '/media/cert-srilanka-2022.webp' },
-  { y: '2021', t: ['الثاني عالمياً في مسابقة Codeavour للبرمجة والذكاء الاصطناعي والروبوت.', 'Second worldwide, Codeavour coding, AI and robotics competition.'], img: '/media/cert-codeavour-2022.webp' },
-];
+/** من سجل الإنجازات في الموقع نفسه: عدّلها في profile.ts فتتغير في الصفحتين */
+export const WINS = ['cedare-2026', 'watersync-intl-2026', 'watersync-hcie-2026', 'tfp-2026', 'srilanka-2022', 'codeavour-2022'].map((id) => {
+  const post = ARCHIVE_POSTS.find((x) => x.id === id)!;
+  return {
+    y: post.date.replace(/[^0-9– ]/g, '').trim(),
+    t: [post.title, post.titleEn ?? post.title] as L,
+    link: post.links?.[0]?.url,
+    img: post.photos?.[0]?.src,
+  };
+});
 
 const M = '/media/support';
 export const ROAD: { date: L; t: L; img: string }[] = [

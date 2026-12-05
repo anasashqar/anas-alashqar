@@ -1,4 +1,5 @@
 import type { ProjectIconName } from '../components/Motifs';
+import { CAMPAIGN } from './campaign';
 
 export interface PostPhoto {
   src: string;
@@ -20,6 +21,8 @@ export interface ArchiveEntry {
   era: '2026' | '2023-2025' | '2021-2022' | '2014-2019';
   featured?: boolean;
   title: string;
+  /** للإنجازات التي تظهر أيضاً في صفحة الدعم */
+  titleEn?: string;
   excerpt: string;
   fullText?: string;
   links?: ArchiveLink[];
@@ -79,7 +82,7 @@ export interface AnnouncementConfig {
 export const ANNOUNCEMENT: AnnouncementConfig = {
   enabled: true,
   badge: 'ادعم الفريق',
-  text: 'ثلاثة طلاب من غزة يبنون عربة تكتشف حفر الطريق',
+  text: CAMPAIGN.line[0],
   ctaHref: '/support',
   dateLabel: '',
 };
@@ -92,6 +95,8 @@ export const SITE = {
   location: 'غزة، فلسطين',
   subtitle:
     'طالب هندسة أنظمة الحاسوب في جامعة الأزهر بغزة، أعمل على تطوير أنظمة الويب والذكاء الاصطناعي وتطبيقات الخرائط الجغرافية.',
+  subtitleEn:
+    'Computer systems engineering student at Al-Azhar University in Gaza, building web, AI and mapping applications.',
   darkStatementKicker: 'من كلماتي',
   darkStatement:
     '«جميل إنك تشوف تعبك وفكرتك اللي طلعت من وسط المعاناة في غزة بتوصل وبتنذكر بهذا التقدير — وما زال في القلب طموح أكبر، وفي الروح عهد لا ينكسر بأن نكون حيث يليق بنا أن نكون.»',
@@ -297,6 +302,7 @@ export const ARCHIVE_POSTS: ArchiveEntry[] = [
     era: '2026',
     featured: true,
     title: 'المركز الأول عربياً — جائزة سيداري للابتكار البيئي',
+    titleEn: 'First in the Arab world, CEDARE environmental innovation award',
     excerpt:
       '«تصدّر مشروعي "نقاء" 237 مشروعاً من أكثر من 15 دولة عربية، في الجائزة التي ينظمها مركز سيداري واتحاد الجامعات العربية. حال إغلاق المعبر دون السفر للقاهرة فشاركت عن بُعد من غزة.»',
     fullText:
@@ -396,6 +402,7 @@ export const ARCHIVE_POSTS: ArchiveEntry[] = [
     era: '2026',
     featured: true,
     title: 'إشراف فريق المركز الثالث بهاكاثون Tech From Palestine',
+    titleEn: 'Mentor of the third-place team, Tech From Palestine hackathon',
     excerpt:
       'توجيه وإشراف لفريق أختيّ سجى وسنا الأشقر الفائز بالمركز الثالث في هاكاثون غزة للتكنولوجيا عن جهاز إنذار مبكر يُركّب في المباني الآيلة للسقوط.',
     fullText:
@@ -458,6 +465,7 @@ export const ARCHIVE_POSTS: ArchiveEntry[] = [
     era: '2026',
     featured: true,
     title: 'المركز الثاني دولياً — التقنيات الجغرافية لإعمار غزة',
+    titleEn: 'Second internationally, geospatial technologies for Gaza reconstruction',
     excerpt:
       '«سابقاً كانت WaterSync مجرد فكرة في هاكاثون، واليوم أصبحت نموذجاً أولياً ومقدمة لبحث علمي؛ أذكر أن مقابلة لجنة التحكيم الدولية كانت الساعة 11 ليلاً رغم صعوبة الإنترنت والكهرباء في غزة.»',
     links: [
@@ -480,6 +488,7 @@ export const ARCHIVE_POSTS: ArchiveEntry[] = [
     date: 'يناير 2026',
     era: '2026',
     title: 'المركز الأول — هاكاثون البناء والإعمار 2026',
+    titleEn: 'First place, Reconstruction Hackathon 2026',
     excerpt:
       'اختيار مشروع «ماء عادل — WaterSync» كأفضل مشروع بالمركز الأول من بين أكثر من 60 فريقاً بتنظيم المجلس الأعلى للإبداع والتميز.',
     photos: [
@@ -559,6 +568,7 @@ export const ARCHIVE_POSTS: ArchiveEntry[] = [
     era: '2021-2022',
     featured: true,
     title: 'الميدالية الفضية الدولية — معرض سريلانكا للمخترعين',
+    titleEn: 'International silver medal, Sri Lanka inventors’ exhibition',
     excerpt:
       'تتويج مشروع «The Safety Smart Car» بالميدالية الفضية في مسار النقل بالمسابقة الدولية لهيئة المخترعين السريلانكية بمشاركة مجد أبو النور وأحمد إسماعيل.',
     photos: [
@@ -635,6 +645,7 @@ export const ARCHIVE_POSTS: ArchiveEntry[] = [
     date: 'مارس 2022',
     era: '2021-2022',
     title: 'المركز الثاني عالمياً في Codeavour (متابعة وتدريب)',
+    titleEn: 'Second worldwide at Codeavour (mentoring and coaching)',
     excerpt:
       'متابعة وتدريب أختي سنا الأشقر عن مشروع «مصنّف النفايات الذكي IGSS» وفوز الفريق بلقب First Runner-Up عالمياً.',
     photos: [

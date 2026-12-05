@@ -1,7 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
 import {
   SITE,
-  ANNOUNCEMENT,
   JOURNEY_TRACKS,
   GALLERY_STRIP,
   ARCHIVE_POSTS,
@@ -16,44 +15,54 @@ import {
   ArchCrossHalo,
   TatreezStar,
   TatreezRibbonDivider,
-  WatermelonIllustration,
-  OliveBranchIllustration,
   MiniStar,
   CpuEmblem,
   ProjectIcon,
 } from './components/Motifs';
+import {
+  CampaignCard,
+  ClosingBand,
+  FactsBar,
+  HeroShell,
+  KeffiyehDivider,
+  Lightbox,
+  ShareDialog,
+  SiteFooter,
+  SiteHeader,
+  Modal,
+  useReveal,
+  useSpy,
+  type LightboxState,
+} from './components/Shared';
 import { PalestineMap } from './components/PalestineMap';
-import { generateQrMatrix } from './utils/qr';
 
 const TOC = [
   { id: 'story', num: '01', label: 'السيرة والمسيرة' },
   { id: 'archive', num: '02', label: 'الإنجازات والشهادات' },
   { id: 'legacy', num: '03', label: 'مجالات الخبرة' },
   { id: 'gaza', num: '04', label: 'من غزة، فلسطين' },
+  { id: 'gallery', num: '05', label: 'معرض الصور' },
+  { id: 'projects', num: '06', label: 'الأعمال التقنية' },
 ];
 
-interface LightboxEntry {
-  src: string;
-  title: string;
-  caption: string;
-  badge?: string;
-}
+const NAV = [
+  { href: '#story', label: 'السيرة' },
+  { href: '#archive', label: 'الإنجازات' },
+  { href: '#legacy', label: 'الخبرات' },
+  { href: '#gaza', label: 'غزة' },
+  { href: '#gallery', label: 'المعرض' },
+  { href: '#projects', label: 'الأعمال التقنية' },
+];
 
 export function App() {
   const [eraFilter, setEraFilter] = useState<EraFilter>('featured');
   const [expandedPosts, setExpandedPosts] = useState<Record<string, boolean>>({});
-  const [activeSec, setActiveSec] = useState('story');
-  const [copied, setCopied] = useState<'site' | 'email' | null>(null);
+  const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
-  const [showQr, setShowQr] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const [lightboxState, setLightboxState] = useState<{ items: LightboxEntry[]; index: number } | null>(null);
+  const [lightboxState, setLightboxState] = useState<LightboxState | null>(null);
   const [galleryPaused, setGalleryPaused] = useState(false);
 
-  // Direct DOM refs -> ZERO React re-renders during scroll or 60fps gallery glide!
-  const chromeRef = useRef<HTMLDivElement>(null);
-  const topbarRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
   const galleryViewportRef = useRef<HTMLDivElement>(null);
   const galleryTrackRef = useRef<HTMLDivElement>(null);
   const galleryHoverRef = useRef(false);
@@ -61,100 +70,8 @@ export function App() {
   const galleryOffsetRef = useRef(0);
   const galleryTargetShiftRef = useRef(0);
 
-  // Scroll progress bar + Active section spy + Bidirectional cinematic scroll reveal
-  useEffect(() => {
-    const spyObs = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.find((e) => e.isIntersecting);
-        if (hit?.target?.id) setActiveSec(hit.target.id);
-      },
-      { rootMargin: '-22% 0px -62% 0px', threshold: 0.01 }
-    );
-    [...TOC.map((t) => t.id), 'gallery', 'projects'].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) spyObs.observe(el);
-    });
-
-    // Bidirectional cinematic reveal (enters smoothly scrolling down OR up!)
-    const revNodes = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
-    const revObs = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('in-view');
-          } else {
-            e.target.classList.remove('in-view');
-          }
-        }
-      },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
-    );
-    revNodes.forEach((n) => revObs.observe(n));
-
-    const syncTopbarHeight = () => {
-      if (!chromeRef.current) return;
-      const h = topbarRef.current ? topbarRef.current.offsetHeight : 0;
-      chromeRef.current.style.setProperty('--topbar-h', `${h}px`);
-    };
-    syncTopbarHeight();
-    const ro = topbarRef.current && 'ResizeObserver' in window ? new ResizeObserver(syncTopbarHeight) : null;
-    if (ro && topbarRef.current) ro.observe(topbarRef.current);
-
-    let raf = 0;
-    let lastY = window.scrollY;
-    let accum = 0;
-    let isBarHidden = false;
-
-    const setBarHidden = (next: boolean) => {
-      if (isBarHidden === next) return;
-      isBarHidden = next;
-      chromeRef.current?.classList.toggle('topbar-hidden', next);
-    };
-
-    const updateProgress = () => {
-      raf = 0;
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${pct})`;
-      }
-
-      // Direction-Aware Sticky Header (Headroom pattern) — GPU-only, zero layout thrash
-      const dy = y - lastY;
-      lastY = y;
-      if ((dy > 0 && accum < 0) || (dy < 0 && accum > 0)) {
-        accum = 0;
-      }
-      accum += dy;
-
-      if (y <= 24) {
-        setBarHidden(false);
-        accum = 0;
-      } else if (accum > 10 && y > 64) {
-        setBarHidden(true);
-        accum = 0;
-      } else if (accum < -4) {
-        setBarHidden(false);
-        accum = 0;
-      }
-    };
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(updateProgress);
-    };
-    updateProgress();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', syncTopbarHeight, { passive: true });
-
-    return () => {
-      spyObs.disconnect();
-      revObs.disconnect();
-      ro?.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', syncTopbarHeight);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-  }, []);
+  useReveal();
+  const activeSec = useSpy(NAV.map((l) => l.href.slice(1)));
 
   // Butter-smooth GPU translate3d infinite gallery glide (ZERO integer scrollLeft truncation bug!)
   useEffect(() => {
@@ -216,24 +133,6 @@ export function App() {
     };
   }, [galleryPaused]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (lightboxState) setLightboxState(null);
-        else if (activeProject) setActiveProject(null);
-        else if (shareOpen) setShareOpen(false);
-      } else if (lightboxState && lightboxState.items.length > 1) {
-        if (e.key === 'ArrowLeft') {
-          setLightboxState((s) => (s ? { ...s, index: (s.index + 1) % s.items.length } : null));
-        } else if (e.key === 'ArrowRight') {
-          setLightboxState((s) => (s ? { ...s, index: (s.index - 1 + s.items.length) % s.items.length } : null));
-        }
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxState, activeProject, shareOpen]);
-
   const visibleArchive = useMemo(() => {
     if (eraFilter === 'all') return ARCHIVE_POSTS;
     if (eraFilter === 'featured') return ARCHIVE_POSTS.filter((p) => p.featured);
@@ -244,39 +143,10 @@ export function App() {
     setExpandedPosts((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const copyText = (kind: 'site' | 'email', text: string) => {
-    navigator.clipboard?.writeText(text).catch(() => {});
-    setCopied(kind);
-    window.setTimeout(() => setCopied((c) => (c === kind ? null : c)), 2200);
-  };
-
-  const shareUrl =
-    typeof window !== 'undefined' ? window.location.origin + window.location.pathname : 'https://anas-alashqar.pages.dev';
-  const qrMatrix = useMemo(() => generateQrMatrix(shareUrl), [shareUrl]);
-
-  const downloadVCard = () => {
-    const vcf = [
-      'BEGIN:VCARD',
-      'VERSION:3.0',
-      'N:Alashqar;Anas Yousef;;;',
-      `FN:${SITE.fullName}`,
-      'ORG:جامعة الأزهر - غزة | هندسة أنظمة الحاسوب',
-      'TITLE:تطوير أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية',
-      'TEL;TYPE=CELL,VOICE:+970592215136',
-      `EMAIL;TYPE=INTERNET:${SITE.contact.email}`,
-      `URL:${shareUrl}`,
-      'ADR;TYPE=HOME:;;غزة;;فلسطين;;Palestine',
-      'END:VCARD',
-    ].join('\r\n');
-    const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Anas-Yousef-Alashqar.vcf';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(SITE.contact.email).catch(() => {});
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
   };
 
   const handleTrackClick = (track: JourneyTrack) => {
@@ -292,90 +162,16 @@ export function App() {
     galleryTargetShiftRef.current += direction === 'next' ? -270 : 270;
   };
 
-  const currentLb = lightboxState ? lightboxState.items[lightboxState.index] : null;
   const doubledGallery = useMemo(() => [...GALLERY_STRIP, ...GALLERY_STRIP], []);
 
   return (
     <>
-      {/* Unified Sticky Chrome: Configurable Announcement Bar + Direction-Aware Sticky Header */}
-      <div ref={chromeRef} class="site-chrome">
-        {ANNOUNCEMENT.enabled && (
-          <div ref={topbarRef} class="topbar" role="region" aria-label="شريط الإعلانات">
-            <div class="wrap topbar-in">
-              <div class="topbar-note">
-                <span class="topbar-dot" aria-hidden="true" />
-                {ANNOUNCEMENT.badge && (
-                  <>
-                    {ANNOUNCEMENT.ctaHref ? (
-                      <a
-                        href={ANNOUNCEMENT.ctaHref}
-                        class="topbar-badge-link"
-                        {...(ANNOUNCEMENT.ctaHref.startsWith('http')
-                          ? { target: '_blank', rel: 'noreferrer' }
-                          : {})}
-                      >
-                        {ANNOUNCEMENT.badge}
-                      </a>
-                    ) : (
-                      <span class="topbar-badge">{ANNOUNCEMENT.badge}</span>
-                    )}
-                    <span class="topbar-sep" aria-hidden="true">·</span>
-                  </>
-                )}
-                <span class="topbar-text">{ANNOUNCEMENT.text}</span>
-              </div>
-              {ANNOUNCEMENT.dateLabel && <span class="topbar-loc">{ANNOUNCEMENT.dateLabel}</span>}
-            </div>
-          </div>
-        )}
-
-        {/* Main Sticky Header — Single Authoritative Nav + Smooth Reverse-Spin '+' CTA */}
-        <header class="site-header">
-        <div ref={progressRef} class="scroll-progress" aria-hidden="true" />
-        <div class="wrap header-main">
-          <a href="#top" class="wordmark">
-            <span>{SITE.firstName}</span>
-            <em>{SITE.lastName}</em>
-          </a>
-
-          <nav class="header-nav" aria-label="التنقل الرئيسي">
-            <a href="#story" class={activeSec === 'story' ? 'on' : ''}>السيرة</a>
-            <a href="#archive" class={activeSec === 'archive' ? 'on' : ''}>الإنجازات</a>
-            <a href="#legacy" class={activeSec === 'legacy' ? 'on' : ''}>الخبرات</a>
-            <a href="#gaza" class={activeSec === 'gaza' ? 'on' : ''}>غزة</a>
-            <a href="#gallery" class={activeSec === 'gallery' ? 'on' : ''}>المعرض</a>
-            <a href="#projects" class={activeSec === 'projects' ? 'on' : ''}>الأعمال التقنية</a>
-          </nav>
-
-          <a href="#contact" class="cta-crimson">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-            <span>تواصل معي</span>
-          </a>
-        </div>
-      </header>
-      </div>
+      <SiteHeader announce home="#top" nav={NAV} active={activeSec} cta={{ href: '#contact', label: 'تواصل معي' }} />
 
       <main id="top">
         {/* PROFILE HERO — Bold Visible Tatreez 8-Point Stars + Cinematic Arch Portrait + Clean Unrepeated Copy */}
-        <section class="profile-hero">
-          <div class="hero-drape right" aria-hidden="true">
-            <div class="drape-net" />
-            <div class="drape-vine" />
-          </div>
-          <div class="hero-drape left" aria-hidden="true">
-            <div class="drape-net" />
-            <div class="drape-vine" />
-          </div>
-
-          {/* Large, unmistakable embroidered Palestinian 8-point tatreez stars visible on ALL laptop & desktop screens */}
-          <TatreezStar size={94} className="hero-star hs-1" opacity={0.92} />
-          <TatreezStar size={44} className="hero-star hs-2" opacity={0.55} />
-          <TatreezStar size={84} className="hero-star hs-3" opacity={0.88} />
-          <TatreezStar size={40} className="hero-star hs-4" opacity={0.48} />
-
-          <div class="wrap profile-hero-grid">
+        <HeroShell
+          media={
             <div class="arch-stage">
               <ArchCrossHalo />
               <div class="arch-photo-mask">
@@ -386,50 +182,40 @@ export function App() {
                 <CpuEmblem />
               </div>
             </div>
-
-            <div class="hero-copy-col">
-              <div class="breadcrumb">
-                <MiniStar size={11} />
-                <span>{SITE.location}</span>
-              </div>
-
-              <h1 class="profile-title">
-                {SITE.firstName} <em>{SITE.lastName}</em>
-              </h1>
-              <p class="profile-sub">{SITE.subtitle}</p>
-              <hr class="hero-rule" />
-
-              <div class="btn-cluster">
-                <a href="#archive" class="btn-primary">
-                  <span>سجل الإنجازات والشهادات</span>
-                  <span aria-hidden="true">↓</span>
-                </a>
-                <a href="#projects" class="hero-quiet-link">
-                  <span>الأعمال التقنية ({PROJECTS.length})</span>
-                  <span aria-hidden="true">←</span>
-                </a>
-                <button
-                  type="button"
-                  class="hero-quiet-link hero-share-trigger"
-                  onClick={() => {
-                    setShowQr(false);
-                    setShareOpen(true);
-                  }}
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                    <polyline points="16 6 12 2 8 6" />
-                    <line x1="12" y1="2" x2="12" y2="15" />
-                  </svg>
-                  <span>مشاركة</span>
-                </button>
-              </div>
-            </div>
+          }
+        >
+          <div class="breadcrumb">
+            <MiniStar size={11} />
+            <span>{SITE.location}</span>
           </div>
-        </section>
+          <h1 class="profile-title">
+            {SITE.firstName} <em>{SITE.lastName}</em>
+          </h1>
+          <p class="profile-sub">{SITE.subtitle}</p>
+          <hr class="hero-rule" />
+          <div class="btn-cluster">
+            <a href="#archive" class="btn-primary">
+              <span>سجل الإنجازات والشهادات</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#projects" class="btn-outline">
+              <span>الأعمال التقنية ({PROJECTS.length})</span>
+            </a>
+          </div>
+        </HeroShell>
 
         {/* HORIZONTAL EMBROIDERED TATREEZ RIBBON + CENTER STAR MEDALLION */}
         <TatreezRibbonDivider />
+
+        <FactsBar
+          items={[
+            { label: 'الأول عربياً، سيداري 2026', href: '#archive' },
+            { label: 'الأول بهاكاثون الإعمار 2026', href: '#archive' },
+            { label: 'روبوت وإلكترونيات منذ 2014', href: '#story' },
+          ]}
+          shareLabel="شارك"
+          onShare={() => setShareOpen(true)}
+        />
 
         {/* FULL-WIDTH DARK KEFFIYEH STATEMENT BAND */}
         <section class="statement-band">
@@ -505,9 +291,6 @@ export function App() {
                   <span class="chapter-num ltr">02</span>
                   <h2>سجل الإنجازات والشهادات</h2>
                 </div>
-                <p class="chapter-sub">
-                  أبرز الجوائز والشهادات والمشاركات الموثّقة — اضغط على أي صورة لعرضها بكامل وضوحها.
-                </p>
 
                 <div class="filter-pills">
                   {(
@@ -659,9 +442,6 @@ export function App() {
                   <span class="chapter-num ltr">03</span>
                   <h2>مجالات الخبرة والعمل</h2>
                 </div>
-                <p class="chapter-sub">
-                  المجالات التقنية والعملية التي أعمل عليها وأبني فيها مشاريعي.
-                </p>
 
                 <div class="legacy-grid">
                   {LEGACY_PILLARS.map((item) => (
@@ -680,9 +460,6 @@ export function App() {
                   <span class="chapter-num ltr">04</span>
                   <h2>من غزة، فلسطين</h2>
                 </div>
-                <p class="chapter-sub">
-                  جذوري في هذه الأرض، ومنها بدأت رحلتي في التعلّم والبناء.
-                </p>
 
                 <div class="stitched-card gaza-card">
                   <div class="stitched-inner gaza-grid">
@@ -717,59 +494,14 @@ export function App() {
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a href="#gallery" class={activeSec === 'gallery' ? 'active' : ''}>
-                    <span class="toc-num ltr">05</span>
-                    <span>معرض الصور</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#projects" class={activeSec === 'projects' ? 'active' : ''}>
-                    <span class="toc-num ltr">06</span>
-                    <span>الأعمال التقنية</span>
-                  </a>
-                </li>
               </ul>
 
-              <div class="toc-box">
-                <button
-                  type="button"
-                  class="toc-share-btn"
-                  onClick={() => {
-                    setShowQr(false);
-                    setShareOpen(true);
-                  }}
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                    <polyline points="16 6 12 2 8 6" />
-                    <line x1="12" y1="2" x2="12" y2="15" />
-                  </svg>
-                  <span>مشاركة الصفحة</span>
-                </button>
-                <p>
-                  للتعاون أو الاستفسار، تواصل مباشرة عبر{' '}
-                  <a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="red-link">
-                    واتساب
-                  </a>{' '}
-                  أو{' '}
-                  <a href={`mailto:${SITE.contact.email}`} class="red-link">
-                    البريد
-                  </a>
-                  .
-                </p>
-              </div>
+              <CampaignCard titleHref="/support" action={{ href: '/support?donate', label: 'تبرّع للفريق' }} />
             </aside>
           </div>
         </div>
 
-        {/* KEFFIYEH & OLIVE DIVIDER BETWEEN EDITORIAL BIOGRAPHY AND PHOTO ARCHIVE */}
-        <div class="horiz-keffiyeh" aria-hidden="true">
-          <div class="hk-fishnet" />
-          <div class="hk-olive">
-            <div class="hk-olive-track" />
-          </div>
-        </div>
+        <KeffiyehDivider />
 
         {/* FULL-BLEED WARM-SAND SILKY 60FPS INFINITE STAGGERED PHOTO GALLERY STRIP */}
         <section id="gallery" class="gallery-band">
@@ -893,9 +625,6 @@ export function App() {
                   الأعمال <em>التقنية.</em>
                 </h2>
               </div>
-              <p class="band-sub">
-                اضغط على أي نظام أو مشروع تقني لاستعراض التفاصيل والتقنيات وروابط التحقق.
-              </p>
             </div>
 
             <ul class="proj-grid">
@@ -923,114 +652,23 @@ export function App() {
           <div class="band-thread bot" aria-hidden="true" />
         </section>
 
-        {/* LIGHT PARCHMENT CLOSING HERITAGE BAND — WATERMELON & OLIVE BRANCH */}
-        <section id="contact" class="closing-band">
-          <WatermelonIllustration className="closing-art right" />
-          <OliveBranchIllustration className="closing-art left" />
-
-          <div class="wrap closing-in reveal" data-reveal>
-            <div class="closing-kicker">
-              <TatreezStar size={16} />
-              <span>تعاون هندسي · تطوير أنظمة</span>
-            </div>
-            <h2 class="closing-title">
-              فكرة هندسية أو <em>تعاون قادم؟</em>
-            </h2>
-            <p class="closing-sub">
-              أرحّب بالمشاريع البرمجية والأنظمة الجيومكانية والتقنية — تواصل مباشرة عبر واتساب أو البريد الإلكتروني.
-            </p>
-            <div class="closing-actions">
-              <a
-                href={SITE.contact.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                class="btn-primary"
-              >
-                <span>تواصل عبر واتساب</span>
-                <span aria-hidden="true">←</span>
-              </a>
-              <button
-                type="button"
-                class="btn-outline"
-                onClick={() => copyText('email', SITE.contact.email)}
-              >
-                <span>
-                  {copied === 'email'
-                    ? 'تم نسخ البريد الإلكتروني ✓'
-                    : SITE.contact.email}
-                </span>
-              </button>
-            </div>
-          </div>
-        </section>
+        <ClosingBand id="contact" kicker="تعاون هندسي · تطوير أنظمة" title="فكرة هندسية أو" em="تعاون قادم؟">
+          <a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="btn-primary">
+            <span>تواصل عبر واتساب</span>
+            <span aria-hidden="true">←</span>
+          </a>
+          <button type="button" class="btn-outline" onClick={() => copyEmail()}>
+            <span class={copied ? '' : 'ltr'}>{copied ? 'تم نسخ البريد' : SITE.contact.email}</span>
+          </button>
+        </ClosingBand>
       </main>
 
-      {/* HORIZONTAL KEFFIYEH + OLIVE FOOTER DIVIDER */}
-      <div class="horiz-keffiyeh" aria-hidden="true">
-        <div class="hk-fishnet" />
-        <div class="hk-olive">
-          <div class="hk-olive-track" />
-        </div>
-      </div>
-
-      {/* DARK FOOTER WITH MONUMENTAL WATERMARK */}
-      <footer class="site-footer">
-        <div class="wrap">
-          <div class="footer-grid">
-            <div>
-              <div class="footer-brand">
-                {SITE.firstName} <em>{SITE.lastName}</em>
-              </div>
-              <p class="footer-bio">
-                طالب هندسة أنظمة الحاسوب بجامعة الأزهر، وتطوير أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية — غزة، فلسطين.
-              </p>
-            </div>
-            <div class="footer-col">
-              <h4>أقسام الموقع</h4>
-              <ul>
-                <li><a href="#story">السيرة والمسيرة</a></li>
-                <li><a href="#archive">سجل الإنجازات والشهادات</a></li>
-                <li><a href="#legacy">مجالات الخبرة والعمل</a></li>
-                <li><a href="#gaza">من غزة، فلسطين</a></li>
-                <li><a href="#gallery">معرض الصور</a></li>
-                <li><a href="#projects">الأعمال التقنية</a></li>
-                <li><a href="/support">دعم فريق نبراس</a></li>
-              </ul>
-            </div>
-            <div class="footer-col">
-              <h4>الحسابات والتواصل</h4>
-              <ul>
-                <li><a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="ltr">{SITE.contact.whatsappDisplay}</a></li>
-                <li><a href={`mailto:${SITE.contact.email}`} class="ltr">{SITE.contact.email}</a></li>
-                <li><a href={SITE.contact.linkedinUrl} target="_blank" rel="noreferrer" class="ltr">{SITE.contact.linkedinDisplay}</a></li>
-                <li><a href={SITE.contact.githubUrl} target="_blank" rel="noreferrer" class="ltr">{SITE.contact.githubDisplay}</a></li>
-                <li><a href={SITE.contact.facebookUrl} target="_blank" rel="noreferrer" class="ltr">{SITE.contact.facebookDisplay}</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="footer-watermark" aria-hidden="true">{SITE.fullName}</div>
-
-          <div class="footer-bottom">
-            <span class="ltr">© 2026 Made By Anas Ashqar</span>
-            <span class="footer-inspired">
-              مستلهم من{' '}
-              <a href="https://facesofpalestine.org" target="_blank" rel="noreferrer" class="ltr">
-                facesofpalestine
-              </a>
-            </span>
-            <a href="#top" class="back-to-top">
-              <span>العودة للأعلى</span>
-              <span class="btt-circle" aria-hidden="true">↑</span>
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter links={[...NAV, { href: '/support', label: 'دعم فريق نبراس' }]} />
 
       {/* Project Detail Dialog */}
       {activeProject && (
-        <div class="lightbox" role="dialog" aria-modal="true" onClick={() => setActiveProject(null)}>
-          <div class="lightbox-box proj-dialog" onClick={(e) => e.stopPropagation()}>
+        <Modal kind="sheet" label={activeProject.title} onClose={() => setActiveProject(null)}>
+          <div class="sheet-in">
             <div class="lightbox-head">
               <span class="lightbox-meta-pill">
                 <MiniStar size={13} />
@@ -1070,246 +708,20 @@ export function App() {
               </a>
             )}
           </div>
-        </div>
+        </Modal>
       )}
 
-      {/* Editorial Share Dialog + vCard + Scannable QR Code */}
       {shareOpen && (
-        <div class="lightbox" role="dialog" aria-modal="true" onClick={() => setShareOpen(false)}>
-          <div class="share-dialog" onClick={(e) => e.stopPropagation()}>
-            <aside class="share-card-side">
-              <div class="share-arch-frame">
-                <img src="/media/anas-portrait.webp" alt={SITE.fullName} />
-              </div>
-              <div class="share-card-info">
-                <h3>{SITE.fullName}</h3>
-                <p>طالب هندسة أنظمة الحاسوب · جامعة الأزهر</p>
-              </div>
-              <div class="share-card-domain ltr">
-                <span class="share-domain-diamond" aria-hidden="true" />
-                <span>anas-alashqar.pages.dev</span>
-              </div>
-            </aside>
-
-            <div class="share-main-side">
-              <div class="share-main-head">
-                <span class="share-kicker">مشاركة</span>
-                <button
-                  type="button"
-                  class="icon-nav-btn icon-close-btn"
-                  aria-label="إغلاق"
-                  title="إغلاق"
-                  onClick={() => setShareOpen(false)}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M18 6L6 18M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-
-              <h3 class="share-title">شارك صفحة أنس</h3>
-              <p class="share-sub">كل مشاركة تسهم في إيصال السيرة والأعمال التقنية والحملة الطلابية لجمهور أوسع.</p>
-
-              <div class="share-grid">
-                <a
-                  href={`https://wa.me/?text=${encodeURIComponent(`${SITE.fullName} — ${shareUrl}`)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  class="share-platform-btn"
-                >
-                  <span class="sp-badge sp-wa" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                  </span>
-                  <span>واتساب</span>
-                </a>
-
-                <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  class="share-platform-btn"
-                >
-                  <span class="sp-badge sp-fb" aria-hidden="true">f</span>
-                  <span>فيسبوك</span>
-                </a>
-
-                <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(SITE.fullName)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  class="share-platform-btn"
-                >
-                  <span class="sp-badge sp-x" aria-hidden="true">𝕏</span>
-                  <span>منصة X</span>
-                </a>
-
-                <a
-                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  class="share-platform-btn"
-                >
-                  <span class="sp-badge sp-li" aria-hidden="true">in</span>
-                  <span>لينكدإن</span>
-                </a>
-
-                <a
-                  href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(SITE.fullName)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  class="share-platform-btn"
-                >
-                  <span class="sp-badge sp-tg" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-                    </svg>
-                  </span>
-                  <span>تيليجرام</span>
-                </a>
-
-                <a
-                  href={`mailto:?subject=${encodeURIComponent(SITE.fullName)}&body=${encodeURIComponent(`${SITE.fullName}\n${shareUrl}`)}`}
-                  class="share-platform-btn"
-                >
-                  <span class="sp-badge sp-mail" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                    </svg>
-                  </span>
-                  <span>البريد</span>
-                </a>
-              </div>
-
-              <div class="share-copy-bar">
-                <span class="share-url-readout ltr">{shareUrl}</span>
-                <button
-                  type="button"
-                  class={`share-copy-btn ${copied === 'site' ? 'copied' : ''}`}
-                  onClick={() => copyText('site', shareUrl)}
-                >
-                  {copied === 'site' ? 'تم النسخ ✓' : 'نسخ الرابط'}
-                </button>
-              </div>
-
-              <div class="share-extras">
-                <button type="button" class="share-extra-btn" onClick={downloadVCard}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="16" rx="2" />
-                    <circle cx="9" cy="10" r="2" />
-                    <path d="M15 8h2M15 12h2M7 16h10" />
-                  </svg>
-                  <span>حفظ بطاقة التواصل (vCard)</span>
-                </button>
-                <button
-                  type="button"
-                  class={`share-extra-btn ${showQr ? 'on' : ''}`}
-                  onClick={() => setShowQr((q) => !q)}
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="7" height="7" rx="1" />
-                    <rect x="14" y="3" width="7" height="7" rx="1" />
-                    <rect x="3" y="14" width="7" height="7" rx="1" />
-                    <path d="M14 14h3v3h-3zM20 14v3M14 20h7M20 20v0" />
-                  </svg>
-                  <span>{showQr ? 'إخفاء رمز QR' : 'عرض رمز QR'}</span>
-                </button>
-              </div>
-
-              {showQr && (
-                <div class="share-qr-box">
-                  <svg
-                    class="share-qr-svg"
-                    viewBox={`-2 -2 ${qrMatrix.length + 4} ${qrMatrix.length + 4}`}
-                    role="img"
-                    aria-label="رمز الاستجابة السريع لصفحة أنس الأشقر"
-                  >
-                    <rect x="-2" y="-2" width={qrMatrix.length + 4} height={qrMatrix.length + 4} fill="#fffaf1" />
-                    {qrMatrix.map((row, r) =>
-                      row.map((dark, c) =>
-                        dark ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#161310" /> : null
-                      )
-                    )}
-                  </svg>
-                  <div class="share-qr-meta">
-                    <strong>امسح الرمز بكاميرا الهاتف</strong>
-                    <span class="ltr">anas-alashqar.pages.dev</span>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+        <ShareDialog
+          url={typeof window !== 'undefined' ? window.location.origin + window.location.pathname : 'https://anas-alashqar.pages.dev'}
+          heading="شارك صفحة أنس"
+          text={SITE.fullName}
+          card={{ image: '/media/anas-portrait.webp', name: SITE.fullName, sub: 'طالب هندسة أنظمة الحاسوب · جامعة الأزهر' }}
+          onClose={() => setShareOpen(false)}
+        />
       )}
 
-      {/* Full-Clarity Archival Photo + Certificate Lightbox (100% crisp, un-veiled!) */}
-      {lightboxState && currentLb && (
-        <div class="lightbox" role="dialog" aria-modal="true" onClick={() => setLightboxState(null)}>
-          <div class="lightbox-box" onClick={(e) => e.stopPropagation()}>
-            <div class="lightbox-head">
-              <span class="lightbox-meta-pill">
-                <MiniStar size={13} />
-                <span>{currentLb.badge || 'معاينة'}</span>
-                {lightboxState.items.length > 1 && (
-                  <span class="ltr" style="color:var(--ink-3);font-weight:600">
-                    ({lightboxState.index + 1} / {lightboxState.items.length})
-                  </span>
-                )}
-              </span>
-              <div class="lightbox-controls">
-                {lightboxState.items.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      class="icon-nav-btn gal-arrow-prev"
-                      aria-label="السابق"
-                      title="السابق"
-                      onClick={() =>
-                        setLightboxState((s) =>
-                          s ? { ...s, index: (s.index - 1 + s.items.length) % s.items.length } : null
-                        )
-                      }
-                    >
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      class="icon-nav-btn gal-arrow-next"
-                      aria-label="التالي"
-                      title="التالي"
-                      onClick={() =>
-                        setLightboxState((s) => (s ? { ...s, index: (s.index + 1) % s.items.length } : null))
-                      }
-                    >
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M19 12H5M11 6l-6 6 6 6" />
-                      </svg>
-                    </button>
-                  </>
-                )}
-                <button
-                  type="button"
-                  class="icon-nav-btn icon-close-btn"
-                  aria-label="إغلاق"
-                  title="إغلاق"
-                  onClick={() => setLightboxState(null)}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M18 6L6 18M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <img class="lightbox-img" src={currentLb.src} alt={currentLb.title} />
-            <h3 class="lb-title">{currentLb.title}</h3>
-            <p class="lb-caption">{currentLb.caption}</p>
-          </div>
-        </div>
-      )}
+      <Lightbox state={lightboxState} onChange={setLightboxState} />
     </>
   );
 }
