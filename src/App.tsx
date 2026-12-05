@@ -213,6 +213,9 @@ export function App() {
               <span>{SITE.darkStatementKicker}</span>
             </div>
             <blockquote>{SITE.darkStatement}</blockquote>
+            <p class="statement-context">
+              <a href={SITE.darkStatementSource} target="_blank" rel="noreferrer">{SITE.darkStatementContext} <span aria-hidden="true">↗</span></a>
+            </p>
           </div>
           <div class="band-thread bot" aria-hidden="true" />
         </section>
@@ -286,7 +289,7 @@ export function App() {
                       ['2026', '2026'],
                       ['2023-2025', '2023 – 2025'],
                       ['2021-2022', '2021 – 2022'],
-                      ['2014-2019', '2014 – 2019'],
+                      ['2014-2019', '2014 – 2020'],
                       ['all', `الكل (${ARCHIVE_POSTS.length})`],
                     ] as const
                   ).map(([k, lbl]) => (
@@ -322,6 +325,12 @@ export function App() {
                           <h3>{post.title}</h3>
                           <p>{post.excerpt}</p>
 
+                          {post.points && (
+                            <ul class="tl-points">
+                              {post.points.map(([year, text]) => <li key={text}><b class="ltr">{year}</b><span>{text}</span></li>)}
+                            </ul>
+                          )}
+
                           {post.fullText && (
                             <>
                               {isOpen && <div class="post-full-text">{post.fullText}</div>}
@@ -349,7 +358,7 @@ export function App() {
                                   <a
                                     key={lnk.url}
                                     href={lnk.url}
-                                    target="_blank"
+                                    target={lnk.url.startsWith('/') ? undefined : '_blank'}
                                     rel="noreferrer"
                                     class="post-ext-link"
                                   >

@@ -667,6 +667,13 @@ button { font-family: inherit; cursor: pointer; }
   letter-spacing: 0.04em;
   margin-bottom: 18px;
 }
+.statement-context { margin-top: 18px; font: 400 13px/1.8 var(--fb); }
+.statement-context a { color: rgba(246, 240, 228, 0.66); border-bottom: 1px dashed rgba(179, 32, 44, 0.7); }
+.statement-context a:hover { color: var(--paper); }
+.tl-points { list-style: none; display: grid; gap: 8px; margin-block: 10px; }
+.tl-points li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.tl-points b { font-size: 13px; color: var(--thread-red); }
+.tl-points span { font-family: var(--fs); font-size: 15.5px; line-height: 1.8; }
 .statement-band blockquote {
   font-family: var(--fd);
   font-weight: 400;
