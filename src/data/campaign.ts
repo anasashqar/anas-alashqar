@@ -6,13 +6,13 @@ export const CAMPAIGN = {
   /** أقل مبلغ يظهر عنده شريط التقدم */
   progressFrom: 300,
   team: ['فريق نبراس', 'Team Nibras'] as L,
-  line: ['ثلاثة طلاب في غزة يصمّمون عربة تكشف حفر الطريق', 'Three students in Gaza are designing a pothole rover'] as L,
-  sub: ['التدريب قطع شوطاً على الشاشة، والطاولة أمامنا فارغة.', 'Training has come far on screen. Our table is still empty.'] as L,
+  line: ['ثلاثة طلاب في غزة يستعدون لبناء عربة ترصد حفر الطرق', 'Three students in Gaza are getting ready to build a pothole rover'] as L,
+  sub: ['بدأوا التجارب، ويحتاجون الآن إلى القطع والأدوات.', 'They have started experimenting. Now they need parts and tools.'] as L,
   /** باقات الأثر، محسوبة من بنود الميزانية */
   packages: [
-    { v: 25, t: ['أول حساس حقيقي', 'A first real sensor'] as L },
-    { v: 75, t: ['لوحة وحساس لطالب', 'A board and sensor'] as L },
-    { v: 150, t: ['لقاءات شهر ونصف', 'Six weeks of sessions'] as L },
-    { v: 400, t: ['العربة كلها', 'The whole rover'] as L },
+    { v: 25, t: ['حساس', 'A sensor'] as L, long: ['مساهمة في توفير أحد الحساسات', 'Towards one of the sensors'] as L },
+    { v: 75, t: ['أدوات وقطع', 'Tools and parts'] as L, long: ['مساهمة في أدوات التدريب والقطع الإلكترونية', 'Towards training tools and electronic parts'] as L },
+    { v: 150, t: ['تشغيل اللقاءات', 'Running sessions'] as L, long: ['مساهمة في تكاليف اللقاءات والتشغيل', 'Towards session and running costs'] as L },
+    { v: 400, t: ['قطع العربة', 'Rover parts'] as L, long: ['مساهمة في توفير القطع الأساسية للعربة', 'Towards the core rover parts'] as L },
   ],
 };

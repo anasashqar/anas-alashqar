@@ -35,21 +35,26 @@ import {
 import { PalestineMap } from './components/PalestineMap';
 
 const TOC = [
-  { id: 'story', num: '01', label: 'السيرة والمسيرة' },
-  { id: 'archive', num: '02', label: 'الإنجازات والشهادات' },
-  { id: 'legacy', num: '03', label: 'مجالات الخبرة' },
-  { id: 'gaza', num: '04', label: 'من غزة، فلسطين' },
+  { id: 'story', num: '01', label: 'نبذة عني' },
+  { id: 'archive', num: '02', label: 'الإنجازات والمشاركات' },
+  { id: 'legacy', num: '03', label: 'مجالات عملي التقنية' },
+  { id: 'gaza', num: '04', label: 'العمل من غزة' },
   { id: 'gallery', num: '05', label: 'معرض الصور' },
-  { id: 'projects', num: '06', label: 'الأعمال التقنية' },
+  { id: 'projects', num: '06', label: 'مشاريعي التقنية' },
 ];
 
 const NAV = [
-  { href: '#story', label: 'السيرة' },
+  { href: '#story', label: 'نبذة عني' },
   { href: '#archive', label: 'الإنجازات' },
-  { href: '#legacy', label: 'الخبرات' },
-  { href: '#gaza', label: 'غزة' },
-  { href: '#gallery', label: 'المعرض' },
-  { href: '#projects', label: 'الأعمال التقنية' },
+  { href: '#legacy', label: 'مجالات عملي' },
+  { href: '#gaza', label: 'العمل من غزة' },
+  { href: '#gallery', label: 'معرض الصور' },
+  { href: '#projects', label: 'مشاريعي' },
+];
+
+const FOOTER = [
+  ...TOC.map((t) => ({ href: `#${t.id}`, label: t.id === 'legacy' ? 'مجالات عملي' : t.label })),
+  { href: '/support', label: 'ادعم فريق نبراس' },
 ];
 
 export function App() {
@@ -192,12 +197,13 @@ export function App() {
           <hr class="hero-rule" />
           <div class="btn-cluster">
             <a href="#archive" class="btn-primary">
-              <span>إنجازات وجوائز</span>
+              <span>إنجازاتي ومشاركاتي</span>
               <span aria-hidden="true">↓</span>
             </a>
             <a href="#projects" class="btn-outline">
-              <span>المشاريع</span>
+              <span>مشاريعي التقنية</span>
             </a>
+            <a href="#story" class="hero-quiet-link">قصتي</a>
           </div>
         </HeroShell>
 
@@ -228,20 +234,21 @@ export function App() {
               <section id="story" class="chapter reveal" data-reveal>
                 <div class="chapter-head">
                   <span class="chapter-num ltr">01</span>
-                  <h2>السيرة والمسيرة</h2>
+                  <h2>نبذة عني</h2>
                 </div>
 
                 <div class="story-prose">
-                  <p>
-                    <span class="story-lead-word">{SITE.storyLeadWord}</span>{' '}
-                    {SITE.storyParagraphs[0]}
-                  </p>
-                  <p>{SITE.storyParagraphs[1]}</p>
+                  {SITE.storyParagraphs.map((text, i) => (
+                    <p key={text}>
+                      {i === 0 && <><span class="story-lead-word">{SITE.storyLeadWord}</span>{' '}</>}
+                      {text}
+                    </p>
+                  ))}
                 </div>
 
                 <div class="tracks-kicker">
                   <TatreezStar size={16} />
-                  <span>المحاور</span>
+                  <span>محطات من رحلتي</span>
                 </div>
                 <div class="journey-grid">
                   {JOURNEY_TRACKS.map((track) => (
@@ -279,7 +286,7 @@ export function App() {
               <section id="archive" class="chapter reveal" data-reveal>
                 <div class="chapter-head">
                   <span class="chapter-num ltr">02</span>
-                  <h2>سجل الإنجازات والشهادات</h2>
+                  <h2>الإنجازات والمشاركات</h2>
                 </div>
 
                 <div class="filter-pills">
@@ -323,6 +330,7 @@ export function App() {
                             <span class="tl-year">{post.date}</span>
                           </div>
                           <h3>{post.title}</h3>
+                          {post.role && <span class="tl-role">دوري: {post.role}</span>}
                           <p>{post.excerpt}</p>
 
                           {post.points && (
@@ -436,7 +444,7 @@ export function App() {
               <section id="legacy" class="chapter reveal" data-reveal>
                 <div class="chapter-head">
                   <span class="chapter-num ltr">03</span>
-                  <h2>مجالات الخبرة والعمل</h2>
+                  <h2>مجالات عملي التقنية</h2>
                 </div>
 
                 <div class="legacy-grid">
@@ -454,15 +462,18 @@ export function App() {
               <section id="gaza" class="chapter reveal" data-reveal>
                 <div class="chapter-head">
                   <span class="chapter-num ltr">04</span>
-                  <h2>من غزة، فلسطين</h2>
+                  <h2>العمل من غزة</h2>
                 </div>
 
                 <div class="stitched-card gaza-card">
                   <div class="stitched-inner gaza-grid">
                     <div class="gaza-copy">
-                      <h3>من هذه المدينة وُلدت كل فكرة وكل مشروع.</h3>
+                      <h3>أعمل وأتعلم من غزة، وكثير من المشاريع التي أطورها ترتبط بمشكلات نراها في حياتنا اليومية.</h3>
                       <p>
-                        العمل من غزة يعني أن تتعلّم وتبني مشاريعك وسط انقطاع الكهرباء وضعف الإنترنت وإغلاق المعابر؛ أن تبحث عن حلول حقيقية لمشاكل تراها أمامك كل يوم، وتواصل التطوير رغم كل الظروف.
+                        العمل على المشاريع التقنية من غزة ليس سهلاً دائماً. فتوفير الأجهزة والقطع، واستقرار الكهرباء والإنترنت، والوصول إلى بعض الأدوات والخدمات، كلها أمور قد تؤثر في سير العمل.
+                      </p>
+                      <p>
+                        لذلك أحاول أن أعمل على مشكلات قريبة من واقعنا، وأن أطور حلولاً يمكن تجربتها وتحسينها بالإمكانات المتاحة. ومن هنا جاءت مشاريع مرتبطة بإدارة النفايات والمياه والتعليم، إلى جانب تجارب البرمجة والروبوتات.
                       </p>
                     </div>
 
@@ -501,7 +512,7 @@ export function App() {
             <div>
               <div class="gallery-kicker">
                 <TatreezStar size={16} />
-                <span>المعرض · {GALLERY_STRIP.length} لقطة</span>
+                <span>صور من المشاريع والفعاليات</span>
               </div>
               <h2 class="gallery-title">
                 من <em>الميدان والمنصات</em>
@@ -568,6 +579,8 @@ export function App() {
                   <button
                     type="button"
                     key={`${item.id}-${idx}`}
+                    aria-hidden={idx >= GALLERY_STRIP.length}
+                    tabIndex={idx >= GALLERY_STRIP.length ? -1 : 0}
                     dir="rtl"
                     class={`gallery-card ${idx % 2 === 1 ? 'stagger' : ''}`}
                     onClick={() =>
@@ -612,7 +625,7 @@ export function App() {
             <div class="band-head">
               <div>
                 <h2 class="band-title">
-                  الأعمال <em>التقنية.</em>
+                  مشاريعي <em>التقنية.</em>
                 </h2>
               </div>
             </div>
@@ -629,7 +642,7 @@ export function App() {
                       <ProjectIcon name={proj.icon} />
                     </span>
                     <span class="proj-copy">
-                      <h3>{proj.title}</h3>
+                      <h3>{proj.title}{proj.status && <i class="proj-status">{proj.status}</i>}</h3>
                       <p>{proj.summary}</p>
                     </span>
                     <span class="proj-num ltr">{proj.num}</span>
@@ -642,9 +655,9 @@ export function App() {
           <div class="band-thread bot" aria-hidden="true" />
         </section>
 
-        <ClosingBand id="contact" kicker="تواصل" title="فكرة هندسية أو" em="تعاون قادم؟">
+        <ClosingBand id="contact" kicker="تواصل" title="هل ترغب في التعاون على" em="مشروع تقني؟" text="للتعاون في مشروع تقني، أو مناقشة فكرة، أو المشاركة في عمل بحثي أو تدريبي، يمكنك التواصل معي عبر واتساب أو البريد الإلكتروني.">
           <a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="btn-primary">
-            <span>تواصل عبر واتساب</span>
+            <span>راسلني عبر واتساب</span>
             <span aria-hidden="true">←</span>
           </a>
           <button type="button" class="btn-outline" onClick={() => copyEmail()}>
@@ -653,7 +666,7 @@ export function App() {
         </ClosingBand>
       </main>
 
-      <SiteFooter links={[...NAV, { href: '/support', label: 'دعم فريق نبراس' }]} />
+      <SiteFooter links={FOOTER} />
 
       {/* Project Detail Dialog */}
       {activeProject && (
@@ -662,7 +675,7 @@ export function App() {
             <div class="lightbox-head">
               <span class="lightbox-meta-pill">
                 <MiniStar size={13} />
-                <span>{activeProject.tag} · {activeProject.year}</span>
+                <span>{[activeProject.tag, activeProject.year, activeProject.status].filter(Boolean).join(' · ')}</span>
               </span>
               <button
                 type="button"

@@ -9,7 +9,7 @@ import {
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
 import { SETTINGS } from './data/settings';
-import { CLOSING, COVER, HERO_FACTS, HERO_LINE, KICKER, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
+import { CLOSING, COVER, HERO_FACTS, HERO_LINE, HERO_RULE, KICKER, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
 
 type Lang = 'ar' | 'en';
 const M = '/media/support';
@@ -88,37 +88,49 @@ function Page() {
         );
       case 'prices':
         return (
-          <div key={i} class="camp-prices">
+          <div key={i}>
             <h3 class="camp-sub">{t(b.h)}</h3>
-            <ul>
-              {b.items.map((x) => (
-                <li key={x.n[1]}>
-                  <span class="cp-name">{t(x.n)}</span>
-                  <span class="cp-world">{T('عالمياً نحو', 'Globally about')} <bdi dir="ltr">{x.world}</bdi></span>
-                  <b><bdi dir="ltr">{x.ils} ₪</bdi></b>
-                  <span class="cp-gaza">{T('في غزة، نحو', 'In Gaza, about')} <bdi dir="ltr">${x.usd}</bdi></span>
-                </li>
-              ))}
-            </ul>
-            <small>{t(b.note)}</small>
+            <table class="camp-table camp-prices">
+              <thead><tr>{b.head.map((h) => <th key={h[1]}>{t(h)}</th>)}</tr></thead>
+              <tbody>
+                {b.items.map((x) => <tr key={x.n[1]}><td>{t(x.n)}</td><td><bdi dir="ltr">{x.world}</bdi></td><td><bdi>{x.ils} {T('شيكل', 'ILS')}</bdi></td></tr>)}
+              </tbody>
+            </table>
+            <p class="camp-small">{t(b.note)}</p>
           </div>
+        );
+      case 'parts':
+        return (
+          <div key={i}>
+            <h3 class="camp-sub">{t(b.h)}</h3>
+            <table class="camp-table camp-parts">
+              <thead><tr><th>{T('القطعة', 'Part')}</th><th>{T('العدد', 'Qty')}</th><th>{T('سعر الواحدة ₪', 'Unit ₪')}</th><th>{T('المجموع ₪', 'Sum ₪')}</th></tr></thead>
+              <tbody>
+                {b.rows.map((r) => <tr key={r.n[1]}><td>{t(r.n)}{r.est && ' *'}</td><td>{r.q}</td><td>{r.ils}</td><td>{r.q * r.ils}</td></tr>)}
+                <tr class="sum"><td colSpan={3}>{T('الإجمالي', 'Total')}</td><td>{b.total.toLocaleString('en-US')}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        );
+      case 'note': return <p key={i} class="camp-small">{t(b.t)}</p>;
+      case 'sheet':
+        return (
+          <figure key={i} class="camp-sheet">
+            <button type="button" onClick={() => photo(b.src, t(b.t))}><img src={b.src} alt={t(b.t)} loading="lazy" /></button>
+            <figcaption class="camp-small">{t(b.t)}</figcaption>
+          </figure>
         );
       case 'packs':
         return (
           <div key={i}>
             <h3 class="camp-sub">{t(b.h)}</h3>
             <ul class="camp-packs">
-              {CAMPAIGN.packages.map((k) => <li key={k.v}><b class="ltr">{money(k.v)}</b><span>{t(k.t)}</span></li>)}
+              {CAMPAIGN.packages.map((k) => <li key={k.v}><b class="ltr">{money(k.v)}</b><span>{t(k.long)}</span></li>)}
             </ul>
           </div>
         );
       case 'dots':
-        return (
-          <div key={i}>
-            <h3 class="camp-sub">{t(b.h)}</h3>
-            <ul class="camp-dots">{b.items.map((x) => <li key={x[1]}>{t(x)}</li>)}</ul>
-          </div>
-        );
+        return <ul key={i} class="camp-dots">{b.items.map((x) => <li key={x[1]}>{t(x)}</li>)}</ul>;
       case 'sessions':
         return (
           <ul key={i} class="camp-sessions">
@@ -154,11 +166,21 @@ function Page() {
                 <div class="tl-body">
                   <div class="tl-meta"><span class="tl-year ltr">{w.y}</span></div>
                   <h3>{t(w.t)}</h3>
-                  {w.note && <p class="camp-note">{t(w.note)}</p>}
-                  <div class="post-links">
-                    {w.img && <button type="button" class="post-more-btn" onClick={() => photo(w.img!, t(w.t), w.y)}>{T('الصورة', 'Photo')}</button>}
-                    {w.link && <a class="post-ext-link" href={w.link} target="_blank" rel="noreferrer">{T('المصدر', 'Source')}</a>}
+                  <p class="camp-note">{t(w.note)}</p>
+                  <p class="camp-role">{T('دوري', 'My role')}: <b>{t(w.role)}</b></p>
+                  <div class="camp-proofs">
+                    {w.photos.map((ph) => (
+                      <figure key={ph.src}>
+                        <button type="button" onClick={() => photo(ph.src, t(ph.t), w.y)}><img src={ph.src} alt={t(ph.t)} loading="lazy" /></button>
+                        <figcaption>{t(ph.t)}</figcaption>
+                      </figure>
+                    ))}
                   </div>
+                  {w.links.length > 0 && (
+                    <div class="post-links">
+                      {w.links.map((l) => <a key={l.url} class="post-ext-link" href={l.url} target="_blank" rel="noreferrer">{t(l.t)}</a>)}
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
@@ -199,6 +221,7 @@ function Page() {
           <div class="breadcrumb"><MiniStar size={11} /><span>{t(KICKER)}</span></div>
           <h1 class="profile-title camp-title">{heading.replace(em, '')}<em>{em}</em></h1>
           <p class="profile-sub camp-lead">{t(HERO_LINE)}</p>
+          <p class="camp-rule">{t(HERO_RULE)}</p>
           <dl class="camp-facts">
             {HERO_FACTS.map((f) => <div key={f.t[1]}><dt>{t(f.t)}</dt><dd>{t(f.v)}</dd></div>)}
           </dl>
