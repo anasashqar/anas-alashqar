@@ -3,18 +3,18 @@
  * مختصر من نص أنس الأصلي وملف الدعم.
  */
 import type { L } from './campaign';
-import { ARCHIVE_POSTS, SITE } from './profile';
+import { ARCHIVE_POSTS } from './profile';
 
 export type { L };
 
 export type Block =
   | { k: 'p'; t: L }
   | { k: 'mark'; t: L }
-  | { k: 'ul'; items: { b?: L; t: L }[] }
+  | { k: 'ul'; items: { b?: L; t: L; money?: boolean }[] }
+  | { k: 'figure'; src: string; t: L }
   | { k: 'table'; head: [L, L]; rows: [L, L][]; total?: [L, L] }
   | { k: 'concept' }
   | { k: 'road' }
-  | { k: 'organizer' }
   | { k: 'needs'; items: { h: L; t: L }[] }
   | { k: 'wins' };
 
@@ -23,41 +23,55 @@ const mark = (ar: string, en: string): Block => ({ k: 'mark', t: [ar, en] });
 const li = (ar: string, en: string) => ({ t: [ar, en] as L });
 const who = (name: L, ar: string, en: string) => ({ b: name, t: [ar, en] as L });
 
-export const TITLE: L = ['ثلاثة طلاب من غزة برمجوا سيارة ذكية على الشاشة. ساعدوهم يبنوا عربة تكتشف الحفر على الأرض', 'Three students in Gaza coded a smart car on screen. Help them build a pothole-finding rover for real'];
+export const TITLE: L = ['ساعدوا ثلاثة طلاب من غزة على بناء عربتهم الذكية', 'Help three students in Gaza build their smart rover'];
 /** الكلمات المميّزة بالأحمر في آخر العنوان */
-export const TITLE_EM: L = ['ساعدوهم يبنوا عربة تكتشف الحفر على الأرض', 'Help them build a pothole-finding rover for real'];
+export const TITLE_EM: L = ['عربتهم الذكية', 'their smart rover'];
+
+/** من يستلم المال، ما دامت بيانات الإطلاق تجريبية */
+const MONEY_NOW: L = ['يرد عليكم المدرب أنس بنفسه على واتساب، ويحدد معكم مستلم المبلغ وطريقة وصوله إلى غزة.', 'Coach Anas answers you himself on WhatsApp, and sets out who receives the money and how it reaches Gaza.'];
 
 export const INTRO: Block[] = [
   p('في غزة، قد يبدو تعليم ثلاثة طلاب بناء روبوت أمرًا صغيرًا أمام حجم التحديات. لكنه بالنسبة إلينا بداية لشيء أكبر: أن يكتشفوا قدرتهم على صناعة التكنولوجيا، لا الاكتفاء باستخدامها.', 'In Gaza, teaching three students to build a robot may look small against everything else. For us it is the start of something bigger: that they discover they can make technology, not only use it.'),
-  p('مع فريق «نبراس» ندرّب ثلاثة طلاب من الصف الثامن في مدرسة أوائل وقادة على الإلكترونيات والبرمجة والروبوتات بالتطبيق العملي.', 'With Team Nibras we train three eighth graders at Awael wa Qada School in electronics, programming and robotics, hands on.'),
+  p('نحن فريق «نبراس»: مدرب وثلاثة طلاب من الصف الثامن في مدرسة أوائل وقادة، نتعلم الإلكترونيات والبرمجة والروبوتات بالتطبيق العملي.', 'We are Team Nibras: a coach and three eighth graders at Awael wa Qada School, learning electronics, programming and robotics by doing.'),
   mark('لا نجمع المال لشراء روبوت جاهز، بل ليصمم الطلاب روبوتهم ويبرمجوه ويختبروه بأيديهم.', 'We are not buying a ready-made robot. The students will design, program and test their own.'),
 ];
 
 export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
   {
     id: 'goal',
-    h: ['هدفنا: المسابقة', 'Our goal: the competition'],
+    h: ['هدفنا: خط البداية', 'Our goal: the starting line'],
     nav: ['الهدف', 'Goal'],
     blocks: [
-      p('نريد أن يقف مجد والبراء وعلي في الموسم السادس من «تحدي علوم المستقبل»، الذي تنظمه مؤسسة حمدان بن راشد آل مكتوم للعلوم الطبية والتربوية، ضمن محور «الطريق الأذكى»، بعربة بنوها بأيديهم. الفوز ليس شرط النجاح؛ يكفينا أن يعرضوا تصميمهم ويجيبوا عن الأسئلة الفنية.', 'We want Majd, Al-Baraa and Ali to stand in season six of the Future Science Challenge, run by the Hamdan bin Rashid Al Maktoum Foundation for Medical and Educational Sciences, in the “Smarter Road” track, with a rover they built themselves. Winning is not the measure; presenting their design and answering technical questions is.'),
+      p('ثلاثة طلاب من غزة يريدون أن ينافسوا أقرانهم العرب بندّية رغم ظروفهم، في الموسم السادس من «تحدي علوم المستقبل» الذي تنظمه مؤسسة حمدان بن راشد آل مكتوم للعلوم الطبية والتربوية، ضمن محور «الطريق الأذكى». والموعد محدد: التسليم بين فبراير ومارس 2027، بعربة من صنع أيديهم. الفوز ليس شرط النجاح؛ يكفي أن يعرضوا تصميمهم ويدافعوا عنه.', 'Three students from Gaza want to compete with their Arab peers as equals, whatever their circumstances, in season six of the Future Science Challenge, run by the Hamdan bin Rashid Al Maktoum Foundation for Medical and Educational Sciences, in the “Smarter Road” track. The date is set: submission between February and March 2027, with a rover built by their own hands. Winning is not the measure; presenting and defending their design is.'),
       { k: 'needs', items: [
-        { h: ['أدوات غير متوفرة', 'Tools we cannot get'], t: ['القطع الإلكترونية شحيحة في غزة، وسعر المتوفر منها يفوق طاقتنا.', 'Electronic parts are scarce in Gaza, and what can be found is beyond our means.'] },
+        { h: ['قطع شحيحة ومكلفة', 'Scarce, costly parts'], t: ['المتوفر منها في سوق غزة قليل، وأسعاره تفوق طاقتنا.', 'Little is available in the Gaza market, and its price is beyond our means.'] },
         { h: ['تدريب مكلف', 'Costly training'], t: ['كل لقاء يحتاج كهرباء وشحناً وإنترنت ومواصلات، ولا شيء منها رخيص هنا.', 'Every session needs electricity, charging, internet and transport, and none of it is cheap here.'] },
       ] },
-      mark('الطلاب مستعدون والخطة جاهزة. ينقصنا ما نبني به.', 'The students are ready and so is the plan. What we lack is what to build with.'),
+      mark('لا نطلب امتيازاً، بل فرصة عادلة: الطلاب مستعدون والخطة جاهزة، وينقصنا ما نبني به.', 'We ask for no privilege, only a fair chance: the students are ready, so is the plan, and what we lack is what to build with.'),
     ],
   },
   {
     id: 'team',
-    h: ['الفريق', 'The team'],
+    h: ['فريق واحد', 'One team'],
     nav: ['الفريق', 'Team'],
     blocks: [
+      { k: 'figure', src: '/media/support/students/coach-sim.webp', t: ['المدرب يشرح محاكاة السيارة', 'The coach walking through the car simulation'] },
       { k: 'ul', items: [
+        who(['أنس، المدرب', 'Anas, coach'], 'يقود التدريب، ويعمل معهم على كل خطوة حتى التسليم.', 'Leads the training and works beside them at every step up to submission.'),
         who(['مجد، البرمجة والتحكم', 'Majd, programming and control'], 'يحوّل التعليمات البرمجية إلى قرارات تحرّك الروبوت.', 'Turns code into decisions that move the robot.'),
         who(['البراء، الحساسات والتجارب', 'Al-Baraa, sensors and testing'], 'يسجّل القراءات ويقارنها ليفهم ما يستشعره الروبوت.', 'Records and compares readings to understand what the robot senses.'),
         who(['علي، التركيب والتصميم', 'Ali, assembly and design'], 'يركّب الهيكل والمحركات حتى تستقر الحركة.', 'Builds the chassis and motors until it moves steadily.'),
       ] },
-      p('ندوّر الأدوار بينهم، ليفهم كل واحد المشروع كاملًا ويستطيع شرحه.', 'Roles rotate, so each of them understands the whole project and can explain it.'),
+      p('تدور الأدوار بين الطلاب ليفهم كل واحد المشروع كاملًا. ودعمكم يشغّل المبادرة ويجهّز الفريق كله، مدرباً وطلاباً.', 'Roles rotate so each student understands the whole project. Your support keeps the initiative running and equips the whole team, coach and students.'),
+    ],
+  },
+  {
+    id: 'coach',
+    h: ['المدرب أنس الأشقر', 'Coach Anas Al-Ashqar'],
+    nav: ['المدرب', 'Coach'],
+    blocks: [
+      p('أنا أنس الأشقر، أدرس هندسة أنظمة الحاسوب في جامعة الأزهر بغزة، وأعمل على أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية. بدأت مع الروبوت والإلكترونيات عام 2014، وأنقل اليوم ما تعلمته إلى مجد والبراء وعلي.', 'I am Anas Al-Ashqar. I study computer systems engineering at Al-Azhar University in Gaza and work on web, AI and mapping systems. I started with robotics and electronics in 2014, and today I pass what I learned on to Majd, Al-Baraa and Ali.'),
+      { k: 'wins' },
     ],
   },
   {
@@ -82,7 +96,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     h: ['أين وصلنا', 'Where we are'],
     nav: ['أين وصلنا', 'Progress'],
     blocks: [
-      p('بدأنا من الصفر: ثلاثة لقاءات تأسيسية وجاهية ومتابعة عن بُعد، ونموذج ذكاء اصطناعي يصنّف خمس فئات من إشارات المرور، ومحاكاة لسيارة ذاتية القيادة. وبين 5 نوفمبر و2 ديسمبر أرسل الطلاب 34 مشاركة مصورة وصوتية.', 'We began from zero: three in-person foundation sessions with remote follow-up, an AI model that sorts five kinds of traffic signs, and a self-driving car simulation. Between 5 November and 2 December the students sent 34 video and audio submissions.'),
+      p('بدأنا من الصفر بثلاثة لقاءات تأسيسية وجاهية ومتابعة عن بُعد. وكتدريب تمهيدي قبل العربة، بنينا نموذج ذكاء اصطناعي يصنّف خمس فئات من إشارات المرور، ومحاكاة لسيارة ذاتية القيادة. وبين 5 نوفمبر و2 ديسمبر أرسل الطلاب 34 مشاركة مصورة وصوتية.', 'We began from zero with three in-person foundation sessions and remote follow-up. As warm-up training before the rover, we built an AI model that sorts five kinds of traffic signs, and a self-driving car simulation. Between 5 November and 2 December the students sent 34 video and audio submissions.'),
       { k: 'road' },
     ],
   },
@@ -107,7 +121,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     blocks: [
       { k: 'table', head: [['الاحتياج', 'Need'], ['التكلفة', 'Cost']], rows: [
         [['قطع العربة والمسار: متحكم، كاميرا، حساسات، هيكل، محركات، بطاريات', 'Rover and track parts: controller, camera, sensors, chassis, motors, batteries'], ['$400', '$400']],
-        [['عدة التدريب العملي وقطع إلكترونية احتياطية للطلاب الثلاثة، بأسعار سوق غزة المرتفعة وتعويضاً عن أدوات سابقة فُقدت', 'Hands-on training kits and spare electronics for the three students, at high Gaza market prices, replacing earlier tools that were lost'], ['$900', '$900']],
+        [['عدة وتجهيزات التدريب العملي للطلاب الثلاثة، مع قطع إلكترونية احتياطية، بأسعار سوق غزة المرتفعة', 'Hands-on training kits and equipment for the three students, with spare electronics, at high Gaza market prices'], ['$900', '$900']],
         [['اللقاءات والتشغيل حتى مارس: مواصلات، إنترنت، شحن كهرباء، توثيق', 'Sessions and running costs to March: transport, internet, electricity charging, documentation'], ['$390', '$390']],
         [['رسوم الدفع والتحويل وفرق الصرف (تقدير)', 'Payment, transfer and exchange fees (estimate)'], ['$100', '$100']],
       ], total: [['الإجمالي', 'Total'], ['$1,790', '$1,790']] },
@@ -116,26 +130,17 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     ],
   },
   {
-    id: 'coach',
-    h: ['المدرب أنس الأشقر', 'Coach Anas Al-Ashqar'],
-    nav: ['المدرب', 'Coach'],
-    blocks: [
-      p(`${SITE.subtitle} بدأت رحلتي مع الروبوت والإلكترونيات عام 2014.`, `${SITE.subtitleEn} Working with robotics and electronics since 2014.`),
-      { k: 'wins' },
-    ],
-  },
-  {
     id: 'trust',
     h: ['ثقتكم', 'Your trust'],
     nav: ['ثقتكم', 'Trust'],
     blocks: [
       { k: 'ul', items: [
+        { b: ['من يستلم المال وكيف يصل إلى غزة', 'Who receives the money and how it reaches Gaza'], t: MONEY_NOW, money: true },
         li('ننشر ما نشتريه وتكلفته، ونحتفظ بالفواتير.', 'We publish what we buy and its cost, and keep receipts.'),
         li('نشارك صور التدريب ومقاطعه بموافقة أولياء الأمور.', 'We share training photos and clips with parents’ consent.'),
         li('نختم بعرض تجريبي وتقرير بالمساهمات والمصروفات والنتائج.', 'We close with a demo and a report of gifts, spending and results.'),
         li('إن تغيرت الظروف نوضح ذلك، ولا ننقل المال إلى غرض آخر دون شفافية.', 'If circumstances change we say so; money does not move to another purpose without openness.'),
       ] },
-      { k: 'organizer' },
     ],
   },
 ];

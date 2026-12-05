@@ -2,7 +2,8 @@
 /** الهيكل المشترك بين الموقع وصفحة الدعم: أي تعديل هنا يظهر في الصفحتين. */
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { CAMPAIGN } from '../data/campaign';
+import { CAMPAIGN, type L } from '../data/campaign';
+import { moneyAtLaunch } from '../data/money';
 import { ANNOUNCEMENT, SITE } from '../data/profile';
 import { SETTINGS } from '../data/settings';
 import { generateQrMatrix } from '../utils/qr';
@@ -12,6 +13,8 @@ export const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 /** القيم التجريبية لا تظهر في النسخة المنشورة */
 export const showLaunchData = !SETTINGS.demo || import.meta.env.DEV;
+/** سطر مستلم المال: من الإعدادات بعد الإطلاق، وإلا السطر المؤقت */
+export const moneyLine = (now: L): L => (showLaunchData ? moneyAtLaunch() : now);
 
 const stroke = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': true } as const;
 
@@ -352,10 +355,6 @@ export function SiteFooter({ en, links }: { en?: boolean; links: NavLink[] }) {
           <div class="footer-watermark" aria-hidden="true">{en ? 'Anas Al-Ashqar' : SITE.fullName}</div>
           <div class="footer-bottom">
             <span class="ltr">© 2026 Made By Anas Ashqar</span>
-            <span class="footer-inspired">
-              {en ? 'Inspired by' : 'مستلهم من'}{' '}
-              <a href="https://facesofpalestine.org" target="_blank" rel="noreferrer" class="ltr">facesofpalestine</a>
-            </span>
             <a href="#top" class="back-to-top"><span>{en ? 'Back to top' : 'العودة للأعلى'}</span><span class="btt-circle" aria-hidden="true">↑</span></a>
           </div>
         </div>

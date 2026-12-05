@@ -15,6 +15,7 @@ const load = async (name) => {
   return import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`);
 };
 const { TITLE, INTRO, SECTIONS, ROAD, WINS } = await load('story');
+const { moneyAtLaunch } = await load('money');
 const { CAMPAIGN } = await load('campaign');
 const { SETTINGS } = await load('settings');
 
@@ -30,13 +31,8 @@ const css = [
   face('Thmanyah Display', 'thmanyah-display-700.woff2', 700),
 ].join('\n');
 
-const o = SETTINGS.organizer;
-const ORGANIZER = [
-  ['من يستلم المال', `ينظّم الحملة ${o.name[0]} (${o.relation[0]}) من ${o.country[0]}، ويحوّل المبلغ إلى غزة.`],
-  ['Who receives the money', `This campaign is organized by ${o.name[1]} (${o.relation[1]}) in ${o.country[1]}, who sends the funds to Gaza.`],
-];
 const PACKS = ['ماذا تفعل مساهمتك', 'What your gift does'];
-const CLOSE = ['ساعدوهم يصلوا إلى المسابقة. وإن لم تستطع التبرع، فمشاركتك للرابط تصنع الفرق.', 'Help them reach the competition. If you cannot give, please share the link.'];
+const CLOSE = ['كن شريكهم في بلوغ خط البداية. وإن لم تستطع التبرع، فمشاركتك للرابط تصنع الفرق.', 'Be their partner to the starting line. If you cannot give, please share the link.'];
 
 function body(i) {
   const t = (x) => esc(x[i]);
@@ -44,7 +40,7 @@ function body(i) {
     switch (b.k) {
       case 'p': return `<p>${t(b.t)}</p>`;
       case 'mark': return `<p><b>${t(b.t)}</b></p>`;
-      case 'ul': return `<ul>${b.items.map((x) => `<li>${x.b ? `<b>${t(x.b)}:</b> ` : ''}${t(x.t)}</li>`).join('')}</ul>`;
+      case 'ul': return `<ul>${b.items.map((x) => `<li>${x.b ? `<b>${t(x.b)}:</b> ` : ''}${t(x.money ? moneyAtLaunch() : x.t)}</li>`).join('')}</ul>`;
       case 'table': {
         const row = (r, tag) => `<tr>${r.map((c) => `<${tag}>${t(c)}</${tag}>`).join('')}</tr>`;
         return `<table>${row(b.head, 'th')}${b.rows.map((r) => row(r, 'td')).join('')}${b.total ? `<tr>${b.total.map((c) => `<td><b>${t(c)}</b></td>`).join('')}</tr>` : ''}</table>`;
@@ -59,7 +55,6 @@ function body(i) {
     ...INTRO.map(block),
     ...SECTIONS.map((s) => `<h3>${t(s.h)}</h3>${s.blocks.map(block).join('')}`),
     `<h3>${PACKS[i]}</h3><ul>${CAMPAIGN.packages.map((k) => `<li><bdi>${money(k.v)}</bdi>: ${t(k.t)}</li>`).join('')}</ul>`,
-    `<h3>${ORGANIZER[i][0]}</h3><p>${esc(ORGANIZER[i][1])}</p>`,
     `<p><b>${esc(CLOSE[i])}</b></p>`,
   ].join('\n');
 }
@@ -68,8 +63,8 @@ const card = (head, label, inner, attrs = '') =>
   `<section><header><h2>${head}</h2><button type="button">${label}</button></header>\n<div class="c"${attrs}>\n${inner}\n</div></section>`;
 const EN = ' dir="ltr" lang="en"';
 const SHORT = [
-  `هدف مجد والبراء وعلي تحدي علوم المستقبل، وما يمنعهم الأدوات وكلفة التدريب في غزة. المطلوب ${money(CAMPAIGN.goal)}.`,
-  `Majd, Al-Baraa and Ali are aiming for the Future Science Challenge. Tools and the cost of training in Gaza stand in the way. The goal is ${money(CAMPAIGN.goal)}.`,
+  `${CAMPAIGN.sub[0]} الهدف ${money(CAMPAIGN.goal)}.`,
+  `${CAMPAIGN.sub[1]} The goal is ${money(CAMPAIGN.goal)}.`,
 ];
 const SHARE = [`${TITLE[0]}: ${SETTINGS.pageUrl}`, `${TITLE[1]}: ${SETTINGS.pageUrl}?lang=en`];
 const WARN = SETTINGS.demo ? '<section class="warn">بيانات المنظّم تجريبية. استبدلها في src/data/settings.ts ثم أعد توليد الملف قبل النشر.</section>' : '';
@@ -116,12 +111,12 @@ ${card('Share message', 'Copy', `<p>${esc(SHARE[1])}</p>`, EN)}
 
 <section><h2>الصور بالترتيب (لا تُنشر هنا قبل موافقة الأهالي)</h2>
 <ol>
-<li>الغلاف: الطلاب الثلاثة معاً وبيدهم قطعة أو دفتر، صورة أفقية جديدة. المؤقت: لقطة من فيديو اللقاء.</li>
-<li>أنس أثناء الشرح على اللوح.</li>
-<li>لقطة دائرة Tinkercad من مشاركات الطلاب.</li>
+<li>الغلاف: المدرب مع الطلاب الثلاثة أثناء العمل. المؤقت: public/media/support/students/coach-team.webp</li>
+<li>المدرب يشرح محاكاة السيارة على الشاشة: coach-sim.webp</li>
+<li>المدرب والطلاب معاً حول دائرة أو قطعة.</li>
 <li>تصور العربة، مع كتابة أنه تصور وأنها لم تُبنَ بعد.</li>
 <li>شهادة سيداري.</li>
-<li>فيديو 60–90 ثانية: كل طالب يقول اسمه الأول، ماذا تعلم، وماذا يريد أن يبني.</li>
+<li>فيديو 60–90 ثانية: المدرب يعمل مع الطلاب، وكل طالب يقول اسمه الأول وماذا يريد أن يبني.</li>
 </ol></section>
 
 </main>

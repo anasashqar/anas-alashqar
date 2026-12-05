@@ -5,7 +5,7 @@ import './styles/support.css';
 import { MiniStar, TatreezRibbonDivider } from './components/Motifs';
 import {
   CampaignCard, ClosingBand, DonateDialog, HeroShell, Lightbox, ShareDialog, ShareFab, ShareIcon, SiteFooter, SiteHeader,
-  showLaunchData, useReveal, useSpy, type LightboxState,
+  moneyLine, useReveal, useSpy, type LightboxState,
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
 import { SETTINGS } from './data/settings';
@@ -25,6 +25,15 @@ function Page() {
   const T = (ar: string, english: string) => t([ar, english]);
 
   useReveal();
+
+  // the closing call takes over from the side card and the phone bar, so only one donate card is on screen
+  useEffect(() => {
+    const end = document.querySelector('.closing-band');
+    if (!end) return;
+    const obs = new IntersectionObserver(([e]) => document.body.classList.toggle('at-end', !!e?.isIntersecting), { threshold: 0.3 });
+    obs.observe(end);
+    return () => obs.disconnect();
+  }, []);
   const active = useSpy(CHAPTERS.map((c) => c.id));
 
   useEffect(() => {
@@ -49,7 +58,14 @@ function Page() {
     switch (b.k) {
       case 'p': return <p key={i}>{t(b.t)}</p>;
       case 'mark': return <p key={i} class="camp-mark">{t(b.t)}</p>;
-      case 'ul': return <ul key={i} class="camp-dots">{b.items.map((x) => <li key={x.t[1]}>{x.b && <b>{t(x.b)}: </b>}{t(x.t)}</li>)}</ul>;
+      case 'ul': return <ul key={i} class="camp-dots">{b.items.map((x) => <li key={x.t[1]}>{x.b && <b>{t(x.b)}: </b>}{t(x.money ? moneyLine(x.t) : x.t)}</li>)}</ul>;
+      case 'figure':
+        return (
+          <figure key={i} class="camp-figure photo">
+            <img src={b.src} alt={t(b.t)} loading="lazy" />
+            <figcaption>{t(b.t)}</figcaption>
+          </figure>
+        );
       case 'table':
         return (
           <table key={i} class="camp-table">
@@ -84,10 +100,6 @@ function Page() {
             {b.items.map((x) => <div key={x.h[1]}><h3>{t(x.h)}</h3><p>{t(x.t)}</p></div>)}
           </div>
         );
-      case 'organizer': {
-        const o = SETTINGS.organizer;
-        return showLaunchData ? <p key={i}><b>{T('منظّم الحملة ومستلم المال', 'Organizer and recipient')}:</b> {t(o.name)}{T('، ', ', ')}{t(o.country)}{T('، ', ', ')}{t(o.relation)}.</p> : null;
-      }
       case 'wins':
         return (
           <ol key={i} class="timeline camp-wins">
@@ -127,10 +139,10 @@ function Page() {
             <button
               type="button"
               class="camp-photo"
-              onClick={() => setZoom({ items: [{ video: `${M}/students/talk.mp4`, poster: `${M}/students/team-tall.webp`, title: T('مجد والبراء وعلي', 'Majd, Al-Baraa and Ali') }], index: 0 })}
-              aria-label={T('شاهد فيديو الطلاب', 'Watch the students')}
+              onClick={() => setZoom({ items: [{ video: `${M}/students/talk.mp4`, poster: `${M}/students/coach-team-tall.webp`, title: T('المدرب مع مجد والبراء وعلي', 'The coach with Majd, Al-Baraa and Ali') }], index: 0 })}
+              aria-label={T('شاهد الفريق', 'Watch the team')}
             >
-              <img src={`${M}/students/team-wide.webp`} alt={T('مجد والبراء وعلي', 'Majd, Al-Baraa and Ali')} />
+              <img src={`${M}/students/coach-team.webp`} alt={T('المدرب أنس مع مجد والبراء وعلي', 'Coach Anas with Majd, Al-Baraa and Ali')} />
               <i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg></i>
             </button>
           }
@@ -163,7 +175,7 @@ function Page() {
           </div>
         </div>
 
-        <ClosingBand kicker={t(CAMPAIGN.team)} title={T('ساعدوهم يصلوا إلى', 'Help them reach the')} em={T('المسابقة', 'competition')}>
+        <ClosingBand kicker={T('بعربة من صنع أيديهم · الهدف $1,790', 'A rover built by their hands · Goal $1,790')} title={T('كن شريكهم في بلوغ', 'Be their partner to')} em={T('خط البداية', 'the starting line')}>
           {donateButton}
         </ClosingBand>
       </main>
@@ -176,7 +188,7 @@ function Page() {
           url={SETTINGS.pageUrl}
           heading={T('شارك الحملة', 'Share the campaign')}
           text={heading}
-          card={{ image: `${M}/students/team-tall.webp`, name: t(CAMPAIGN.team), sub: t(CAMPAIGN.sub) }}
+          card={{ image: `${M}/students/coach-team-tall.webp`, name: t(CAMPAIGN.team), sub: t(CAMPAIGN.sub) }}
           onClose={() => setShareOpen(false)}
         />
       )}

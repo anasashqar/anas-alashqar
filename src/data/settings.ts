@@ -20,6 +20,9 @@ export const SETTINGS = {
     relation: ['قريب المدرب', 'a relative of the coach'] as L,
   },
 
+  /* (تجريبي) كيف يحوّل المنظّم المبلغ إلى غزة */
+  toGaza: ['حوالة مصرفية', 'a bank transfer'] as L,
+
   /* (تجريبي) رابط الدفع بالبطاقة على منصة خارجية */
   cardUrl: 'https://example.com/team-nibras',
 
