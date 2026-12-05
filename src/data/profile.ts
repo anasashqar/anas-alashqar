@@ -96,7 +96,7 @@ export const SITE = {
   location: 'غزة، فلسطين',
   locationEn: 'Gaza, Palestine',
   subtitle:
-    'طالب هندسة أنظمة الحاسوب في جامعة الأزهر، أطوّر أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية.',
+    'طالب هندسة أنظمة الحاسوب في جامعة الأزهر. أبني أنظمة ذكية، وأرافق فرقاً طلابية إلى منصات عربية ودولية.',
   darkStatementKicker: 'من كلماتي',
   darkStatementContext: 'بعد فوز «نقاء» بجائزة سيداري 2026، وتكريمه بمشاركة وزيرة التنمية المحلية والبيئة المصرية د. منال عوض',
   darkStatementSource: 'https://www.facebook.com/share/p/1QM2EhQMT8/',

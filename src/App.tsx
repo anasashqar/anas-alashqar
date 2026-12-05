@@ -192,11 +192,11 @@ export function App() {
           <hr class="hero-rule" />
           <div class="btn-cluster">
             <a href="#archive" class="btn-primary">
-              <span>الإنجازات والشهادات</span>
+              <span>إنجازات وجوائز</span>
               <span aria-hidden="true">↓</span>
             </a>
             <a href="#projects" class="btn-outline">
-              <span>الأعمال التقنية ({PROJECTS.length})</span>
+              <span>المشاريع</span>
             </a>
           </div>
         </HeroShell>
