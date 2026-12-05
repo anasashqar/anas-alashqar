@@ -1,7 +1,10 @@
 /* Only what is particular to the campaign article. Tokens, header, hero, buttons, footer and dialogs live in main.css. */
 
 .profile-hero-grid.wide { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); }
-.camp-title { font-size: clamp(25px, 2.55vw, 35px); line-height: 1.42; text-wrap: balance; }
+.camp-title { font-size: clamp(25px, 2.5vw, 34px); line-height: 1.45; text-wrap: balance; }
+.camp-lead { font-size: 16.5px; line-height: 1.8; margin-bottom: 16px; }
+.camp-cover figcaption { margin-top: 16px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
+.camp-cover .camp-photo { display: block; width: 100%; }
 .camp-title em { display: block; }
 .camp-dock { display: none; }
 .camp-photo { position: relative; padding: 8px 8px 20px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-card); outline: 1px dashed rgba(179, 32, 44, 0.45); outline-offset: 6px; box-shadow: var(--shadow-md); }
@@ -17,10 +20,6 @@
 .camp-prose { font-family: var(--fs); font-size: 17.5px; line-height: 1.9; }
 .camp-prose > * + * { margin-top: 14px; }
 .camp-mark { padding: 10px 16px; border-inline-start: 3px solid var(--thread-red); border-radius: var(--r-xs); background: var(--card); font-weight: 700; }
-.camp-needs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.camp-needs > div { padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--thread-red); border-radius: var(--r-md); }
-.camp-needs h3 { font-family: var(--fd); font-size: 19px; line-height: 1.5; }
-.camp-needs p { font: 400 13.5px/1.8 var(--fb); color: var(--ink-2); }
 .camp-dots { list-style: none; display: grid; gap: 6px; }
 .camp-dots li { position: relative; padding-inline-start: 20px; }
 .camp-dots li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .75em; width: 7px; height: 7px; background: var(--thread-red); transform: rotate(45deg); }
@@ -28,11 +27,22 @@
 .camp-figure img { width: 100%; }
 .camp-figure.photo { max-width: 500px; margin-inline: auto; }
 .camp-figure figcaption { position: absolute; bottom: 10px; inset-inline-start: 10px; padding: 0 10px; border-radius: var(--r-xs); background: rgba(22, 19, 16, 0.76); color: var(--paper); font: 700 11.5px/2 var(--fb); }
-.camp-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.camp-shots button { position: relative; aspect-ratio: 4 / 3; padding: 0; border: 4px solid #fff; border-radius: var(--r-xs); overflow: hidden; background: var(--ink-dark); box-shadow: var(--shadow-sm); }
-.camp-shots button:first-child { grid-column: span 2; aspect-ratio: auto; }
-.camp-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.camp-shots span { position: absolute; bottom: 4px; inset-inline-start: 4px; padding: 0 8px; border-radius: var(--r-xs); background: rgba(22, 19, 16, 0.76); color: var(--paper); font: 700 11px/1.9 var(--fb); }
+.camp-prose .camp-sub { margin-top: 26px; font-family: var(--fd); font-size: 21px; line-height: 1.5; }
+.camp-proof { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 14px 10px; }
+.camp-proof li { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.camp-proof li.wide { grid-column: span 2; }
+.camp-proof button { position: relative; height: 112px; padding: 0; border: 4px solid #fff; border-radius: var(--r-xs); overflow: hidden; background: var(--ink-dark); box-shadow: var(--shadow-sm); }
+.camp-proof img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.camp-proof p { font: 400 12.5px/1.7 var(--fb); color: var(--ink-2); }
+.camp-proof p b { display: block; color: var(--thread-red); font-size: 11.5px; }
+.camp-prices ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.camp-prices li { display: flex; flex-direction: column; gap: 2px; padding: 14px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); font: 400 12.5px/1.7 var(--fb); }
+.camp-prices .cp-name { font-weight: 800; font-size: 13px; }
+.camp-prices .cp-world { color: var(--ink-3); }
+.camp-prices li b { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(179, 32, 44, 0.4); font-family: var(--fd); font-size: 27px; line-height: 1.3; color: var(--thread-red); }
+.camp-prices .cp-gaza { font-weight: 700; }
+.camp-prices small { display: block; margin-top: 8px; font: 400 11.5px/1.7 var(--fb); color: var(--ink-3); }
+.camp-note { font-size: 14px !important; line-height: 1.7 !important; }
 .camp-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--card); font: 400 14px/1.7 var(--fb); }
 .camp-table th, .camp-table td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 .camp-table th { background: var(--paper-2); }
@@ -57,8 +67,9 @@
   .camp-aside { position: static; order: -1; }
 }
 @media (max-width: 640px) {
-  .camp-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .camp-needs { grid-template-columns: minmax(0, 1fr); }
+  .camp-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .camp-prices ul { grid-template-columns: minmax(0, 1fr); }
+  .camp-prose .camp-table { font-size: 12.5px; }
 }
 /* on phones the donate button lives at the bottom, under the thumb */
 @media (max-width: 640px) {

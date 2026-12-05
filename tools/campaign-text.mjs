@@ -14,7 +14,7 @@ const load = async (name) => {
   const result = await build({ entryPoints: [join(root, `src/data/${name}.ts`)], bundle: true, format: 'esm', write: false, logLevel: 'error' });
   return import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`);
 };
-const { TITLE, INTRO, SECTIONS, ROAD, WINS } = await load('story');
+const { TITLE, LEAD, SECTIONS, ROAD, WINS, CLOSING, SHARE_TEXT } = await load('story');
 const { moneyAtLaunch } = await load('money');
 const { CAMPAIGN } = await load('campaign');
 const { SETTINGS } = await load('settings');
@@ -31,42 +31,35 @@ const css = [
   face('Thmanyah Display', 'thmanyah-display-700.woff2', 700),
 ].join('\n');
 
-const PACKS = ['ماذا تفعل مساهمتك', 'What your gift does'];
-const CLOSE = ['كن شريكهم في بلوغ خط البداية. وإن لم تستطع التبرع، فمشاركتك للرابط تصنع الفرق.', 'Be their partner to the starting line. If you cannot give, please share the link.'];
-
 function body(i) {
   const t = (x) => esc(x[i]);
+  const row = (r, tag) => `<tr>${r.map((c) => `<${tag}>${t(c)}</${tag}>`).join('')}</tr>`;
   const block = (b) => {
     switch (b.k) {
-      case 'p': return `<p>${t(b.t)}</p>`;
-      case 'mark': return `<p><b>${t(b.t)}</b></p>`;
-      case 'ul': return `<ul>${b.items.map((x) => `<li>${x.b ? `<b>${t(x.b)}:</b> ` : ''}${t(x.money ? moneyAtLaunch() : x.t)}</li>`).join('')}</ul>`;
-      case 'table': {
-        const row = (r, tag) => `<tr>${r.map((c) => `<${tag}>${t(c)}</${tag}>`).join('')}</tr>`;
-        return `<table>${row(b.head, 'th')}${b.rows.map((r) => row(r, 'td')).join('')}${b.total ? `<tr>${b.total.map((c) => `<td><b>${t(c)}</b></td>`).join('')}</tr>` : ''}</table>`;
-      }
-      case 'needs': return `<ul>${b.items.map((x) => `<li><b>${t(x.h)}:</b> ${t(x.t)}</li>`).join('')}</ul>`;
-      case 'road': return `<ul>${ROAD.map((r) => `<li>${t(r.date)}: ${t(r.t)}</li>`).join('')}</ul>`;
-      case 'wins': return `<ul>${WINS.map((w) => `<li><bdi>${esc(w.y)}</bdi>: ${t(w.t)}${w.link ? ` <a href="${w.link}">${i ? 'Source' : 'المصدر'}</a>` : ''}</li>`).join('')}</ul>`;
-      default: return ''; // images and the organizer block are handled separately
+      case 'p': return `<p>${b.lead ? `<b>${t(b.lead)}</b> ` : ''}${t(b.t)}</p>`;
+      case 'h4': return `<h3>${t(b.t)}</h3>`;
+      case 'strong': return `<p><b>${t(b.t)}</b></p>`;
+      case 'concept': return `<p><i>${t(b.t)}</i></p>`;
+      case 'money': return `<p>${t(moneyAtLaunch())}</p>`;
+      case 'table': return `<table>${row(b.head, 'th')}${b.rows.map((r) => row(r, 'td')).join('')}${b.total ? `<tr>${b.total.map((c) => `<td><b>${t(c)}</b></td>`).join('')}</tr>` : ''}</table>`;
+      case 'prices': return `<h3>${t(b.h)}</h3><ul>${b.items.map((x) => `<li>${t(x.n)}: <bdi dir="ltr">~${x.world}</bdi> ${i ? 'globally,' : 'عالمياً، و'} <b><bdi dir="ltr">${x.ils} ₪ (~$${x.usd})</bdi></b> ${i ? 'in Gaza' : 'في غزة'}</li>`).join('')}</ul><p><i>${t(b.note)}</i></p>`;
+      case 'road': return `<ul>${ROAD.map((r) => `<li><b>${t(r.date)}:</b> ${t(r.t)}</li>`).join('')}</ul>`;
+      case 'wins': return `<ul>${WINS.map((w) => `<li><b><bdi>${esc(w.y)}</bdi>:</b> ${t(w.t)}${w.note ? `${i ? ', ' : '، '}${t(w.note)}` : ''}${w.link ? ` <a href="${w.link}">${i ? 'Source' : 'المصدر'}</a>` : ''}</li>`).join('')}</ul>`;
+      default: return ''; // photos are listed separately
     }
   };
   return [
-    ...INTRO.map(block),
+    `<p>${t(LEAD)}</p>`,
     ...SECTIONS.map((s) => `<h3>${t(s.h)}</h3>${s.blocks.map(block).join('')}`),
-    `<h3>${PACKS[i]}</h3><ul>${CAMPAIGN.packages.map((k) => `<li><bdi>${money(k.v)}</bdi>: ${t(k.t)}</li>`).join('')}</ul>`,
-    `<p><b>${esc(CLOSE[i])}</b></p>`,
-  ].join('\n');
+    `<p><b>${t(CLOSING.title)} ${t(CLOSING.em)}.</b></p><p>${t(CLOSING.text)}</p>`,
+  ].join('');
 }
 
 const card = (head, label, inner, attrs = '') =>
   `<section><header><h2>${head}</h2><button type="button">${label}</button></header>\n<div class="c"${attrs}>\n${inner}\n</div></section>`;
 const EN = ' dir="ltr" lang="en"';
-const SHORT = [
-  `${CAMPAIGN.sub[0]} الهدف ${money(CAMPAIGN.goal)}.`,
-  `${CAMPAIGN.sub[1]} The goal is ${money(CAMPAIGN.goal)}.`,
-];
-const SHARE = [`${TITLE[0]}: ${SETTINGS.pageUrl}`, `${TITLE[1]}: ${SETTINGS.pageUrl}?lang=en`];
+const SHORT = [`${CAMPAIGN.sub[0]} نحتاج ${money(CAMPAIGN.goal)} لشراء القطع وتشغيل التدريب في غزة.`, `${CAMPAIGN.sub[1]} We need ${money(CAMPAIGN.goal)} for parts and training in Gaza.`];
+const SHARE = [`${SHARE_TEXT[0]}: ${SETTINGS.pageUrl}`, `${SHARE_TEXT[1]}: ${SETTINGS.pageUrl}?lang=en`];
 const WARN = SETTINGS.demo ? '<section class="warn">بيانات المنظّم تجريبية. استبدلها في src/data/settings.ts ثم أعد توليد الملف قبل النشر.</section>' : '';
 
 const html = `<!doctype html>
@@ -111,9 +104,9 @@ ${card('Share message', 'Copy', `<p>${esc(SHARE[1])}</p>`, EN)}
 
 <section><h2>الصور بالترتيب (لا تُنشر هنا قبل موافقة الأهالي)</h2>
 <ol>
-<li>الغلاف: المدرب مع الطلاب الثلاثة أثناء العمل. المؤقت: public/media/support/students/coach-team.webp</li>
-<li>المدرب يشرح محاكاة السيارة على الشاشة: coach-sim.webp</li>
-<li>المدرب والطلاب معاً حول دائرة أو قطعة.</li>
+<li>الغلاف: المدرب مع الطلاب الثلاثة (public/media/support/students/coach-team.webp)، وتحته: أنس الأشقر مع مجد والبراء وعلي أثناء جلسة التدريب، غزة، نوفمبر 2026.</li>
+<li>بجانب «أربعة وثلاثون دليلاً»: نموذج تمييز الصور (public/media/support/ai-classifier.webp).</li>
+<li>المدرب يشرح محاكاة السيارة: coach-sim.webp</li>
 <li>تصور العربة، مع كتابة أنه تصور وأنها لم تُبنَ بعد.</li>
 <li>شهادة سيداري.</li>
 <li>فيديو 60–90 ثانية: المدرب يعمل مع الطلاب، وكل طالب يقول اسمه الأول وماذا يريد أن يبني.</li>

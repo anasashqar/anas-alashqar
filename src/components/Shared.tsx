@@ -208,7 +208,32 @@ export function ShareFab({ label, url, title, onOpen }: { label: string; url: st
   );
 }
 
-export function CampaignCard({ en, action, titleHref }: { en?: boolean; action: Action; titleHref?: string }) {
+/** تذكير بعد يومين بملف تقويم على جهاز الزائر نفسه: لا بريد ولا رقم يُجمع، ولا خادم */
+function RemindButton({ en, url }: { en?: boolean; url: string }) {
+  const add = () => {
+    const stamp = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+    const at = new Date(Date.now() + 48 * 3600 * 1000);
+    const title = en ? 'Reminder: back Team Nibras' : 'تذكير: دعم فريق نبراس';
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//anas-alashqar//nibras//AR', 'BEGIN:VEVENT',
+      `UID:nibras-${at.getTime()}@anas-alashqar.pages.dev`, `DTSTAMP:${stamp(new Date())}`,
+      `DTSTART:${stamp(at)}`, `DTEND:${stamp(new Date(at.getTime() + 15 * 60 * 1000))}`,
+      `SUMMARY:${title}`, `DESCRIPTION:${url}`, `URL:${url}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`, 'TRIGGER:PT0M', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR',
+    ].join('\r\n');
+    const href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = 'nibras-reminder.ics';
+    a.click();
+    URL.revokeObjectURL(href);
+  };
+  const tip = en ? 'Adds a reminder to your calendar in two days' : 'يضيف تذكيراً إلى تقويمك بعد يومين';
+  return <button type="button" class="cc-remind" title={tip} onClick={add}>{en ? 'Remind me later' : 'ذكّرني لاحقاً'}</button>;
+}
+
+export function CampaignCard({ en, action, titleHref, remind }: { en?: boolean; action: Action; titleHref?: string; remind?: string }) {
   const i = en ? 1 : 0;
   const progress = SETTINGS.raised >= CAMPAIGN.progressFrom;
   const left = Math.max(0, CAMPAIGN.goal - SETTINGS.raised);
@@ -230,12 +255,13 @@ export function CampaignCard({ en, action, titleHref }: { en?: boolean; action: 
         </>
       )}
       <a class="btn-primary" href={action.href} onClick={act(action) || undefined}>{action.label}</a>
+      {remind && <RemindButton en={en} url={remind} />}
     </div>
   );
 }
 
 /** اختيار المبلغ ثم مسارا الدفع: بطاقة، أو تحويل مباشر مع إرسال الإيصال */
-export function DonateDialog({ en, onClose }: { en?: boolean; onClose: () => void }) {
+export function DonateDialog({ en, remind, onClose }: { en?: boolean; remind?: string; onClose: () => void }) {
   const [pick, setPick] = useState(75);
   const [custom, setCustom] = useState('');
   const [copied, setCopied] = useState(false);
@@ -297,19 +323,21 @@ export function DonateDialog({ en, onClose }: { en?: boolean; onClose: () => voi
             {T('تبرّع عبر واتساب', 'Donate via WhatsApp')}<span class="ltr">{sum}</span>
           </a>
         )}
+        {remind && <div class="don-remind"><RemindButton en={en} url={remind} /></div>}
       </div>
     </Modal>
   );
 }
 
-export function ClosingBand({ id, kicker, title, em, children }: { id?: string; kicker: string; title: string; em: string; children: ComponentChildren }) {
+export function ClosingBand({ id, kicker, title, em, text, long, children }: { id?: string; kicker: string; title: string; em: string; text?: string; long?: boolean; children: ComponentChildren }) {
   return (
     <section id={id} class="closing-band">
       <WatermelonIllustration className="closing-art right" />
       <OliveBranchIllustration className="closing-art left" />
       <div class="wrap closing-in reveal" data-reveal>
         <div class="closing-kicker"><TatreezStar size={16} /><span>{kicker}</span></div>
-        <h2 class="closing-title">{title} <em>{em}</em></h2>
+        <h2 class={`closing-title ${long ? 'long' : ''}`}>{title} <em>{em}</em></h2>
+        {text && <p class="closing-text">{text}</p>}
         <div class="closing-actions">{children}</div>
       </div>
     </section>
@@ -354,7 +382,7 @@ export function SiteFooter({ en, links }: { en?: boolean; links: NavLink[] }) {
           </div>
           <div class="footer-watermark" aria-hidden="true">{en ? 'Anas Al-Ashqar' : SITE.fullName}</div>
           <div class="footer-bottom">
-            <span class="ltr">© 2026 Made By Anas Ashqar</span>
+            <span class="ltr">© 2026 Anas Al-Ashqar</span>
             <a href="#top" class="back-to-top"><span>{en ? 'Back to top' : 'العودة للأعلى'}</span><span class="btt-circle" aria-hidden="true">↑</span></a>
           </div>
         </div>

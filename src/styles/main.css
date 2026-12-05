@@ -2387,6 +2387,12 @@ dialog.viewer::backdrop { background: #12100d; }
 .cc-meter i { display: block; height: 100%; background: var(--thread-green); }
 .cc-sums { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 12.5px; color: var(--ink-2); }
 .campaign-card .btn-primary { justify-content: center; margin-top: 4px; }
+.cc-remind { justify-self: center; padding: 0; border: 0; background: none; color: var(--ink-3); font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cc-remind:hover { color: var(--thread-red); }
+.don-remind { display: flex; justify-content: center; margin-top: 8px; }
+.closing-title.long { max-width: 24ch; margin-inline: auto; margin-bottom: 14px; font-size: clamp(25px, 2.9vw, 36px); line-height: 1.5; text-wrap: balance; }
+.closing-title.long em { display: block; }
+.closing-text { max-width: 56ch; margin: 0 auto 22px; font-family: var(--fs); font-size: 16.5px; line-height: 1.8; color: var(--ink-2); }
 .cc-mail { justify-self: center; font-size: 12.5px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Donation dialog */

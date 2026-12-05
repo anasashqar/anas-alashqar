@@ -6,13 +6,13 @@ export const CAMPAIGN = {
   /** أقل مبلغ يظهر عنده شريط التقدم */
   progressFrom: 300,
   team: ['فريق نبراس', 'Team Nibras'] as L,
-  line: ['ثلاثة طلاب من غزة ومدربهم في طريقهم إلى تحدي علوم المستقبل', 'Three students from Gaza and their coach, heading for the Future Science Challenge'] as L,
-  sub: ['مجد والبراء وعلي ومدربهم أنس: طموحهم تحدي علوم المستقبل، وعائقهم قطع شحيحة ومكلفة.', 'Majd, Al-Baraa, Ali and their coach Anas aim for the Future Science Challenge. Scarce, costly parts stand in the way.'] as L,
+  line: ['ثلاثة طلاب في غزة برمجوا على الشاشة، وبقي أن يلمسوا القطع', 'Three students in Gaza coded on screen. Now they need the parts'] as L,
+  sub: ['الكود يعمل على الشاشة، والطاولة أمامنا فارغة.', 'The code runs on screen. Our table is still empty.'] as L,
   /** باقات الأثر، محسوبة من بنود الميزانية */
   packages: [
-    { v: 25, t: ['أسبوع لقاءات تقريباً', 'About a week of sessions'] as L },
-    { v: 75, t: ['ثلاثة أسابيع لقاءات', 'About three weeks of sessions'] as L },
-    { v: 150, t: ['نصف عدة طالب', 'Half of one student’s kit'] as L },
-    { v: 400, t: ['قطع العربة والمسار', 'All rover and track parts'] as L },
+    { v: 25, t: ['أول حساس حقيقي', 'A first real sensor'] as L },
+    { v: 75, t: ['لوحة وحساس لطالب', 'A board and sensor'] as L },
+    { v: 150, t: ['لقاءات شهر ونصف', 'Six weeks of sessions'] as L },
+    { v: 400, t: ['العربة كلها', 'The whole rover'] as L },
   ],
 };

@@ -9,11 +9,10 @@ import {
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
 import { SETTINGS } from './data/settings';
-import { INTRO, ROAD, SECTIONS, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
+import { CLOSING, COVER, KICKER, LEAD, MONEY_NOW, ROAD, SECTIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
 
 type Lang = 'ar' | 'en';
 const M = '/media/support';
-const CHAPTERS = [{ id: 'about', h: ['التعريف بالحملة', 'About the campaign'] as L, nav: ['الحملة', 'Campaign'] as L, blocks: INTRO }, ...SECTIONS];
 
 function Page() {
   const [lang, setLang] = useState<Lang>(() => (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar'));
@@ -34,7 +33,9 @@ function Page() {
     obs.observe(end);
     return () => obs.disconnect();
   }, []);
-  const active = useSpy(CHAPTERS.map((c) => c.id));
+
+  const active = useSpy(SECTIONS.map((c) => c.id));
+  const pageUrl = en ? `${SETTINGS.pageUrl}?lang=en` : SETTINGS.pageUrl;
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -42,27 +43,36 @@ function Page() {
     document.title = `${t(CAMPAIGN.team)} | ${t(TITLE)}`;
   }, [lang]);
 
-  // the card is rendered by script, so a link to #give has to be followed once it exists
+  // the card is rendered by script, so a link to a section has to be followed once it exists
   useEffect(() => {
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   }, []);
 
   const donate = { href: '#give', label: T('تبرّع الآن', 'Donate now'), onClick: () => setDonating(true) };
   const donateButton = <button type="button" class="btn-primary" onClick={donate.onClick}>{donate.label}</button>;
-  const nav = CHAPTERS.filter((c) => c.id !== 'progress' && c.id !== 'trust').map((c) => ({ href: `#${c.id}`, label: t(c.nav) }));
+  const shareLabel = T('شارك الحملة', 'Share campaign');
+  const nav = SECTIONS.map((c) => ({ href: `#${c.id}`, label: t(c.nav) }));
   const photo = (src: string, title: string, badge?: string) => setZoom({ items: [{ src, title, badge }], index: 0 });
   const heading = t(TITLE);
   const em = t(TITLE_EM);
 
   const block = (b: Block, i: number) => {
     switch (b.k) {
-      case 'p': return <p key={i}>{t(b.t)}</p>;
-      case 'mark': return <p key={i} class="camp-mark">{t(b.t)}</p>;
-      case 'ul': return <ul key={i} class="camp-dots">{b.items.map((x) => <li key={x.t[1]}>{x.b && <b>{t(x.b)}: </b>}{t(x.money ? moneyLine(x.t) : x.t)}</li>)}</ul>;
+      case 'p': return <p key={i}>{b.lead && <b>{t(b.lead)} </b>}{t(b.t)}</p>;
+      case 'h4': return <h3 key={i} class="camp-sub">{t(b.t)}</h3>;
+      case 'strong': return <p key={i} class="camp-mark">{t(b.t)}</p>;
+      case 'money': return <p key={i}>{t(moneyLine(MONEY_NOW))}</p>;
       case 'figure':
         return (
           <figure key={i} class="camp-figure photo">
             <img src={b.src} alt={t(b.t)} loading="lazy" />
+            <figcaption>{t(b.t)}</figcaption>
+          </figure>
+        );
+      case 'concept':
+        return (
+          <figure key={i} class="camp-figure">
+            <img src={`${M}/concept-dashboard.webp`} alt={t(b.t)} loading="lazy" />
             <figcaption>{t(b.t)}</figcaption>
           </figure>
         );
@@ -76,29 +86,35 @@ function Page() {
             </tbody>
           </table>
         );
-      case 'concept':
+      case 'prices':
         return (
-          <figure key={i} class="camp-figure">
-            <img src={`${M}/concept-dashboard.webp`} alt={T('تصور للعربة ولوحة البيانات', 'Concept of the rover and dashboard')} loading="lazy" />
-            <figcaption>{T('تصور، العربة لم تُبنَ بعد', 'Concept; not built yet')}</figcaption>
-          </figure>
+          <div key={i} class="camp-prices">
+            <h3 class="camp-sub">{t(b.h)}</h3>
+            <ul>
+              {b.items.map((x) => (
+                <li key={x.n[1]}>
+                  <span class="cp-name">{t(x.n)}</span>
+                  <span class="cp-world">{T('عالمياً نحو', 'Globally about')} <bdi dir="ltr">{x.world}</bdi></span>
+                  <b><bdi dir="ltr">{x.ils} ₪</bdi></b>
+                  <span class="cp-gaza">{T('في غزة، نحو', 'In Gaza, about')} <bdi dir="ltr">${x.usd}</bdi></span>
+                </li>
+              ))}
+            </ul>
+            <small>{t(b.note)}</small>
+          </div>
         );
       case 'road':
         return (
-          <div key={i} class="camp-shots">
+          <ol key={i} class="camp-proof">
             {ROAD.map((r, n) => (
-              <button type="button" key={r.img} title={t(r.t)} onClick={() => setZoom({ items: ROAD.map((x) => ({ src: x.img, title: t(x.t), badge: t(x.date) })), index: n })}>
-                <img src={r.img} alt={t(r.t)} loading="lazy" />
-                <span>{t(r.date)}</span>
-              </button>
+              <li key={r.img} class={r.wide ? 'wide' : ''}>
+                <button type="button" onClick={() => setZoom({ items: ROAD.map((x) => ({ src: x.img, title: t(x.t), badge: t(x.date) })), index: n })}>
+                  <img src={r.img} alt={t(r.t)} loading="lazy" />
+                </button>
+                <p><b>{t(r.date)}</b> {t(r.t)}</p>
+              </li>
             ))}
-          </div>
-        );
-      case 'needs':
-        return (
-          <div key={i} class="camp-needs">
-            {b.items.map((x) => <div key={x.h[1]}><h3>{t(x.h)}</h3><p>{t(x.t)}</p></div>)}
-          </div>
+          </ol>
         );
       case 'wins':
         return (
@@ -109,6 +125,7 @@ function Page() {
                 <div class="tl-body">
                   <div class="tl-meta"><span class="tl-year ltr">{w.y}</span></div>
                   <h3>{t(w.t)}</h3>
+                  {w.note && <p class="camp-note">{t(w.note)}</p>}
                   <div class="post-links">
                     {w.img && <button type="button" class="post-more-btn" onClick={() => photo(w.img!, t(w.t), w.y)}>{T('الصورة', 'Photo')}</button>}
                     {w.link && <a class="post-ext-link" href={w.link} target="_blank" rel="noreferrer">{T('المصدر', 'Source')}</a>}
@@ -136,24 +153,26 @@ function Page() {
         <HeroShell
           wide
           media={
-            <button
-              type="button"
-              class="camp-photo"
-              onClick={() => setZoom({ items: [{ video: `${M}/students/talk.mp4`, poster: `${M}/students/coach-team-tall.webp`, title: T('المدرب مع مجد والبراء وعلي', 'The coach with Majd, Al-Baraa and Ali') }], index: 0 })}
-              aria-label={T('شاهد الفريق', 'Watch the team')}
-            >
-              <img src={`${M}/students/coach-team.webp`} alt={T('المدرب أنس مع مجد والبراء وعلي', 'Coach Anas with Majd, Al-Baraa and Ali')} />
-              <i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg></i>
-            </button>
+            <figure class="camp-cover">
+              <button
+                type="button"
+                class="camp-photo"
+                onClick={() => setZoom({ items: [{ video: `${M}/students/talk.mp4`, poster: `${M}/students/coach-team-tall.webp`, title: t(COVER) }], index: 0 })}
+                aria-label={T('شاهد الفريق', 'Watch the team')}
+              >
+                <img src={`${M}/students/coach-team.webp`} alt={t(COVER)} />
+                <i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg></i>
+              </button>
+              <figcaption>{t(COVER)}</figcaption>
+            </figure>
           }
         >
-          <div class="breadcrumb"><MiniStar size={11} /><span>{T('حملة جارية · غزة، فلسطين', 'Campaign open · Gaza, Palestine')}</span></div>
+          <div class="breadcrumb"><MiniStar size={11} /><span>{t(KICKER)}</span></div>
           <h1 class="profile-title camp-title">{heading.replace(em, '')}<em>{em}</em></h1>
-          <p class="profile-sub">{t(CAMPAIGN.sub)}</p>
-          <hr class="hero-rule" />
+          <p class="profile-sub camp-lead">{t(LEAD)}</p>
           <div class="btn-cluster">
             {donateButton}
-            <a class="btn-outline" href="#about">{T('القصة', 'The story')}</a>
+            <a class="btn-outline" href="#desk">{T('اقرأ القصة', 'Read the story')}</a>
           </div>
         </HeroShell>
 
@@ -162,7 +181,7 @@ function Page() {
         <div class="editorial-layout">
           <div class="wrap editorial-grid camp-grid">
             <article>
-              {CHAPTERS.map((c, n) => (
+              {SECTIONS.map((c, n) => (
                 <section id={c.id} class="chapter reveal" data-reveal key={c.id}>
                   <div class="chapter-head"><span class="chapter-num ltr">{String(n + 1).padStart(2, '0')}</span><h2>{t(c.h)}</h2></div>
                   <div class="camp-prose">{c.blocks.map(block)}</div>
@@ -170,34 +189,36 @@ function Page() {
               ))}
             </article>
             <aside class="camp-aside" id="give">
-              <CampaignCard en={en} action={donate} />
+              <CampaignCard en={en} action={donate} remind={pageUrl} />
             </aside>
           </div>
         </div>
 
-        <ClosingBand kicker={T('بعربة من صنع أيديهم · الهدف $1,790', 'A rover built by their hands · Goal $1,790')} title={T('كن شريكهم في بلوغ', 'Be their partner to')} em={T('خط البداية', 'the starting line')}>
+        <ClosingBand long kicker={t(CAMPAIGN.team)} title={t(CLOSING.title)} em={t(CLOSING.em)} text={t(CLOSING.text)}>
           {donateButton}
+          <button type="button" class="btn-outline" onClick={() => setShareOpen(true)}><ShareIcon /><span>{shareLabel}</span></button>
         </ClosingBand>
       </main>
 
       <SiteFooter en={en} links={[{ href: '/', label: T('الموقع الرئيسي', 'Main site') }, ...nav]} />
 
+      <ShareFab label={shareLabel} url={pageUrl} title={t(SHARE_TEXT)} onOpen={() => setShareOpen(true)} />
+      <div class="camp-dock">
+        {donateButton}
+        <button type="button" class="btn-outline" aria-label={shareLabel} onClick={() => setShareOpen(true)}><ShareIcon /></button>
+      </div>
+
       {shareOpen && (
         <ShareDialog
           en={en}
-          url={SETTINGS.pageUrl}
-          heading={T('شارك الحملة', 'Share the campaign')}
-          text={heading}
+          url={pageUrl}
+          heading={shareLabel}
+          text={t(SHARE_TEXT)}
           card={{ image: `${M}/students/coach-team-tall.webp`, name: t(CAMPAIGN.team), sub: t(CAMPAIGN.sub) }}
           onClose={() => setShareOpen(false)}
         />
       )}
-      <ShareFab label={T('شارك الحملة', 'Share')} url={SETTINGS.pageUrl} title={heading} onOpen={() => setShareOpen(true)} />
-      <div class="camp-dock">
-        {donateButton}
-        <button type="button" class="btn-outline" aria-label={T('شارك الحملة', 'Share')} onClick={() => setShareOpen(true)}><ShareIcon /></button>
-      </div>
-      {donating && <DonateDialog en={en} onClose={() => setDonating(false)} />}
+      {donating && <DonateDialog en={en} remind={pageUrl} onClose={() => setDonating(false)} />}
       <Lightbox en={en} state={zoom} onChange={setZoom} />
     </>
   );
