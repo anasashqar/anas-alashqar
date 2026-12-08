@@ -27,6 +27,8 @@
 .camp-prose > * + * { margin-top: 18px; }
 .camp-prose > p, .camp-prose > .camp-dots { max-width: 62ch; }
 .camp-coach-more { margin-top: 6px; font-size: 14px; }
+.camp-coach-extra { display: grid; gap: 18px; animation: fade-in .26s var(--ease) both; }
+.camp-coach-extra > p { max-width: 62ch; }
 .camp-mark { padding: 10px 16px; border-inline-start: 3px solid var(--thread-red); border-radius: var(--r-xs); background: var(--card); font-weight: 700; }
 .camp-dots { list-style: none; display: grid; gap: 6px; }
 .camp-dots li { position: relative; padding-inline-start: 20px; }

@@ -2239,3 +2239,35 @@ dialog.viewer::backdrop { background: #12100d; }
   .statement-band, .gallery-band, .projects-band, .closing-band, .editorial-grid .chapter { min-height: calc(100svh / var(--zoom) - 55px); }
   .statement-in { width: 100%; }
 }
+
+/* Editorial micro-craftsmanship: custom scrollbar, balanced typography, unified tactile press, clean print/PDF */
+html { scrollbar-width: thin; scrollbar-color: rgba(27, 24, 19, 0.24) var(--paper); }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: rgba(27, 24, 19, 0.22); border: 2px solid var(--paper); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--thread-red); }
+
+h1, h2, h3, .chapter-head h2, .camp-sub { text-wrap: balance; }
+.camp-prose p, .story-prose p, .closing-text { text-wrap: pretty; }
+
+.cta-crimson:active,
+.fpill:active,
+.post-more-btn:active,
+.don-packs button:active,
+.share-copy-btn:active { transform: scale(0.98); }
+
+@media print {
+  html { zoom: 1 !important; background: #fff; }
+  body { background: #fff; color: #1b1813; font-size: 12pt; line-height: 1.65; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .header-chrome, .topbar, .site-header, .share-fab, .camp-dock, .camp-aside,
+  .closing-actions, .btn-cluster, .back-to-top, .hero-drape, .hero-star,
+  .camp-photo i, .post-more-btn, .horiz-keffiyeh, .tatreez-ribbon, .closing-art { display: none !important; }
+  .profile-hero, .statement-band, .gallery-band, .projects-band, .closing-band,
+  .editorial-grid .chapter { min-height: auto !important; padding-block: 14px !important; }
+  .editorial-grid, .camp-grid, .profile-hero-grid, .profile-hero-grid.wide { display: block !important; }
+  .camp-prose > p, .camp-prose > .camp-dots { max-width: none !important; }
+  .camp-table, .camp-figure, .camp-sheet, .tl-item, .camp-packs { break-inside: avoid; }
+  .camp-photo { max-width: 340px; box-shadow: none; outline: none; }
+  .closing-band, .site-footer { background: #fff !important; color: #1b1813 !important; border-top: 1px solid #ddd; }
+}

@@ -49,11 +49,18 @@ export function Modal({ label, kind, onClose, children }: { label: string; kind:
   );
 }
 
-/** Bidirectional scroll reveal for every [data-reveal] node */
+/** Smooth one-time scroll reveal for every [data-reveal] node (never flickers back out) */
 export function useReveal() {
   useEffect(() => {
     const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)),
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+            obs.unobserve(e.target);
+          }
+        });
+      },
       { rootMargin: '0px 0px -6% 0px', threshold: 0.01 }
     );
     document.querySelectorAll('[data-reveal]').forEach((n) => obs.observe(n));

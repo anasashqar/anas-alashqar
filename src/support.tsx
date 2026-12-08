@@ -256,7 +256,7 @@ function Page() {
                           <button type="button" class="post-more-btn camp-coach-more" aria-expanded={coachOpen} onClick={() => setCoachOpen((v) => !v)}>
                             {coachOpen ? T('إخفاء سجل التدريب والإنجازات ▴', 'Hide coaching record & milestones ▴') : T('عرض سجل التدريب والإنجازات ▾', 'Show coaching record & milestones ▾')}
                           </button>
-                          {coachOpen && c.blocks.slice(1, winsIdx + 1).map((b, j) => block(b, j + 1))}
+                          {coachOpen && <div class="camp-coach-extra">{c.blocks.slice(1, winsIdx + 1).map((b, j) => block(b, j + 1))}</div>}
                           {c.blocks.slice(winsIdx + 1).map((b, j) => block(b, winsIdx + 1 + j))}
                         </>
                       ) : c.blocks.map(block)}
