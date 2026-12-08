@@ -198,7 +198,7 @@ export function App() {
           <div class="btn-cluster">
             <a href="#archive" class="btn-primary">
               <span>إنجازاتي ومشاركاتي</span>
-              <span aria-hidden="true">↓</span>
+              <span class="btn-arrow-down" aria-hidden="true">↓</span>
             </a>
             <a href="#projects" class="btn-outline">
               <span>مشاريعي التقنية</span>
@@ -499,7 +499,7 @@ export function App() {
                 ))}
               </ul>
 
-              <CampaignCard titleHref="/support" action={{ href: '/support?donate', label: 'تبرّع للفريق' }} />
+              <CampaignCard titleHref="/support" action={{ href: '/support', label: 'ادعم الفريق' }} />
             </aside>
           </div>
         </div>
@@ -658,9 +658,14 @@ export function App() {
         <ClosingBand id="contact" kicker="تواصل" title="هل ترغب في التعاون على" em="مشروع تقني؟" text="للتعاون في مشروع تقني، أو مناقشة فكرة، أو المشاركة في عمل بحثي أو تدريبي، يمكنك التواصل معي عبر واتساب أو البريد الإلكتروني.">
           <a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="btn-primary">
             <span>راسلني عبر واتساب</span>
-            <span aria-hidden="true">←</span>
+            <span class="btn-arrow-ext" aria-hidden="true">↗</span>
           </a>
-          <button type="button" class="btn-outline" onClick={() => copyEmail()}>
+          <button type="button" class={`btn-outline btn-copy-email ${copied ? 'copied' : ''}`} onClick={() => copyEmail()} aria-live="polite">
+            {copied ? (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+            ) : (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+            )}
             <span class={copied ? '' : 'ltr'}>{copied ? 'تم نسخ البريد' : SITE.contact.email}</span>
           </button>
         </ClosingBand>
@@ -707,7 +712,7 @@ export function App() {
                 class="btn-primary"
               >
                 <span>{activeProject.link.label}</span>
-                <span aria-hidden="true">←</span>
+                <span class="btn-arrow-ext" aria-hidden="true">↗</span>
               </a>
             )}
           </div>

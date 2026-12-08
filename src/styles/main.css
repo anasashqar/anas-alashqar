@@ -370,6 +370,16 @@ dialog.viewer { zoom: calc(1 / var(--zoom)); }
 .cta-crimson:hover svg { transform: rotate(180deg); }
 .cta-crimson.heart:hover svg { transform: scale(1.18); }
 .cta-crimson:active { transform: translateY(0) scale(0.98); transition-duration: 80ms; }
+.site-chrome:not(.past-hero) .cta-crimson:not(.heart) {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.site-chrome:not(.past-hero) .cta-crimson:not(.heart):hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
 
 /* =========================================================
    PROFILE HERO — ARCHED TATREEZ PORTRAIT + STATIC KEFFIYEH DRAPES
@@ -604,6 +614,13 @@ dialog.viewer { zoom: calc(1 / var(--zoom)); }
 }
 .btn-outline:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); transform: translateY(-1px); }
 .btn-outline:active { transform: scale(0.98); }
+.btn-arrow-down, .btn-arrow-ext { display: inline-block; transition: transform .24s var(--ease); }
+a:hover .btn-arrow-down, button:hover .btn-arrow-down { transform: translateY(2.5px); }
+a:hover .btn-arrow-ext, button:hover .btn-arrow-ext { transform: translate(2px, -2px); }
+.btn-copy-email svg { flex: none; opacity: 0.72; transition: opacity .2s var(--ease); }
+.btn-copy-email:hover svg { opacity: 1; }
+.btn-copy-email.copied { border-color: var(--thread-green); color: var(--thread-green); background: rgba(47, 90, 58, 0.08); }
+.btn-copy-email.copied svg { opacity: 1; }
 
 .hero-quiet-link {
   position: relative;
@@ -1471,6 +1488,11 @@ dialog.viewer { zoom: calc(1 / var(--zoom)); }
   background-color: rgba(179, 32, 44, 0.1);
   color: var(--thread-red);
   transform: scale(1.08);
+}
+.gal-play-btn:not(.live) { background: rgba(27, 24, 19, 0.06); color: var(--ink); }
+@media (max-width: 640px) {
+  .gallery-controls { gap: 6px; }
+  .gallery-controls .icon-nav-btn, .gallery-controls .gal-play-btn { width: 44px; height: 44px; }
 }
 
 /* GPU-accelerated infinite cinema reel viewport & track (ZERO integer scrollLeft freeze!) */

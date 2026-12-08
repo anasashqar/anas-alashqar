@@ -117,6 +117,7 @@ export function SiteHeader({ en, home, nav, active, cta, tools, announce }: {
     const update = () => {
       raf = 0;
       const y = window.scrollY;
+      chromeRef.current?.classList.toggle('past-hero', y > 380);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)) : 0})`;
       const dy = y - lastY;
