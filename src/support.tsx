@@ -171,7 +171,7 @@ function Page() {
                   <div class="camp-proofs">
                     {w.photos.map((ph) => (
                       <figure key={ph.src}>
-                        <button type="button" onClick={() => photo(ph.src, t(ph.t), w.y)}><img src={ph.src} alt={t(ph.t)} loading="lazy" /></button>
+                        <button type="button" onClick={() => photo(ph.src, t(ph.t), w.y)}><img src={ph.src} alt={t(ph.t)} style={ph.pos ? { objectPosition: ph.pos } : undefined} loading="lazy" /></button>
                         <figcaption>{t(ph.t)}</figcaption>
                       </figure>
                     ))}

@@ -63,7 +63,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
       p('فريق «نبراس» مسجّل ومقبول في المسابقة. وتشترط قواعد المشاركة أن يجمع المشروع بين البرمجة ومكونات مادية فعلية، إلكترونية أو ميكانيكية. ويُستقبل تسليم المشاريع من 18 فبراير إلى 17 مارس 2027، على أن تُعلن النتائج في 29 أبريل.', 'Team Nibras is registered and has been accepted. The rules require physical hardware, electronic or mechanical, as part of every project alongside its software. The project submission period runs from 18 February to 17 March 2027, with the results due to be announced on 29 April 2027.'),
       p('نعمل على تجهيز المشروع في غزة وسط صعوبات تتعلق بانقطاع الكهرباء، وندرة بعض القطع الإلكترونية، وارتفاع أسعار المتوفر منها. وهذا يجعل الحصول على الأدوات اللازمة للتدريب والبناء تحدياً إضافياً أمامنا.', 'Preparing a project in Gaza means working with power cuts, a shortage of some electronic components and high prices for those that are available. Getting the equipment we need for training and building is a challenge in itself.'),
       p('نريد أن يشارك مجد والبراء وعلي بمشروع مكتمل يعمل فعلياً، وأن يتمكنوا من شرح طريقة بنائه والقرارات التي اتخذوها أثناء العمل عليه، وأن يحصلوا على فرصة المنافسة مثل بقية الفرق المشاركة.', 'We want Majd, Al-Baraa and Ali to enter with a complete project that works, to be able to explain how they built it and why they made each decision, and to compete on the same footing as every other team.'),
-      p('قد لا تكون الجائزة مضمونة، لكننا نريد أن يصل الطلاب إلى يوم التحكيم وقد أنجزوا مشروعاً بأيديهم، واكتسبوا خبرة حقيقية في البرمجة والإلكترونيات والعمل ضمن فريق. هذه تجربة مهمة لهم، بغض النظر عن النتيجة النهائية للمسابقة.', 'A prize is never guaranteed. What we want is for the students to reach judging day with a project they built themselves, and real experience of programming, electronics and teamwork. That will matter to them whatever the final result.'),
+      p('هدفنا أن يصل مجد والبراء وعلي إلى يوم التحكيم بعربة روبوت مكتملة تعمل فعلياً، وبمشروع ينافس بقوة على الجائزة بعد أن بنوه واختبروه بأيديهم.', 'Our goal is for Majd, Al-Baraa and Ali to reach judging day with a complete, working rover they built and tested themselves, and a project ready to compete strongly for the prize.'),
     ],
   },
   {
@@ -72,7 +72,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     nav: ['المشروع', 'Project'],
     blocks: [
       p('اخترنا مشكلة نراها في شوارع غزة بشكل يومي: الحفر والتلف الذي أصاب كثيراً من الطرق، وما يسببه ذلك من صعوبة في التنقل وأضرار للمركبات.', 'We chose a problem we see on Gaza’s streets every day: potholes and damaged road surfaces that make travel difficult and harm vehicles.'),
-      p('بالنسبة للطلاب، لم تكن هذه مشكلة بعيدة أو مجرد موضوع اختاروه للمسابقة؛ فهم يرون هذه الطرق أثناء تنقلهم إلى المدرسة واللقاءات التدريبية.', 'For the students, this is not a distant issue or simply a competition topic. They pass these roads on their way to school and to our sessions.'),
+      p('بالنسبة للطلاب، لم تكن هذه مشكلة بعيدة أو مجرد موضوع اختاروه للمسابقة؛ فهم يمرّون بهذه الطرق كل يوم أثناء تنقلهم إلى اللقاءات التدريبية، في واقع دُمّرت فيه معظم مدارس غزة أو تضررت، وباتت تفتقر إلى المختبرات وأبسط الأدوات العملية.', 'For the students, this is not a distant issue or simply a competition topic. They pass these roads every day on their way to our sessions, in a city where most schools have been damaged or destroyed and lack laboratories and basic practical equipment.'),
       p('من هنا جاءت فكرة المشروع: بناء عربة صغيرة تتحرك على مسار تجريبي، وتتعرف على الحفر والمطبات باستخدام الحساسات، ثم تلتقط صوراً لها وتحدد موقعها لتظهر النتائج على خريطة.', 'That led to our idea: a small rover that drives along a test track, uses sensors to detect potholes and speed bumps, photographs them, records their location and shows the results on a map.'),
       { k: 'h4', t: ['كيف ستعمل العربة؟', 'How Will the Rover Work?'] },
       p('سيعتمد المشروع على مجموعة من المكونات الإلكترونية والبرمجية تعمل معاً:', 'The rover will combine several electronic and software components:'),
@@ -117,7 +117,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     nav: ['الميزانية', 'Budget'],
     blocks: [
       p('نحتاج إلى 1,790 دولاراً لتوفير مكونات العربة وأدوات التدريب العملي للطلاب، إضافة إلى تغطية تكاليف اللقاءات حتى موعد تسليم المشروع.', 'We need $1,790 to purchase the rover components and hands-on training equipment for the three students, and to cover the costs of running our sessions up to the project submission deadline.'),
-      p('وُزعت الميزانية على احتياجات البناء والتدريب والتشغيل، وفق الأسعار التي رصدناها في السوق المحلي. ولا تشمل هذه الميزانية أي تكاليف للسفر أو الإقامة أو رسوم المسابقات.', 'The budget is divided between the rover components, training equipment and operating costs. It is based on prices we were able to obtain from the local market. It does not include travel, accommodation or competition fees.'),
+      p('وُزعت الميزانية على احتياجات البناء والتدريب والتشغيل، وفق الأسعار التي رصدناها في السوق المحلي.', 'The budget is divided between the rover components, training equipment and operating costs, based on prices we were able to obtain from the local market.'),
       { k: 'table', head: [['البند', 'Item'], ['التكلفة', 'Cost']], rows: [
         [['قطع العربة ومسار الاختبار', 'Rover and test track components'], ['$575', '$575']],
         [['أدوات التدريب العملي للطلاب الثلاثة', 'Hands-on training equipment for the three students'], ['$725', '$725']],
@@ -173,9 +173,8 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     h: ['من يشرف على الفريق والمشروع؟', 'Who Is Leading the Team and Overseeing the Project?'],
     nav: ['المدرب', 'Coach'],
     blocks: [
-      p('أنا أنس الأشقر، طالب هندسة أنظمة الحاسوب في جامعة الأزهر بغزة، وأتولى تدريب فريق «نبراس» والإشراف التقني على المشروع ومتابعة احتياجاته ومصروفاته.', 'I am Anas Al-Ashqar, a Computer Systems Engineering student at Al-Azhar University in Gaza. I coach Team Nibras, provide technical supervision and oversee the project’s requirements and expenses.'),
-      p('تخرجت في مدرسة عرفات للموهوبين، وأعمل في تطوير أنظمة الويب والذكاء الاصطناعي والخرائط الجغرافية. وخلال السنوات الماضية شاركت في مشاريع ومسابقات تقنية، كما أشرفت على فرق طلابية حققت نتائج في مسابقات محلية ودولية.', 'I graduated from Arafat School for the Gifted and work in web development, artificial intelligence and geospatial systems. Over the past few years, I have taken part in technology projects and competitions, and mentored student teams that achieved results in local and international competitions.'),
-      p('من أبرز الإنجازات والمشاركات التي شاركت فيها أو أشرفت على فرقها:', 'Here are some of the projects and competitions I have worked on, or whose teams I have mentored:'),
+      p('أنا أنس الأشقر، طالب هندسة أنظمة الحاسوب في جامعة الأزهر بغزة، وخريج مدرسة عرفات للموهوبين. أعمل على تطوير البرمجيات والأنظمة الجيومكانية، وأهتم بالذكاء الاصطناعي والأنظمة المدمجة، وأتولى تدريب فريق «نبراس» والإشراف التقني على المشروع ومتابعة مصروفاته.', 'I am Anas Al-Ashqar, a Computer Systems Engineering student at Al-Azhar University in Gaza and a graduate of Arafat School for the Gifted. I work on software and geospatial systems, with a focus on artificial intelligence and embedded systems, and I coach Team Nibras, provide technical supervision and oversee the project’s expenses.'),
+      p('أدرّب فرقاً طلابية في غزة على البرمجة والروبوتات، وشاركت في مشاريع تقنية محلية ودولية من بينها المركز الثاني دولياً في مسابقة التقنيات الجغرافية لإعمار غزة. ومن أبرز محطات التدريب والمشاريع:', 'I train student teams in Gaza in programming and robotics, and have worked on local and international technology projects, including placing second internationally in Geospatial Technologies for Gaza’s Reconstruction. Selected coaching and project milestones:'),
       { k: 'wins' },
       { k: 'money' },
       { k: 'h4', t: ['كيف سنطلعكم على تقدم المشروع؟', 'How We Will Keep Supporters Updated'] },
@@ -206,13 +205,40 @@ export const SHARE_TEXT: L = [
   'Three eighth-grade students in Gaza are preparing to build a pothole-detecting rover. Help provide the components and tools they need',
 ];
 
-const photo = (src: string, ar: string, en: string) => ({ src, t: [ar, en] as L });
+const photo = (src: string, ar: string, en: string, pos?: string) => ({ src, t: [ar, en] as L, pos });
 const link = (url: string, ar: string, en: string) => ({ url, t: [ar, en] as L });
 /** الرابط المسجّل في سجل الإنجازات بالموقع */
 const source = (id: string, i: number) => ARCHIVE_POSTS.find((x) => x.id === id)!.links![i]!.url;
 
 /** كل إنجاز مع الدور فيه ودليله */
-export const WINS: { y: string; t: L; note: L; role: L; photos: { src: string; t: L }[]; links: { url: string; t: L }[] }[] = [
+export const WINS: { y: string; t: L; note: L; role: L; photos: { src: string; t: L; pos?: string }[]; links: { url: string; t: L }[] }[] = [
+  {
+    y: '2026',
+    t: ['الإشراف على الفريق الحاصل على المركز الثالث | Tech From Palestine', 'Mentor of the Third-Place Team – Tech From Palestine'],
+    note: ['ضمن هاكاثون غزة للشباب عن مشروع جهاز إنذار مبكر للمباني الآيلة للسقوط.', 'At the Gaza youth hackathon, for an early-warning device for buildings at risk of collapse.'],
+    role: ['الإشراف على الفريق', 'Team mentor'],
+    photos: [photo('/media/pol-tfp-medal.webp', 'تكريم الفريق بالمركز الثالث', 'The team’s third-place award', 'center 20%')],
+    links: [link(source('tfp-2026', 0), 'منشور Code Sprouts عن الجهاز', 'Code Sprouts post about the device'), link(source('tfp-2026', 1), 'صفحة Tech From Palestine', 'Tech From Palestine page')],
+  },
+  {
+    y: '2022',
+    t: ['المركز الثاني عالمياً | Codeavour', 'Second Place Worldwide – Codeavour'],
+    note: ['في إطار متابعة وتدريب الفريق المشارك بمشروع مصنّف النفايات الذكي.', 'Mentoring and coaching the competing entry for a smart waste-sorting system.'],
+    role: ['متابعة وتدريب', 'Mentor and coach'],
+    photos: [photo('/media/cert-codeavour-2022.webp', 'إعلان النتائج العالمية', 'Announcement of the worldwide results'), photo('/media/cert-arafat-codeavour-2022.webp', 'شهادة تقدير على المتابعة', 'Certificate of appreciation for mentoring')],
+    links: [link(source('codeavour-2022', 0), 'المشاريع الفائزة', 'Winning projects'), link(source('codeavour-2022', 1), 'فيديو المشروع', 'Project video'), link(source('codeavour-2022', 2), 'خبر بلدية غزة', 'Gaza Municipality news story')],
+  },
+  {
+    y: '2023',
+    t: ['مشروع «محفّز عصب جفن العين» | الثاني في الابتكارات في Tech Talent', '“Eyelid Nerve Stimulator” – Second in Innovation, Tech Talent'],
+    note: ['حصل المشروع على المركز الثاني في فئة الابتكارات والرابع على مستوى غزة ضمن برنامج Tech Talent الذي نظمته مؤسسة النيزك.', 'Second place in the innovation track and fourth across Gaza in the Tech Talent programme organised by Al Nayzak.'],
+    role: ['عضو في الفريق', 'Team member'],
+    photos: [
+      photo('/media/gal-nayzak-stage-2023.webp', 'التكريم واستلام الشهادة من رئيس بلدية غزة', 'Receiving the certificate from the Mayor of Gaza', 'center 18%'),
+      photo('/media/gal-nayzak-2023.webp', 'أثناء شرح النموذج أمام لجنة التحكيم والحضور', 'Presenting the prototype to the judging panel and audience', 'center 22%'),
+    ],
+    links: [],
+  },
   {
     y: '2026',
     t: ['المركز الأول عربياً | جائزة سيداري للابتكار البيئي', 'First Place in the Arab World – CEDARE Environmental Innovation Award'],
@@ -220,46 +246,6 @@ export const WINS: { y: string; t: L; note: L; role: L; photos: { src: string; t
     role: ['صاحب المشروع', 'Project owner'],
     photos: [photo('/media/gal-cedare-cert.webp', 'شهادة المركز الأول', 'First place certificate')],
     links: [link(source('cedare-2026', 1), 'وكالة وفا', 'WAFA News Agency'), link(source('cedare-2026', 4), 'وزارة التنمية المحلية والبيئة المصرية', 'Egyptian Ministry of Local Development and Environment')],
-  },
-  {
-    y: '2026',
-    t: ['المركز الأول | هاكاثون البناء والإعمار', 'First Place – Reconstruction Hackathon 2026'],
-    note: ['من بين أكثر من 60 فريقاً مشاركاً.', 'Among more than 60 teams.'],
-    role: ['مشارك بمشروع «ماء عادل»', 'Participant with the WaterSync project'],
-    photos: [photo('/media/gal-hcie-watersync.webp', 'شهادة المشاركة في الهاكاثون', 'Certificate of participation in the hackathon')],
-    links: [],
-  },
-  {
-    y: '2026',
-    t: ['المركز الثاني دولياً | التقنيات الجغرافية لإعمار غزة', 'Second Place Internationally – Geospatial Technologies for Gaza’s Reconstruction'],
-    note: ['عن منصة WaterSync، في المسابقة الدولية «حلول ذكية لدعم جهود الإعمار في قطاع غزة» التي نظمتها الجامعة الإسلامية بغزة بالتعاون مع Skipperfly.', 'For WaterSync, in the international competition “Smart Solutions to Support Reconstruction Efforts in Gaza Using Modern Geospatial Technologies”, organised by the Islamic University of Gaza in cooperation with Skipperfly.'],
-    role: ['صاحب المشروع', 'Project owner'],
-    photos: [photo('/media/gal-coastal-water.webp', 'زيارة لمصلحة مياه الساحل أثناء تطوير المنصة', 'A visit to the coastal water utility while developing the platform')],
-    links: [link(source('watersync-intl-2026', 0), 'صفحة الفائزين الرسمية', 'Official winners page')],
-  },
-  {
-    y: '2026',
-    t: ['الإشراف على الفريق الحاصل على المركز الثالث | Tech From Palestine', 'Mentor of the Third-Place Team – Tech From Palestine'],
-    note: ['ضمن هاكاثون غزة للشباب.', 'At the Gaza youth hackathon.'],
-    role: ['الإشراف على الفريق', 'Team mentor'],
-    photos: [photo('/media/pol-tfp-medal.webp', 'تكريم الفريق بالمركز الثالث', 'The team’s third-place award')],
-    links: [link(source('tfp-2026', 0), 'منشور Code Sprouts عن الجهاز', 'Code Sprouts post about the device'), link(source('tfp-2026', 1), 'صفحة Tech From Palestine', 'Tech From Palestine page')],
-  },
-  {
-    y: '2022–2023',
-    t: ['الميدالية الفضية الدولية | معرض سريلانكا للمخترعين', 'International Silver Medal – Sri Lanka Inventors’ Exhibition'],
-    note: ['عن مشروع «السيارة الآمنة» ضمن مسار النقل.', 'For “The Safety Smart Car”, in the transport track.'],
-    role: ['عضو في فريق من ثلاثة', 'Member of a three-person team'],
-    photos: [photo('/media/cert-srilanka-2022.webp', 'شهادة الميدالية الفضية', 'Silver medal certificate')],
-    links: [],
-  },
-  {
-    y: '2022',
-    t: ['المركز الثاني عالمياً | Codeavour', 'Second Place Worldwide – Codeavour'],
-    note: ['في إطار متابعة وتدريب الفريق المشارك.', 'I followed the competing entry and coached it.'],
-    role: ['متابعة وتدريب', 'Mentor and coach'],
-    photos: [photo('/media/cert-codeavour-2022.webp', 'إعلان النتائج العالمية', 'Announcement of the worldwide results'), photo('/media/cert-arafat-codeavour-2022.webp', 'شهادة تقدير على المتابعة', 'Certificate of appreciation for mentoring')],
-    links: [link(source('codeavour-2022', 0), 'المشاريع الفائزة', 'Winning projects'), link(source('codeavour-2022', 1), 'فيديو المشروع', 'Project video'), link(source('codeavour-2022', 2), 'خبر بلدية غزة', 'Gaza Municipality news story')],
   },
 ];
 
