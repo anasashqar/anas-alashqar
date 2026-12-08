@@ -42,6 +42,10 @@ function Page() {
     document.documentElement.lang = lang;
     document.documentElement.dir = en ? 'ltr' : 'rtl';
     document.title = `${t(CAMPAIGN.team)} | ${t(TITLE)}`;
+    const u = new URL(location.href);
+    if (en) u.searchParams.set('lang', 'en');
+    else u.searchParams.delete('lang');
+    if (u.href !== location.href) history.replaceState(null, '', u);
   }, [lang]);
 
   // the card is rendered by script, so a link to a section has to be followed once it exists
@@ -266,7 +270,7 @@ function Page() {
               })}
             </article>
             <aside class="camp-aside" id="give">
-              <CampaignCard en={en} action={donate} remind />
+              <CampaignCard en={en} action={donate} remind onShare={() => setShareOpen(true)} />
             </aside>
           </div>
         </div>

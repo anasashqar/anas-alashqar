@@ -228,7 +228,7 @@ export function ShareFab({ label, url, title, onOpen }: { label: string; url: st
 }
 
 /** ذكّرني لاحقاً: يترك الزائر بريده فيُحفظ في قاعدة الحملة، ويرسل أنس التذكير بنفسه */
-function RemindForm({ en }: { en?: boolean }) {
+function RemindForm({ en, onShare }: { en?: boolean; onShare?: () => void }) {
   const [state, setState] = useState<'closed' | 'open' | 'saving' | 'done' | 'error'>('closed');
   const T = (ar: string, english: string) => (en ? english : ar);
   const why = T('لا يُستعمل إلا لتذكيرك بهذه الحملة', 'Used only to remind you about this campaign');
@@ -246,7 +246,16 @@ function RemindForm({ en }: { en?: boolean }) {
     }
   };
 
-  if (state === 'closed') return <button type="button" class="cc-remind" title={why} onClick={() => setState('open')}>{T('ذكّرني لاحقاً', 'Remind me later')}</button>;
+  if (state === 'closed') {
+    if (!onShare) return <button type="button" class="cc-remind" title={why} onClick={() => setState('open')}>{T('ذكّرني لاحقاً', 'Remind me later')}</button>;
+    return (
+      <div class="cc-links">
+        <button type="button" class="cc-remind" title={why} onClick={() => setState('open')}>{T('ذكّرني لاحقاً', 'Remind me later')}</button>
+        <span class="cc-sep" aria-hidden="true">·</span>
+        <button type="button" class="cc-remind" onClick={onShare}>{T('شارك الحملة', 'Share campaign')}</button>
+      </div>
+    );
+  }
   if (state === 'done') return <p class="cc-done" role="status">{T('حُفظ بريدك، سنذكّرك', 'Saved. We will remind you')}</p>;
   return (
     <form class="cc-form" onSubmit={send}>
@@ -258,7 +267,7 @@ function RemindForm({ en }: { en?: boolean }) {
   );
 }
 
-export function CampaignCard({ en, action, titleHref, remind }: { en?: boolean; action: Action; titleHref?: string; remind?: boolean }) {
+export function CampaignCard({ en, action, titleHref, remind, onShare }: { en?: boolean; action: Action; titleHref?: string; remind?: boolean; onShare?: () => void }) {
   const i = en ? 1 : 0;
   const progress = SETTINGS.raised >= CAMPAIGN.progressFrom;
   const left = Math.max(0, CAMPAIGN.goal - SETTINGS.raised);
@@ -280,7 +289,7 @@ export function CampaignCard({ en, action, titleHref, remind }: { en?: boolean; 
         </>
       )}
       <a class="btn-primary" href={action.href} onClick={act(action) || undefined}>{action.label}</a>
-      {remind && <RemindForm en={en} />}
+      {remind ? <RemindForm en={en} onShare={onShare} /> : onShare && <button type="button" class="cc-remind" onClick={onShare}>{en ? 'Share campaign' : 'شارك الحملة'}</button>}
     </div>
   );
 }

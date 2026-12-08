@@ -2155,6 +2155,8 @@ dialog.viewer::backdrop { background: #12100d; }
 .campaign-card .btn-primary { justify-content: center; margin-top: 4px; }
 .cc-remind { justify-self: center; padding: 0; border: 0; background: none; color: var(--ink-3); font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .cc-remind:hover { color: var(--thread-red); }
+.cc-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.cc-sep { color: var(--line-strong); font-size: 12px; user-select: none; }
 .don-remind { display: flex; justify-content: center; margin-top: 8px; }
 .don-remind .cc-form { width: min(380px, 100%); }
 .cc-form { display: flex; flex-wrap: wrap; gap: 6px; text-align: center; }
