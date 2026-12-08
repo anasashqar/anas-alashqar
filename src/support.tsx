@@ -19,6 +19,7 @@ function Page() {
   const [zoom, setZoom] = useState<LightboxState | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [donating, setDonating] = useState(() => new URLSearchParams(location.search).has('donate'));
+  const [coachOpen, setCoachOpen] = useState(false);
   const en = lang === 'en';
   const t = (x: L) => x[en ? 1 : 0];
   const T = (ar: string, english: string) => t([ar, english]);
@@ -78,24 +79,28 @@ function Page() {
         );
       case 'table':
         return (
-          <table key={i} class="camp-table">
-            <thead><tr><th>{t(b.head[0])}</th><th>{t(b.head[1])}</th></tr></thead>
-            <tbody>
-              {b.rows.map((r) => <tr key={r[0][1]}><td>{t(r[0])}</td><td><bdi>{t(r[1])}</bdi></td></tr>)}
-              {b.total && <tr class="sum"><td>{t(b.total[0])}</td><td><bdi dir="ltr">{t(b.total[1])}</bdi></td></tr>}
-            </tbody>
-          </table>
+          <div key={i} class="camp-table-wrap">
+            <table class="camp-table">
+              <thead><tr><th>{t(b.head[0])}</th><th>{t(b.head[1])}</th></tr></thead>
+              <tbody>
+                {b.rows.map((r) => <tr key={r[0][1]}><td>{t(r[0])}</td><td><bdi>{t(r[1])}</bdi></td></tr>)}
+                {b.total && <tr class="sum"><td>{t(b.total[0])}</td><td><bdi dir="ltr">{t(b.total[1])}</bdi></td></tr>}
+              </tbody>
+            </table>
+          </div>
         );
       case 'prices':
         return (
           <div key={i}>
             <h3 class="camp-sub">{t(b.h)}</h3>
-            <table class="camp-table camp-prices">
-              <thead><tr>{b.head.map((h) => <th key={h[1]}>{t(h)}</th>)}</tr></thead>
-              <tbody>
-                {b.items.map((x) => <tr key={x.n[1]}><td>{t(x.n)}</td><td><bdi dir="ltr">{x.world}</bdi></td><td><bdi>{en ? `ILS ${x.ils}` : `${x.ils} شيكل`}</bdi></td></tr>)}
-              </tbody>
-            </table>
+            <div class="camp-table-wrap">
+              <table class="camp-table camp-prices">
+                <thead><tr>{b.head.map((h) => <th key={h[1]}>{t(h)}</th>)}</tr></thead>
+                <tbody>
+                  {b.items.map((x) => <tr key={x.n[1]}><td>{t(x.n)}</td><td><bdi dir="ltr">{x.world}</bdi></td><td><bdi>{en ? `ILS ${x.ils}` : `${x.ils} شيكل`}</bdi></td></tr>)}
+                </tbody>
+              </table>
+            </div>
             <p class="camp-small">{t(b.note)}</p>
           </div>
         );
@@ -103,13 +108,15 @@ function Page() {
         return (
           <div key={i}>
             <h3 class="camp-sub">{t(b.h)}</h3>
-            <table class="camp-table camp-parts">
-              <thead><tr><th>{T('القطعة', 'Part')}</th><th>{T('العدد', 'Quantity')}</th><th>{T('سعر الواحدة ₪', 'Unit Price (ILS)')}</th><th>{T('المجموع ₪', 'Total (ILS)')}</th></tr></thead>
-              <tbody>
-                {b.rows.map((r) => <tr key={r.n[1]}><td>{t(r.n)}{r.est && ' *'}</td><td>{r.q}</td><td>{r.ils}</td><td>{r.q * r.ils}</td></tr>)}
-                <tr class="sum"><td colSpan={3}>{T('الإجمالي', 'Total')}</td><td>{b.total.toLocaleString('en-US')}</td></tr>
-              </tbody>
-            </table>
+            <div class="camp-table-wrap">
+              <table class="camp-table camp-parts">
+                <thead><tr><th>{T('القطعة', 'Part')}</th><th>{T('العدد', 'Quantity')}</th><th>{T('سعر الواحدة ₪', 'Unit Price (ILS)')}</th><th>{T('المجموع ₪', 'Total (ILS)')}</th></tr></thead>
+                <tbody>
+                  {b.rows.map((r) => <tr key={r.n[1]}><td>{t(r.n)}{r.est && ' *'}</td><td>{r.q}</td><td>{r.ils}</td><td>{r.q * r.ils}</td></tr>)}
+                  <tr class="sum"><td colSpan={3}>{T('الإجمالي', 'Total')}</td><td>{b.total.toLocaleString('en-US')}</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         );
       case 'note': return <p key={i} class="camp-small">{t(b.t)}</p>;
@@ -236,12 +243,27 @@ function Page() {
         <div class="editorial-layout">
           <div class="wrap editorial-grid camp-grid">
             <article>
-              {SECTIONS.map((c, n) => (
-                <section id={c.id} class="chapter reveal" data-reveal key={c.id}>
-                  <div class="chapter-head"><span class="chapter-num ltr">{String(n + 1).padStart(2, '0')}</span><h2>{t(c.h)}</h2></div>
-                  <div class="camp-prose">{c.blocks.map(block)}</div>
-                </section>
-              ))}
+              {SECTIONS.map((c, n) => {
+                const isWho = c.id === 'who';
+                const winsIdx = isWho ? c.blocks.findIndex((b) => b.k === 'wins') : -1;
+                return (
+                  <section id={c.id} class="chapter reveal" data-reveal key={c.id}>
+                    <div class="chapter-head"><span class="chapter-num ltr">{String(n + 1).padStart(2, '0')}</span><h2>{t(c.h)}</h2></div>
+                    <div class="camp-prose">
+                      {isWho && winsIdx > 0 ? (
+                        <>
+                          {block(c.blocks[0]!, 0)}
+                          <button type="button" class="post-more-btn camp-coach-more" aria-expanded={coachOpen} onClick={() => setCoachOpen((v) => !v)}>
+                            {coachOpen ? T('إخفاء سجل التدريب والإنجازات ▴', 'Hide coaching record & milestones ▴') : T('عرض سجل التدريب والإنجازات ▾', 'Show coaching record & milestones ▾')}
+                          </button>
+                          {coachOpen && c.blocks.slice(1, winsIdx + 1).map((b, j) => block(b, j + 1))}
+                          {c.blocks.slice(winsIdx + 1).map((b, j) => block(b, winsIdx + 1 + j))}
+                        </>
+                      ) : c.blocks.map(block)}
+                    </div>
+                  </section>
+                );
+              })}
             </article>
             <aside class="camp-aside" id="give">
               <CampaignCard en={en} action={donate} remind />
