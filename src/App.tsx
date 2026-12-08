@@ -6,7 +6,6 @@ import {
   ARCHIVE_POSTS,
   LEGACY_PILLARS,
   PROJECTS,
-  type EraFilter,
   type JourneyTrack,
   type ProjectItem,
 } from './data/profile';
@@ -46,11 +45,11 @@ const TOC = [
 const NAV = [
   { href: '#story', label: 'نبذة عني' },
   { href: '#archive', label: 'الإنجازات' },
-  { href: '#legacy', label: 'مجالات عملي' },
-  { href: '#gaza', label: 'العمل من غزة' },
-  { href: '#gallery', label: 'معرض الصور' },
   { href: '#projects', label: 'مشاريعي' },
+  { href: '/support', label: 'فريق نبراس' },
 ];
+
+type ArchiveFilter = 'featured' | '2026' | 'earlier' | 'all';
 
 const FOOTER = [
   ...TOC.map((t) => ({ href: `#${t.id}`, label: t.id === 'legacy' ? 'مجالات عملي' : t.label })),
@@ -58,7 +57,7 @@ const FOOTER = [
 ];
 
 export function App() {
-  const [eraFilter, setEraFilter] = useState<EraFilter>('featured');
+  const [eraFilter, setEraFilter] = useState<ArchiveFilter>('featured');
   const [expandedPosts, setExpandedPosts] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -139,7 +138,8 @@ export function App() {
   const visibleArchive = useMemo(() => {
     if (eraFilter === 'all') return ARCHIVE_POSTS;
     if (eraFilter === 'featured') return ARCHIVE_POSTS.filter((p) => p.featured);
-    return ARCHIVE_POSTS.filter((p) => p.era === eraFilter);
+    if (eraFilter === 'earlier') return ARCHIVE_POSTS.filter((p) => p.era !== '2026');
+    return ARCHIVE_POSTS.filter((p) => p.era === '2026');
   }, [eraFilter]);
 
   const togglePostExpand = (id: string) => {
@@ -154,7 +154,7 @@ export function App() {
 
   const handleTrackClick = (track: JourneyTrack) => {
     if (track.action.type === 'era') {
-      setEraFilter(track.action.era);
+      setEraFilter(track.action.era === '2026' ? '2026' : 'earlier');
       document.getElementById('archive')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       document.getElementById(track.action.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -294,9 +294,7 @@ export function App() {
                     [
                       ['featured', 'الأبرز (7)'],
                       ['2026', '2026'],
-                      ['2023-2025', '2023 – 2025'],
-                      ['2021-2022', '2021 – 2022'],
-                      ['2014-2019', '2014 – 2020'],
+                      ['earlier', '2014 – 2025'],
                       ['all', `الكل (${ARCHIVE_POSTS.length})`],
                     ] as const
                   ).map(([k, lbl]) => (
@@ -426,18 +424,6 @@ export function App() {
                     );
                   })}
                 </ol>
-
-                {eraFilter === 'featured' && (
-                  <div class="archive-expand-bar">
-                    <button
-                      type="button"
-                      class="btn-outline"
-                      onClick={() => setEraFilter('all')}
-                    >
-                      <span>عرض السجل الكامل ({ARCHIVE_POSTS.length})</span>
-                    </button>
-                  </div>
-                )}
               </section>
 
               {/* 03 · EXPERIENCE & TECHNICAL PRACTICE */}
@@ -582,7 +568,7 @@ export function App() {
                     aria-hidden={idx >= GALLERY_STRIP.length}
                     tabIndex={idx >= GALLERY_STRIP.length ? -1 : 0}
                     dir="rtl"
-                    class={`gallery-card ${idx % 2 === 1 ? 'stagger' : ''}`}
+                    class="gallery-card"
                     onClick={() =>
                       setLightboxState({
                         items: GALLERY_STRIP.map((g) => ({
@@ -602,12 +588,10 @@ export function App() {
                       loading="lazy"
                     />
                     <div class="gc-top">
-                      <span class="gc-tag">{item.tag}</span>
                       <span class="gc-year ltr">{item.year}</span>
                     </div>
                     <div class="gc-caption">
                       <h3>{item.title}</h3>
-                      <p>{item.caption}</p>
                     </div>
                   </button>
                 );

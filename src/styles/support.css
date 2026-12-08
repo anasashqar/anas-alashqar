@@ -1,13 +1,13 @@
 /* Only what is particular to the campaign article. Tokens, header, hero, buttons, footer and dialogs live in main.css. */
 
 .profile-hero-grid.wide { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); }
-.camp-title { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.35; margin-bottom: 14px; text-wrap: balance; }
-.camp-lead { font-size: 17px; line-height: 1.8; margin-bottom: 22px; }
+.camp-title { font-size: clamp(26px, 2.8vw, 39px); line-height: 1.32; margin-bottom: 14px; text-wrap: balance; }
+.camp-lead { font-size: 16.5px; line-height: 1.78; margin-bottom: 20px; color: var(--ink); }
 .camp-facts { display: flex; flex-wrap: wrap; gap: 14px 0; margin-bottom: 24px; }
 .camp-facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-inline: 24px; border-inline-start: 1px dashed var(--line-strong); }
 .camp-facts div:first-child { padding-inline-start: 0; border: 0; }
-.camp-facts dt { font-size: 13px; color: var(--ink-3); }
-.camp-facts dd { margin: 0; font-family: var(--fd); font-weight: 700; font-size: 28px; line-height: 1.4; color: var(--ink); font-variant-numeric: tabular-nums; }
+.camp-facts dt { font-size: 12.5px; color: var(--ink-3); }
+.camp-facts dd { margin: 0; font-family: var(--fd); font-weight: 700; font-size: 31px; line-height: 1.35; color: var(--ink); font-variant-numeric: tabular-nums; }
 .camp-facts div:first-child dd { color: var(--thread-red); }
 .camp-cover figcaption { margin-top: 16px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
 .camp-cover .camp-photo { display: block; width: 100%; }
@@ -23,13 +23,13 @@
 .camp-aside { position: sticky; top: 76px; }
 #give, .chapter { scroll-margin-top: 76px; }
 
-.camp-prose { font-family: var(--fs); font-size: 17.5px; line-height: 1.9; }
-.camp-prose > * + * { margin-top: 18px; }
-.camp-prose > p, .camp-prose > .camp-dots { max-width: 62ch; }
-.camp-coach-more { margin-top: 6px; font-size: 14px; }
-.camp-coach-extra { display: grid; gap: 18px; animation: fade-in .26s var(--ease) both; }
-.camp-coach-extra > p { max-width: 62ch; }
-.camp-mark { padding: 10px 16px; border-inline-start: 3px solid var(--thread-red); border-radius: var(--r-xs); background: var(--card); font-weight: 700; }
+.camp-prose { font-family: var(--fs); font-size: 15.8px; line-height: 1.85; color: var(--ink-2); }
+.camp-prose > * + * { margin-top: 16px; }
+.camp-prose > p, .camp-prose > .camp-dots { max-width: 60ch; }
+.camp-coach-more { margin-top: 6px; font-size: 13.5px; }
+.camp-coach-extra { display: grid; gap: 16px; animation: fade-in .26s var(--ease) both; }
+.camp-coach-extra > p { max-width: 60ch; }
+.camp-mark { padding: 11px 16px; border-inline-start: 3px solid var(--thread-red); border-radius: var(--r-xs); background: var(--card); font-weight: 700; color: var(--ink); }
 .camp-dots { list-style: none; display: grid; gap: 6px; }
 .camp-dots li { position: relative; padding-inline-start: 20px; }
 .camp-dots li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .75em; width: 7px; height: 7px; background: var(--thread-red); transform: rotate(45deg); }
@@ -41,7 +41,7 @@
 .camp-figure img { width: 100%; }
 .camp-figure.photo { max-width: 500px; margin-inline: auto; }
 .camp-figure figcaption { position: absolute; bottom: 10px; inset-inline-start: 10px; padding: 0 10px; border-radius: var(--r-xs); background: rgba(22, 19, 16, 0.76); color: var(--paper); font: 700 11.5px/2 var(--fb); }
-.camp-prose .camp-sub { margin-top: 26px; font-family: var(--fd); font-size: 21px; line-height: 1.5; }
+.camp-prose .camp-sub { margin-top: 28px; font-family: var(--fd); font-size: 20px; font-weight: 700; line-height: 1.45; color: var(--ink); }
 .camp-proof { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 14px 10px; }
 .camp-proof li { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .camp-proof li.wide { grid-column: span 2; }
@@ -69,8 +69,8 @@
 .camp-proofs figcaption { margin-top: 4px; font: 400 11.5px/1.6 var(--fb); color: var(--ink-3); }
 .camp-note { font-size: 14px !important; line-height: 1.7 !important; }
 .camp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r-md); }
-.camp-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--card); font: 400 14px/1.7 var(--fb); font-variant-numeric: tabular-nums; }
-.camp-table th, .camp-table td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.camp-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--card); font: 400 13.5px/1.65 var(--fb); color: var(--ink); font-variant-numeric: tabular-nums; }
+.camp-table th, .camp-table td { padding: 7px 13px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 .camp-table th { background: var(--paper-2); }
 .camp-table tr:last-child td { border-bottom: 0; }
 .camp-table .sum td { font-weight: 800; color: var(--thread-red); }

@@ -782,16 +782,16 @@ a:hover .btn-arrow-ext, button:hover .btn-arrow-ext { transform: translate(2px, 
 
 /* Chapter Headers */
 .chapter {
-  padding-bottom: 44px;
-  margin-bottom: 44px;
+  padding-bottom: 48px;
+  margin-bottom: 48px;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 112px;
 }
 .chapter:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.chapter-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+.chapter-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
 .chapter-num {
   font-family: var(--fd);
-  font-size: 38px;
+  font-size: 34px;
   font-weight: 700;
   line-height: 1;
   color: transparent;
@@ -803,22 +803,23 @@ a:hover .btn-arrow-ext, button:hover .btn-arrow-ext { transform: translate(2px, 
 .chapter-head:hover .chapter-num { color: var(--thread-red); }
 .chapter-head h2 {
   font-family: var(--fd);
-  font-size: clamp(25px, 2.6vw, 32px);
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 
 /* 01 Story + 3 Fanned-Polaroid Journey Track Cards (exact Images 2 & 3) */
 .story-prose {
   font-family: var(--fs);
-  font-size: 17.5px;
-  line-height: 1.9;
-  color: var(--ink);
+  font-size: 15.8px;
+  line-height: 1.86;
+  color: var(--ink-2);
   display: grid;
-  gap: 20px;
-  margin-bottom: 42px;
-  max-width: 650px;
+  gap: 16px;
+  margin-bottom: 38px;
+  max-width: 60ch;
 }
 .story-lead-word {
   font-family: var(--fd);
@@ -1049,13 +1050,13 @@ a:hover .btn-arrow-ext, button:hover .btn-arrow-ext { transform: translate(2px, 
 
 .tl-body h3 {
   font-family: var(--fd);
-  font-size: 21px;
+  font-size: 19.5px;
   font-weight: 700;
   line-height: 1.38;
   color: var(--ink);
   margin-bottom: 6px;
 }
-.tl-body p { font-family: var(--fs); font-size: 16.5px; line-height: 1.82; color: var(--ink-2); max-width: 64ch; }
+.tl-body p { font-family: var(--fs); font-size: 15px; line-height: 1.78; color: var(--ink-2); max-width: 60ch; }
 
 .post-more-btn {
   display: inline-flex;
@@ -2258,7 +2259,7 @@ dialog.viewer::backdrop { background: #12100d; }
   .profile-hero, .statement-band, .gallery-band, .projects-band, .closing-band { display: flex; flex-direction: column; justify-content: center; }
   .profile-hero { min-height: calc(100svh / var(--zoom) - 143px); }
   .profile-hero:has(.camp-cover) { min-height: calc(100svh / var(--zoom) - 97px); }
-  .statement-band, .gallery-band, .projects-band, .closing-band, .editorial-grid .chapter { min-height: calc(100svh / var(--zoom) - 55px); }
+  .statement-band, .gallery-band, .projects-band, .closing-band { min-height: calc(100svh / var(--zoom) - 55px); }
   .statement-in { width: 100%; }
 }
 
