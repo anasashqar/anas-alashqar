@@ -204,7 +204,7 @@ function Page() {
     <>
       <SiteHeader
         en={en}
-        home="/"
+        home="#top"
         nav={nav}
         active={active}
         cta={{ ...donate, label: T('تبرّع', 'Donate'), heart: true }}
@@ -280,7 +280,7 @@ function Page() {
         </ClosingBand>
       </main>
 
-      <SiteFooter en={en} links={[{ href: '/', label: T('الموقع الرئيسي', 'Main site') }, ...nav]} />
+      <SiteFooter en={en} links={nav} />
 
       <ShareFab label={shareLabel} url={pageUrl} title={t(SHARE_TEXT)} onOpen={() => setShareOpen(true)} />
       <div class="camp-dock">

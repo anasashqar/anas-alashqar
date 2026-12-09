@@ -1,5 +1,5 @@
 import { render } from 'preact';
 import './styles/main.css';
-import { App } from './App';
+import { ComingSoon } from './ComingSoon';
 
-render(<App />, document.getElementById('app')!);
+render(<ComingSoon />, document.getElementById('app')!);
