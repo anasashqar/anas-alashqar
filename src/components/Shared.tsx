@@ -302,6 +302,7 @@ export function DonateDialog({ en, remind, onClose }: { en?: boolean; remind?: b
   const i = en ? 1 : 0;
   const T = (ar: string, english: string) => (en ? english : ar);
   const amount = custom ? Number(custom) : pick;
+  const chosen = !custom ? CAMPAIGN.packages.find((k) => k.v === pick) : undefined;
   const sum = amount > 0 ? ` ${money(amount)}` : '';
   const wa = (text: string) => `https://wa.me/${SETTINGS.receiptWhatsapp}?text=${encodeURIComponent(text)}`;
   const { organizer: o, transfer } = SETTINGS;
@@ -331,6 +332,9 @@ export function DonateDialog({ en, remind, onClose }: { en?: boolean; remind?: b
             <input inputMode="numeric" dir="ltr" placeholder="$" value={custom} onInput={(e) => setCustom((e.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 6))} />
           </label>
         </div>
+        <p class="don-impact" aria-live="polite">
+          {chosen ? chosen.long[i] : T('أي مبلغ يساهم في توفير القطع وتشغيل التدريب.', 'Every amount helps cover components and training.')}
+        </p>
 
         {showLaunchData ? (
           <>

@@ -128,7 +128,7 @@ function Page() {
         return (
           <figure key={i} class="camp-sheet">
             <button type="button" onClick={() => photo(b.src, t(b.t))}><img src={b.src} alt={t(b.t)} loading="lazy" /></button>
-            <figcaption class="camp-small">{t(b.t)}</figcaption>
+            <figcaption class="camp-small">{t(b.t)} · <button type="button" class="camp-sheet-hint" onClick={() => photo(b.src, t(b.t))}>{T('اضغط لتكبير الكشف', 'Tap to enlarge')}</button></figcaption>
           </figure>
         );
       case 'packs':
@@ -208,7 +208,12 @@ function Page() {
         nav={nav}
         active={active}
         cta={{ ...donate, label: T('تبرّع', 'Donate'), heart: true }}
-        tools={<button type="button" class="hero-quiet-link" onClick={() => setLang(en ? 'ar' : 'en')}>{T('English', 'عربي')}</button>}
+        tools={
+          <button type="button" class="lang-toggle" onClick={() => setLang(en ? 'ar' : 'en')}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+            <span>{T('English', 'عربي')}</span>
+          </button>
+        }
       />
 
       <main id="top">
