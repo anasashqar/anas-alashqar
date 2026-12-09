@@ -27,10 +27,10 @@ export type Block =
 const p = (ar: string, en: string, lead?: L): Block => ({ k: 'p', t: [ar, en], lead });
 
 export const KICKER: L = ['تحدي علوم المستقبل · الموسم السادس', 'Future Science Challenge · Season 6'];
-export const TITLE: L = ['ثلاثة طلاب في غزة يستعدون لبناء عربة ترصد حفر الطرق', 'Three Students in Gaza Are Preparing to Build a Pothole-⁠Detecting Rover'];
+export const TITLE: L = ['ثلاثة طلاب في غزة يستعدون لبناء عربة روبوت ترصد حفر الطرق', 'Three Students in Gaza Are Preparing to Build a Pothole-⁠Detecting Robot Rover'];
 /** الكلمات المميّزة بالأحمر في آخر العنوان */
-export const TITLE_EM: L = ['عربة ترصد حفر الطرق', 'a Pothole-⁠Detecting Rover'];
-export const HERO_LINE: L = ['بدأ مجد والبراء وعلي تجاربهم في البرمجة والإلكترونيات، ويحتاجون الآن إلى القطع والأدوات لبناء عربة حقيقية واختبارها والمشاركة بها في المسابقة.', 'Majd, Al-Baraa and Ali have begun experimenting with programming and electronics. They now need components and tools to build a real rover, test it and enter it in the competition.'];
+export const TITLE_EM: L = ['عربة روبوت ترصد حفر الطرق', 'a Pothole-⁠Detecting Robot Rover'];
+export const HERO_LINE: L = ['بدأ مجد والبراء وعلي تجاربهم في البرمجة والإلكترونيات، ويحتاجون الآن إلى القطع والأدوات لبناء عربة روبوت واختبارها والمشاركة بها في المسابقة.', 'Majd, Al-Baraa and Ali have begun experimenting with programming and electronics. They now need components and tools to build a robot rover, test it and enter it in the competition.'];
 export const HERO_RULE: L = ['المسابقة تشترط مكونات مادية فعلية إلى جانب البرمجة، ولا تكفي محاكاة على الحاسوب وحدها.', 'The competition requires physical hardware as part of the project, alongside its software. A computer-based simulation alone is not sufficient.'];
 export const HERO_FACTS: { v: L; t: L }[] = [
   { v: ['$1,790', '$1,790'], t: ['المبلغ المطلوب للقطع والتدريب', 'Funding Needed for Parts and Training'] },

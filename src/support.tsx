@@ -9,7 +9,7 @@ import {
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
 import { SETTINGS } from './data/settings';
-import { CLOSING, COVER, HERO_FACTS, HERO_LINE, HERO_RULE, KICKER, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
+import { CLOSING, COVER, HERO_FACTS, HERO_LINE, HERO_RULE, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
 
 type Lang = 'ar' | 'en';
 const M = '/media/support';
@@ -229,10 +229,9 @@ function Page() {
             </figure>
           }
         >
-          <div class="breadcrumb"><MiniStar size={11} /><span>{t(KICKER)}</span></div>
           <h1 class="profile-title camp-title">{heading.replace(em, '')}<em>{em}</em></h1>
           <p class="profile-sub camp-lead">{t(HERO_LINE)}</p>
-          <p class="camp-rule">{t(HERO_RULE)}</p>
+          <p class="camp-rule"><MiniStar size={13} /><span>{t(HERO_RULE)}</span></p>
           <dl class="camp-facts">
             {HERO_FACTS.map((f) => <div key={f.t[1]}><dt>{t(f.t)}</dt><dd>{t(f.v)}</dd></div>)}
           </dl>

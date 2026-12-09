@@ -58,7 +58,8 @@
 .camp-prices td:not(:first-child) { white-space: nowrap; }
 .camp-prices td:last-child { font-weight: 800; color: var(--thread-red); }
 .camp-small { margin-top: 8px; font: 400 12px/1.7 var(--fb); color: var(--ink-3); }
-.camp-rule { margin-block: -10px 20px; padding-inline-start: 12px; border-inline-start: 3px solid var(--thread-red); font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.camp-rule { margin-block: -10px 20px; display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.camp-rule svg { flex: none; margin-top: 5px; }
 .camp-role { font: 400 13px/1.7 var(--fb) !important; color: var(--ink-3); }
 .camp-role b { color: var(--ink); }
 .camp-proofs { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 8px; }
