@@ -20,6 +20,7 @@ function Page() {
   const [shareOpen, setShareOpen] = useState(false);
   const [donating, setDonating] = useState(() => new URLSearchParams(location.search).has('donate'));
   const [coachOpen, setCoachOpen] = useState(false);
+  const [budgetOpen, setBudgetOpen] = useState(false);
   const en = lang === 'en';
   const t = (x: L) => x[en ? 1 : 0];
   const T = (ar: string, english: string) => t([ar, english]);
@@ -254,11 +255,23 @@ function Page() {
               {SECTIONS.map((c, n) => {
                 const isWho = c.id === 'who';
                 const winsIdx = isWho ? c.blocks.findIndex((b) => b.k === 'wins') : -1;
+                const isBudget = c.id === 'budget';
+                const partsStart = isBudget ? c.blocks.findIndex((b) => b.k === 'parts') : -1;
+                const noteEnd = isBudget ? c.blocks.findIndex((b) => b.k === 'note') : -1;
                 return (
                   <section id={c.id} class="chapter reveal" data-reveal key={c.id}>
                     <div class="chapter-head"><span class="chapter-num ltr">{String(n + 1).padStart(2, '0')}</span><h2>{t(c.h)}</h2></div>
                     <div class="camp-prose">
-                      {isWho && winsIdx > 0 ? (
+                      {isBudget && partsStart > 0 && noteEnd >= partsStart ? (
+                        <>
+                          {c.blocks.slice(0, partsStart).map((b, j) => block(b, j))}
+                          <button type="button" class="post-more-btn camp-coach-more" aria-expanded={budgetOpen} onClick={() => setBudgetOpen((v) => !v)}>
+                            {budgetOpen ? T('إخفاء التفصيل الكامل ▴', 'Hide itemised breakdown ▴') : T('عرض التفصيل الكامل للقطع والتكاليف ▾', 'Show full itemised breakdown ▾')}
+                          </button>
+                          {budgetOpen && <div class="camp-coach-extra">{c.blocks.slice(partsStart, noteEnd + 1).map((b, j) => block(b, partsStart + j))}</div>}
+                          {c.blocks.slice(noteEnd + 1).map((b, j) => block(b, noteEnd + 1 + j))}
+                        </>
+                      ) : isWho && winsIdx > 0 ? (
                         <>
                           {block(c.blocks[0]!, 0)}
                           <button type="button" class="post-more-btn camp-coach-more" aria-expanded={coachOpen} onClick={() => setCoachOpen((v) => !v)}>
