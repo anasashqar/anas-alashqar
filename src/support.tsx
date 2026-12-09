@@ -9,7 +9,7 @@ import {
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
 import { SETTINGS } from './data/settings';
-import { CLOSING, COVER, HERO_FACTS, HERO_LINE, HERO_RULE, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
+import { CLOSING, COVER, HERO_FACTS, HERO_LINE, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
 
 type Lang = 'ar' | 'en';
 const M = '/media/support';
@@ -65,7 +65,7 @@ function Page() {
     switch (b.k) {
       case 'p': return <p key={i}>{b.lead && <b>{t(b.lead)} </b>}{t(b.t)}</p>;
       case 'h4': return <h3 key={i} class="camp-sub">{t(b.t)}</h3>;
-      case 'strong': return <p key={i} class="camp-mark">{t(b.t)}</p>;
+      case 'strong': return <p key={i} class="camp-mark"><MiniStar size={13} /><span>{t(b.t)}</span></p>;
       case 'money': return <p key={i}>{t(moneyLine(MONEY_NOW))}</p>;
       case 'figure':
         return (
@@ -225,13 +225,12 @@ function Page() {
                 <img src={`${M}/students/coach-team.webp`} alt={t(COVER)} />
                 <i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg>{T('شاهد', 'Watch')}</i>
               </button>
-              <figcaption>{t(COVER)}</figcaption>
             </figure>
           }
         >
           <h1 class="profile-title camp-title">{heading.replace(em, '')}<em>{em}</em></h1>
           <p class="profile-sub camp-lead">{t(HERO_LINE)}</p>
-          <p class="camp-rule"><MiniStar size={13} /><span>{t(HERO_RULE)}</span></p>
+          <p class="camp-rule"><MiniStar size={12} /><span>{t(COVER)}</span></p>
           <dl class="camp-facts">
             {HERO_FACTS.map((f) => <div key={f.t[1]}><dt>{t(f.t)}</dt><dd>{t(f.v)}</dd></div>)}
           </dl>

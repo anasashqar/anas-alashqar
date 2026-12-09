@@ -33,11 +33,11 @@ export const TITLE_EM: L = ['عربة روبوت ترصد حفر الطرق', 'a
 export const HERO_LINE: L = ['بدأ مجد والبراء وعلي تجاربهم في البرمجة والإلكترونيات، ويحتاجون الآن إلى القطع والأدوات لبناء عربة روبوت واختبارها والمشاركة بها في المسابقة.', 'Majd, Al-Baraa and Ali have begun experimenting with programming and electronics. They now need components and tools to build a robot rover, test it and enter it in the competition.'];
 export const HERO_RULE: L = ['المسابقة تشترط مكونات مادية فعلية إلى جانب البرمجة، ولا تكفي محاكاة على الحاسوب وحدها.', 'The competition requires physical hardware as part of the project, alongside its software. A computer-based simulation alone is not sufficient.'];
 export const HERO_FACTS: { v: L; t: L }[] = [
-  { v: ['$1,790', '$1,790'], t: ['المبلغ المطلوب للقطع والتدريب', 'Funding Needed for Parts and Training'] },
-  { v: ['17 مارس 2027', '17 March 2027'], t: ['آخر موعد للتسليم', 'Submission deadline'] },
+  { v: ['$1,790', '$1,790'], t: ['المبلغ المطلوب', 'Funding needed'] },
+  { v: ['17 مارس 2027', '17 March 2027'], t: ['موعد التسليم', 'Submission deadline'] },
 ];
 export const LEAD: L = [`${HERO_LINE[0]} ${HERO_RULE[0]}`, `${HERO_LINE[1]} ${HERO_RULE[1]}`];
-export const COVER: L = ['مجد والبراء وعلي مع مدربهم أنس، نوفمبر 2026', 'Majd, Al-Baraa and Ali with their coach, Anas, November 2026'];
+export const COVER: L = ['مجد والبراء وعلي مع مدربهم أنس · نوفمبر 2026', 'Majd, Al-Baraa and Ali with their coach, Anas · November 2026'];
 
 export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
   {
@@ -85,7 +85,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
       ] },
       p('بهذه الطريقة نريد بناء نموذج يجمع بين البرمجة والذكاء الاصطناعي والإلكترونيات، ويعرض كيف يمكن استخدام التقنية في التعامل مع مشكلة واقعية.', 'Our aim is to build a prototype that brings together programming, artificial intelligence and electronics to address a real-world problem.'),
       p('هذه المكونات خطتنا الأولى، وقد نعدّلها مع تقدم البحث والتجربة.', 'These are our initial component choices and may be adjusted as research and testing progress.'),
-      { k: 'concept', t: ['تصور أولي للمشروع؛ العربة لم تُبنَ بعد', 'Concept illustration. The rover has not yet been built.'] },
+      { k: 'concept', t: ['تصور أولي لعربة الروبوت قبل التجميع', 'Concept illustration of the robot rover prior to assembly'] },
     ],
   },
   {
@@ -95,7 +95,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     blocks: [
       p('قبل إطلاق هذه الحملة، بدأت العمل مع طلاب مدرسة أوائل وقادة على تأسيس الفريق وتجهيز الطلاب للمشاركة. عقدنا أربعة لقاءات تدريبية ميدانية، مدة كل لقاء ثلاث ساعات، إضافة إلى لقاءين مع منظمي المسابقة ومتابعة أسبوعية عن بُعد.', 'Before launching this campaign, I began working with students from Awael wa Qada School to form the team and prepare for the competition. We held four in-person training sessions of three hours each and two meetings with the competition organisers, with weekly follow-up online.'),
       p('خلال هذه المرحلة استخدم الطلاب محاكي Tinkercad لتجربة الدوائر الإلكترونية وتشغيل المكونات افتراضياً. كما بنوا محاكاة لسيارة تتوقف عند مرور المشاة، وجرّبوا تدريب نموذج ذكاء اصطناعي على التمييز بين خمس فئات: طريق خالٍ، قف، بطيء، ضوء أحمر، وضوء أخضر.', 'During this stage, the students used Tinkercad to simulate circuits and test electronic components virtually. They also built a simulation of a car that stops for pedestrians, and experimented with training an AI model to recognise five categories: clear road, stop, slow, red light and green light.'),
-      p('كانت هذه التجارب تمهيداً لفهم المكونات وطريقة عملها قبل الانتقال إلى بناء العربة الحقيقية.', 'These introductory exercises helped the students understand how the components work before moving on to building the rover.'),
+      p('كانت هذه التجارب تمهيداً لفهم المكونات وطريقة عملها قبل الانتقال إلى بناء عربة الروبوت.', 'These introductory exercises helped the students understand how the components work before moving on to building the robot rover.'),
       { k: 'sessions' },
       p('وبين 5 نوفمبر و2 ديسمبر، أرسل الطلاب 34 مقطعاً مصوراً وتسجيلات صوتية توثّق تجاربهم وما أنجزوه بأنفسهم. وهذه بعض المحطات من عملهم:', 'Between 5 November and 2 December, the students sent 34 video clips and audio recordings documenting their experiments and progress. Here are some of the milestones:'),
       { k: 'road' },
@@ -108,7 +108,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
         [['فبراير 2027', 'February 2027'], ['تدريب نموذج تصنيف الحفر وربط الكاميرا بالخريطة واختبار العربة', 'Train the pothole classification model, link the camera to the map and test the rover']],
         [['18 فبراير – 17 مارس 2027', '18 Feb – 17 Mar 2027'], ['استكمال الاختبارات وتصوير العرض التجريبي وإعداد الملف التقني وتسليم المشروع', 'Complete testing, film the demonstration, prepare the technical file and submit the project']],
       ] },
-      p('قد تتقدم بعض الخطوات أو تتأخر أياماً بحسب توفر القطع وظروف العمل في غزة.', 'Some steps may shift by a few days, depending on the availability of components and working conditions in Gaza.'),
+      p('الجدول مرن بفارق أيام بحسب توفر القطع في غزة.', 'The schedule is flexible by a few days depending on component availability in Gaza.'),
     ],
   },
   {
@@ -201,8 +201,8 @@ export const CLOSING = {
 export const MONEY_NOW: L = ['للتبرع أو الاستفسار، تواصلوا معي عبر واتساب. سأوضح لكم وسيلة التحويل واسم المستلم وآلية توثيق وصول المبلغ إلى غزة قبل إتمام المساهمة.', 'To donate or ask a question, contact me on WhatsApp. Before you make a contribution, I will explain how to transfer it, who will receive it and how its arrival in Gaza will be documented.'];
 
 export const SHARE_TEXT: L = [
-  'ثلاثة طلاب صف ثامن في غزة يستعدون لبناء عربة ترصد حفر الطرق. ساعدونا في توفير القطع والأدوات التي يحتاجونها',
-  'Three eighth-grade students in Gaza are preparing to build a pothole-detecting rover. Help provide the components and tools they need',
+  'ثلاثة طلاب صف ثامن في غزة يستعدون لبناء عربة روبوت ترصد حفر الطرق. ساعدونا في توفير القطع والأدوات التي يحتاجونها',
+  'Three eighth-grade students in Gaza are preparing to build a pothole-detecting robot rover. Help provide the components and tools they need',
 ];
 
 const photo = (src: string, ar: string, en: string, pos?: string) => ({ src, t: [ar, en] as L, pos });

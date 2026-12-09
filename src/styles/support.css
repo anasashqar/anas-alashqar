@@ -29,7 +29,8 @@
 .camp-coach-more { margin-top: 6px; font-size: 13.5px; }
 .camp-coach-extra { display: grid; gap: 16px; animation: fade-in .26s var(--ease) both; }
 .camp-coach-extra > p { max-width: 60ch; }
-.camp-mark { padding: 11px 16px; border-inline-start: 3px solid var(--thread-red); border-radius: var(--r-xs); background: var(--card); font-weight: 700; color: var(--ink); }
+.camp-mark { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-weight: 700; color: var(--ink); }
+.camp-mark svg { flex: none; margin-top: 6px; }
 .camp-dots { list-style: none; display: grid; gap: 6px; }
 .camp-dots li { position: relative; padding-inline-start: 20px; }
 .camp-dots li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .75em; width: 7px; height: 7px; background: var(--thread-red); transform: rotate(45deg); }
@@ -58,8 +59,8 @@
 .camp-prices td:not(:first-child) { white-space: nowrap; }
 .camp-prices td:last-child { font-weight: 800; color: var(--thread-red); }
 .camp-small { margin-top: 8px; font: 400 12px/1.7 var(--fb); color: var(--ink-3); }
-.camp-rule { margin-block: -10px 20px; display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
-.camp-rule svg { flex: none; margin-top: 5px; }
+.camp-rule { margin-block: -10px 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.6; color: var(--ink-3); }
+.camp-rule svg { flex: none; }
 .camp-role { font: 400 13px/1.7 var(--fb) !important; color: var(--ink-3); }
 .camp-role b { color: var(--ink); }
 .camp-proofs { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 8px; }

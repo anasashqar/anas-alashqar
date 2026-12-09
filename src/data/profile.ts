@@ -85,7 +85,7 @@ export interface AnnouncementConfig {
 export const ANNOUNCEMENT: AnnouncementConfig = {
   enabled: true,
   badge: 'ادعم فريق نبراس',
-  text: 'ثلاثة طلاب في غزة يعملون على بناء عربة لاكتشاف حفر الطرق.',
+  text: 'ثلاثة طلاب في غزة يعملون على بناء عربة روبوت لاكتشاف حفر الطرق.',
   ctaHref: '/support',
   dateLabel: '',
 };
