@@ -175,12 +175,8 @@ button { font-family: inherit; cursor: pointer; }
 .site-footer ::selection,
 .share-card-side ::selection { background: var(--thread-red); color: var(--paper); }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
-/* desktop screens are drawn larger, as if the browser were at 120%. Heights in dvh are divided back by --zoom */
+/* keep true 100% scale across desktop and mobile without artificial zoom inflation */
 :root { --zoom: 1; }
-@media (min-width: 1200px) { :root { --zoom: 1.1; } }
-@media (min-width: 1360px) { :root { --zoom: 1.2; } }
-html { zoom: var(--zoom); }
-dialog.viewer { zoom: calc(1 / var(--zoom)); }
 
 .wrap { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
 
