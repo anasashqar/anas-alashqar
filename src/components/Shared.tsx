@@ -527,38 +527,42 @@ export function ShareDialog({ en, url, heading, text, card, onClose }: {
     }).catch(() => {});
   };
   const targets: [string, string, string, ComponentChildren][] = [
-    [`https://wa.me/?text=${s}%20${u}`, T('واتساب', 'WhatsApp'), 'sp-wa', <svg {...stroke}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>],
-    [`https://www.facebook.com/sharer/sharer.php?u=${u}`, T('فيسبوك', 'Facebook'), 'sp-fb', 'f'],
-    [`https://twitter.com/intent/tweet?url=${u}&text=${s}`, T('منصة X', 'X'), 'sp-x', '𝕏'],
-    [`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, T('لينكدإن', 'LinkedIn'), 'sp-li', 'in'],
-    [`https://t.me/share/url?url=${u}&text=${s}`, T('تيليجرام', 'Telegram'), 'sp-tg', <svg {...stroke}><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>],
-    [`mailto:?subject=${s}&body=${s}%0A${u}`, T('البريد', 'Email'), 'sp-mail', <svg {...stroke}><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7" /></svg>],
+    [`https://wa.me/?text=${s}%20${u}`, T('واتساب', 'WhatsApp'), 'sp-wa', <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>],
+    [`https://www.facebook.com/sharer/sharer.php?u=${u}`, T('فيسبوك', 'Facebook'), 'sp-fb', <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" /></svg>],
+    [`https://twitter.com/intent/tweet?url=${u}&text=${s}`, T('منصة X', 'X'), 'sp-x', <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>],
+    [`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, T('لينكدإن', 'LinkedIn'), 'sp-li', <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" /></svg>],
+    [`https://t.me/share/url?url=${u}&text=${s}`, T('تيليجرام', 'Telegram'), 'sp-tg', <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>],
+    [`mailto:?subject=${s}&body=${s}%0A${u}`, T('البريد', 'Email'), 'sp-mail', <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>],
   ];
 
   return (
     <Modal kind="sheet share-sheet" label={heading} onClose={onClose}>
       <div class="share-dialog">
-        <aside class="share-card-side">
-          <div class="share-arch-frame"><img src={card.image} alt={card.name} /></div>
-          <div class="share-card-info"><h3>{card.name}</h3><p>{card.sub}</p></div>
-          <div class="share-card-domain ltr"><span class="share-domain-diamond" aria-hidden="true" /><span>{host}</span></div>
-        </aside>
-        <div class="share-main-side">
-          <div class="share-main-head">
-            <h3 class="share-title">{heading}</h3>
-            <CloseButton label={T('إغلاق', 'Close')} onClick={onClose} />
+        <div class="share-head">
+          <h3 class="share-title">{heading}</h3>
+          <CloseButton label={T('إغلاق', 'Close')} onClick={onClose} />
+        </div>
+        <div class="share-preview">
+          <img src={card.image} alt={card.name} />
+          <div class="share-preview-copy">
+            <strong>{card.name}</strong>
+            <p>{card.sub}</p>
+            <span class="share-preview-host ltr">{host}</span>
           </div>
-          <div class="share-grid">
-            {targets.map(([href, label, cls, icon]) => (
-              <a key={cls} href={href} target="_blank" rel="noreferrer" class="share-platform-btn">
-                <span class={`sp-badge ${cls}`} aria-hidden="true">{icon}</span><span>{label}</span>
-              </a>
-            ))}
-          </div>
-          <div class="share-copy-bar">
-            <span class="share-url-readout ltr">{url}</span>
-            <button type="button" class={`share-copy-btn ${copied ? 'copied' : ''}`} onClick={copy}>{copied ? T('تم النسخ', 'Copied') : T('نسخ الرابط', 'Copy link')}</button>
-          </div>
+        </div>
+        <div class="share-grid">
+          {targets.map(([href, label, cls, icon]) => (
+            <a key={cls} href={href} target="_blank" rel="noreferrer" class={`share-platform-btn ${cls}`}>
+              <span class="sp-badge" aria-hidden="true">{icon}</span>
+              <span>{label}</span>
+            </a>
+          ))}
+        </div>
+        <div class="share-copy-bar">
+          <span class="share-url-readout ltr">{url}</span>
+          <button type="button" class={`share-copy-btn ${copied ? 'copied' : ''}`} onClick={copy} aria-live="polite">
+            {copied ? T('✓ تم النسخ', '✓ Copied') : T('نسخ الرابط', 'Copy link')}
+          </button>
         </div>
       </div>
     </Modal>
