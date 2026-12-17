@@ -46,7 +46,6 @@ const NAV = [
   { href: '#story', label: 'نبذة عني' },
   { href: '#archive', label: 'الإنجازات' },
   { href: '#projects', label: 'مشاريعي' },
-  { href: '#gallery', label: 'معرض الصور' },
   { href: '/support', label: 'فريق نبراس' },
 ];
 
@@ -58,7 +57,6 @@ const FOOTER = [
 ];
 
 export function App() {
-  const [search, setSearch] = useState('');
   const [eraFilter, setEraFilter] = useState<ArchiveFilter>('featured');
   const [expandedPosts, setExpandedPosts] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState(false);
@@ -75,7 +73,7 @@ export function App() {
   const galleryTargetShiftRef = useRef(0);
 
   useReveal();
-  const activeSec = useSpy(TOC.map((c) => c.id));
+  const activeSec = useSpy(NAV.map((l) => l.href.slice(1)));
 
   // Butter-smooth GPU translate3d infinite gallery glide (ZERO integer scrollLeft truncation bug!)
   useEffect(() => {
@@ -137,20 +135,12 @@ export function App() {
     };
   }, [galleryPaused]);
 
-  const filteredArchive = useMemo(() => {
+  const visibleArchive = useMemo(() => {
     if (eraFilter === 'all') return ARCHIVE_POSTS;
     if (eraFilter === 'featured') return ARCHIVE_POSTS.filter((p) => p.featured);
     if (eraFilter === 'earlier') return ARCHIVE_POSTS.filter((p) => p.era !== '2026');
     return ARCHIVE_POSTS.filter((p) => p.era === '2026');
   }, [eraFilter]);
-
-  const normalize = (text: string) => text.toLowerCase().normalize('NFKD')
-    .replace(/[\u0640\u064b-\u065f]/g, '').replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
-  const terms = normalize(search).split(/\s+/).filter(Boolean);
-  const visibleArchive = terms.length ? filteredArchive.filter(post => {
-    const text = normalize([post.title, post.titleEn, post.excerpt, post.fullText, post.date, post.role, post.points?.flat().join(' ')].join(' '));
-    return terms.every(term => text.includes(term));
-  }) : filteredArchive;
 
   const togglePostExpand = (id: string) => {
     setExpandedPosts((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -164,7 +154,6 @@ export function App() {
 
   const handleTrackClick = (track: JourneyTrack) => {
     if (track.action.type === 'era') {
-      setSearch('');
       setEraFilter(track.action.era === '2026' ? '2026' : 'earlier');
       document.getElementById('archive')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
@@ -208,13 +197,13 @@ export function App() {
           <hr class="hero-rule" />
           <div class="btn-cluster">
             <a href="#archive" class="btn-primary">
-              <span>تصفّح الأرشيف</span>
+              <span>إنجازاتي ومشاركاتي</span>
               <span class="btn-arrow-down" aria-hidden="true">↓</span>
             </a>
             <a href="#projects" class="btn-outline">
               <span>مشاريعي التقنية</span>
             </a>
-            <a href="#story" class="hero-quiet-link">نبذة عني</a>
+            <a href="#story" class="hero-quiet-link">قصتي</a>
           </div>
         </HeroShell>
 
@@ -300,20 +289,10 @@ export function App() {
                   <h2>الإنجازات والمشاركات</h2>
                 </div>
 
-                  <div class="archive-find">
-                    <input type="search" value={search} aria-label="بحث في الأرشيف"
-                      placeholder="ابحث باسم مشروع أو مسابقة أو سنة"
-                      onInput={e => {
-                        const next = e.currentTarget.value;
-                        if (next && !search) setEraFilter('all');
-                        setSearch(next);
-                      }} />
-                    <span role="status">{visibleArchive.length} من {ARCHIVE_POSTS.length}</span>
-                  </div>
                 <div class="filter-pills">
                   {(
                     [
-                      ['featured', 'مختارات'],
+                      ['featured', 'الأبرز (7)'],
                       ['2026', '2026'],
                       ['earlier', '2014 – 2025'],
                       ['all', `الكل (${ARCHIVE_POSTS.length})`],
@@ -323,7 +302,6 @@ export function App() {
                       key={k}
                       type="button"
                       class={`fpill ${eraFilter === k ? 'on' : ''}`}
-                      aria-pressed={eraFilter === k}
                       onClick={() => setEraFilter(k)}
                     >
                       {lbl}
@@ -331,7 +309,6 @@ export function App() {
                   ))}
                 </div>
 
-                  {!visibleArchive.length && <p class="empty-search">لم نجد نتائج ضمن هذا الاختيار. <button class="post-more-btn" onClick={() => {setSearch(''); setEraFilter('all');}}>عرض الأرشيف كاملًا</button></p>}
                 <ol class="timeline">
                   {visibleArchive.map((post) => {
                     const isOpen = !!expandedPosts[post.id];
@@ -477,12 +454,12 @@ export function App() {
                 <div class="stitched-card gaza-card">
                   <div class="stitched-inner gaza-grid">
                     <div class="gaza-copy">
-                      <h3>كيف تصل المياه إلى حيّ لم تصله صهاريج التوزيع؟</h3>
+                      <h3>أعمل وأتعلم من غزة، وكثير من المشاريع التي أطورها ترتبط بمشكلات نراها في حياتنا اليومية.</h3>
                       <p>
-                        في مشروع «ماء عادل» عملنا على جمع بيانات الاحتياج والتوزيع في خريطة واحدة، لتتمكّن فرق الإغاثة من تحديد المناطق التي لم تحصل على كفايتها من المياه.
+                        العمل على المشاريع التقنية من غزة ليس سهلاً دائماً. فتوفير الأجهزة والقطع، واستقرار الكهرباء والإنترنت، والوصول إلى بعض الأدوات والخدمات، كلها أمور قد تؤثر في سير العمل.
                       </p>
                       <p>
-                        وفي مشروع «نقاء» استخدمت الخرائط للإجابة عن سؤال آخر يواجه البلديات كل يوم. أيّ طريق تسلكه شاحنة جمع النفايات عندما يغلق الركام بعض الشوارع ويقلّ الوقود؟
+                        لذلك أحاول أن أعمل على مشكلات قريبة من واقعنا، وأن أطور حلولاً يمكن تجربتها وتحسينها بالإمكانات المتاحة. ومن هنا جاءت مشاريع مرتبطة بإدارة النفايات والمياه والتعليم، إلى جانب تجارب البرمجة والروبوتات.
                       </p>
                     </div>
 
@@ -662,7 +639,7 @@ export function App() {
           <div class="band-thread bot" aria-hidden="true" />
         </section>
 
-        <ClosingBand id="contact" kicker="تواصل" title="لديك فكرة" em="لمشروع مشترك؟" text="أرحّب بمقترحات التعاون في البرمجة والخرائط وتدريب الفرق الطلابية. راسلني بفكرة المشروع والدور الذي يمكنني أن أشارك به.">
+        <ClosingBand id="contact" kicker="تواصل" title="هل ترغب في التعاون على" em="مشروع تقني؟" text="للتعاون في مشروع تقني، أو مناقشة فكرة، أو المشاركة في عمل بحثي أو تدريبي، يمكنك التواصل معي عبر واتساب أو البريد الإلكتروني.">
           <a href={SITE.contact.whatsappUrl} target="_blank" rel="noreferrer" class="btn-primary">
             <span>راسلني عبر واتساب</span>
             <span class="btn-arrow-ext" aria-hidden="true">↗</span>

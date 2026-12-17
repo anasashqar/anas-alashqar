@@ -14,16 +14,13 @@ import { CLOSING, COVER, HERO_FACTS, HERO_LINE, HERO_RULE, MONEY_NOW, ROAD, SECT
 type Lang = 'ar' | 'en';
 const M = '/media/support';
 
-const order = ['desk', 'proof', 'build', 'start', 'budget', 'who'];
-const chapters = [...SECTIONS].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-
 function Page() {
   const [lang, setLang] = useState<Lang>(() => (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar'));
   const [zoom, setZoom] = useState<LightboxState | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [donating, setDonating] = useState(() => new URLSearchParams(location.search).has('donate'));
   const [coachOpen, setCoachOpen] = useState(false);
-  const [budgetOpen, setBudgetOpen] = useState(location.hash === '#budget');
+  const [budgetOpen, setBudgetOpen] = useState(false);
   const en = lang === 'en';
   const t = (x: L) => x[en ? 1 : 0];
   const T = (ar: string, english: string) => t([ar, english]);
@@ -39,13 +36,13 @@ function Page() {
     return () => obs.disconnect();
   }, []);
 
-  const active = useSpy(chapters.map((c) => c.id));
+  const active = useSpy(SECTIONS.map((c) => c.id));
   const pageUrl = en ? `${SETTINGS.pageUrl}?lang=en` : SETTINGS.pageUrl;
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = en ? 'ltr' : 'rtl';
-    document.title = t(TITLE);
+    document.title = `${t(CAMPAIGN.team)} | ${t(TITLE)}`;
     const u = new URL(location.href);
     if (en) u.searchParams.set('lang', 'en');
     else u.searchParams.delete('lang');
@@ -54,16 +51,13 @@ function Page() {
 
   // the card is rendered by script, so a link to a section has to be followed once it exists
   useEffect(() => {
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   }, []);
 
   const donate = { href: '#give', label: T('تبرّع الآن', 'Donate now'), onClick: () => setDonating(true) };
-  const offer = 'https://wa.me/' + SETTINGS.receiptWhatsapp + '?text=' + encodeURIComponent(
-    T('السلام عليكم أنس، لديّ قطعة إلكترونية قد تفيد فريق نبراس. هل يمكنني إرسال مواصفاتها؟', 'Hi Anas, I may have a part for Team Nibras. Can I send you the specifications?')
-  );
   const donateButton = <button type="button" class="btn-primary" onClick={donate.onClick}>{donate.label}</button>;
   const shareLabel = T('شارك الحملة', 'Share campaign');
-  const nav = chapters.map((c) => ({ href: `#${c.id}`, label: t(c.nav) }));
+  const nav = SECTIONS.map((c) => ({ href: `#${c.id}`, label: t(c.nav) }));
   const photo = (src: string, title: string, badge?: string) => setZoom({ items: [{ src, title, badge }], index: 0 });
   const heading = t(TITLE);
   const em = t(TITLE_EM);
@@ -211,7 +205,7 @@ function Page() {
     <>
       <SiteHeader
         en={en}
-        home="/"
+        home="#top"
         nav={nav}
         active={active}
         cta={{ ...donate, label: T('تبرّع', 'Donate'), heart: true }}
@@ -249,22 +243,16 @@ function Page() {
           </dl>
           <div class="btn-cluster">
             {donateButton}
-            <a class="btn-outline" href="#budget" onClick={() => setBudgetOpen(true)}>{T('قائمة الاحتياجات', 'View budget')}</a>
-            <a class="hero-quiet-link" href="#desk">{T('قصة الفريق', 'Our story')}</a>
+            <a class="btn-outline" href="#desk">{T('اقرأ القصة', 'Read the story')}</a>
           </div>
         </HeroShell>
 
         <TatreezRibbonDivider />
 
-        <div class="wrap campaign-path">
-          <a href="#proof"><b>{T('18 ساعة', '18 hours')}</b>{T('تدريب الطلاب', 'Student training')}</a>
-          <a href="#proof"><b>{T('34 تسجيلًا', '34 recordings')}</b>{T('من تجارب الفريق', 'Student experiments')}</a>
-          <a href="#build"><b>{T('370 صورة', '370 images')}</b>{T('من شوارع غزة', 'Roads in Gaza')}</a>
-        </div>
         <div class="editorial-layout">
           <div class="wrap editorial-grid camp-grid">
             <article>
-              {chapters.map((c, n) => {
+              {SECTIONS.map((c, n) => {
                 const isWho = c.id === 'who';
                 const winsIdx = isWho ? c.blocks.findIndex((b) => b.k === 'wins') : -1;
                 const isBudget = c.id === 'budget';
@@ -281,11 +269,6 @@ function Page() {
                             {budgetOpen ? T('إخفاء التفصيل الكامل ▴', 'Hide itemised breakdown ▴') : T('عرض التفصيل الكامل للقطع والتكاليف ▾', 'Show full itemised breakdown ▾')}
                           </button>
                           {budgetOpen && <div class="camp-coach-extra">{c.blocks.slice(partsStart, noteEnd + 1).map((b, j) => block(b, partsStart + j))}</div>}
-                          <div class="part-offer">
-                            <h3>{T('لديك قطعة يمكن أن يستفيد منها الفريق؟', 'Have a spare component?')}</h3>
-                            <p>{T('نرحّب بالأدوات المستعملة بحالة جيدة. أرسل صورة القطعة أو رقم طرازها للتحقّق من ملاءمتها قبل الشراء أو الشحن.', 'Used parts in working order are welcome. Send a photo or model number so we can check compatibility before you buy or ship anything.')}</p>
-                            <a class="post-ext-link" href={offer} target="_blank" rel="noreferrer">{T('تواصل مع أنس عبر واتساب', 'Message Anas on WhatsApp')} ↗</a>
-                          </div>
                           {c.blocks.slice(noteEnd + 1).map((b, j) => block(b, noteEnd + 1 + j))}
                         </>
                       ) : isWho && winsIdx > 0 ? (
@@ -311,7 +294,6 @@ function Page() {
 
         <ClosingBand long kicker={t(CAMPAIGN.team)} title={t(CLOSING.title)} em={t(CLOSING.em)} text={t(CLOSING.text)}>
           {donateButton}
-          <a class="btn-outline" href={offer} target="_blank" rel="noreferrer">{T('توفير قطعة', 'Offer a part')}</a>
           <button type="button" class="btn-outline" onClick={() => setShareOpen(true)}><ShareIcon /><span>{shareLabel}</span></button>
         </ClosingBand>
       </main>

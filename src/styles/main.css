@@ -2309,28 +2309,3 @@ h1, h2, h3, .chapter-head h2, .camp-sub { text-wrap: balance; }
   margin-top: -4px;
 }
 .coming-cta { margin-top: 10px; }
-
-.archive-find { display:flex; align-items:center; gap:1rem; margin-block:0 1rem; }
-.archive-find input { min-width:0; flex:1; padding:12px 16px; background:var(--card); color:var(--ink); border:1px solid var(--line-strong); border-radius:var(--r-sm); font:inherit; }
-.archive-find input:focus-visible { outline:2px solid var(--thread-green); }
-.archive-find span { font-size:14px; color:var(--ink-3); white-space:nowrap; }
-.empty-search { padding-block:20px; }
-
-.menu-toggle { display:none; }
-@media(max-width:980px) {
-  .header-tools .menu-toggle {
-    display:grid; place-items:center; width:38px; height:40px;
-    background:none; border:none; color:var(--ink);
-  }
-  .menu-toggle svg { width:22px; height:22px; }
-  .header-nav.mobile-open {
-    display:grid; position:absolute; inset:100% 0 auto; z-index:10;
-    grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px;
-    padding:10px 6% 18px; background:var(--paper); box-shadow:var(--shadow-md);
-    border-bottom:2px solid var(--thread-red);
-  }
-  .header-nav.mobile-open a { padding:13px 4px; border-bottom:1px dashed var(--line-strong); }
-  .archive-find { gap:8px; }
-  .archive-find input { padding:11px; font-size:16px; }
-}
-@media(max-width:390px) { .header-tools {gap:4px} .header-main {gap:4px} }
