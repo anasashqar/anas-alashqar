@@ -137,3 +137,16 @@
 .camp-sheet img { width: 100%; transition: transform .28s var(--ease); }
 .camp-sheet > button:hover img { transform: scale(1.03); }
 @media (max-width: 640px) { .camp-parts th, .camp-parts td { padding-inline: 6px; } .camp-parts th:not(:first-child) { white-space: normal; } }
+
+.campaign-path { display:flex; justify-content:center; margin-block:36px 0; }
+.campaign-path a { padding:4px 5%; text-align:center; font-size:15px; color:var(--ink-2); }
+.campaign-path a+a { border-inline-start:1px dashed var(--line-strong); }
+.campaign-path b { display:block; font:700 32px/1.45 var(--fd); color:var(--thread-green); }
+.campaign-path a:hover b { color:var(--thread-red); }
+.part-offer { border-inline-start:3px solid var(--thread-green); padding:18px 22px; background:var(--card); margin-block:24px; }
+.part-offer h3 { font:700 24px/1.5 var(--fd); }
+.part-offer p { margin-block:8px; }
+@media(max-width:650px){
+  .campaign-path a { flex:1; padding:0 4px; font-size:12px; }
+  .campaign-path b { font-size:21px; }
+}

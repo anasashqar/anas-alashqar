@@ -6,7 +6,7 @@ export const CAMPAIGN = {
   /** أقل مبلغ يظهر عنده شريط التقدم */
   progressFrom: 300,
   team: ['فريق نبراس', 'Team Nibras'] as L,
-  line: ['من شاشة اللابتوب لأول عربة بإيدينا', 'From a simulation to our first robot'] as L,
+  line: ['ثلاثة طلاب في غزة يستعدون لبناء عربة روبوت ترصد حفر الطرق', 'Three students in Gaza are preparing to build a pothole-detecting robot rover'] as L,
   sub: ['بدأوا التجارب، ويحتاجون الآن إلى القطع والأدوات.', 'They have started experimenting. Now they need components and tools.'] as L,
   /** باقات الأثر، محسوبة من بنود الميزانية */
   packages: [

@@ -102,6 +102,23 @@ export function SiteHeader({ en, home, nav, active, cta, tools, announce }: {
   tools?: ComponentChildren;
   announce?: boolean;
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!(event.target as Element).closest('.header-nav,.menu-toggle')) setMenuOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setMenuOpen(false); toggleRef.current?.focus(); }
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [menuOpen]);
   const chromeRef = useRef<HTMLDivElement>(null);
   const topbarRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -167,11 +184,15 @@ export function SiteHeader({ en, home, nav, active, cta, tools, announce }: {
             <span>{en ? 'Anas' : SITE.firstName}</span>
             <em>{en ? 'Al-Ashqar' : SITE.lastName}</em>
           </a>
-          <nav class="header-nav" aria-label={en ? 'Main' : 'التنقل الرئيسي'}>
-            {nav.map((l) => <a key={l.href} href={l.href} class={l.href === `#${active}` ? 'on' : ''}>{l.label}</a>)}
+          <nav id="section-menu" class={menuOpen ? 'header-nav mobile-open' : 'header-nav'} aria-label={en ? 'Main' : 'التنقل الرئيسي'}>
+            {nav.map((l) => <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)} class={l.href === `#${active}` ? 'on' : ''}>{l.label}</a>)}
           </nav>
           <div class="header-tools">
             {tools}
+            <button ref={toggleRef} type="button" class="menu-toggle" aria-label={en ? 'Sections' : 'أقسام الموقع'}
+              aria-controls="section-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+              <svg {...stroke}><path d={menuOpen ? 'M5 5l14 14M19 5 5 19' : 'M3 6h18M3 12h18M3 18h18'} /></svg>
+            </button>
             <a href={cta.href} class={`cta-crimson ${cta.heart ? 'heart' : ''}`} onClick={act(cta) || undefined}>
               {cta.heart
                 ? <svg {...stroke}><path d="M12 20s-8-4.8-8-11a4.4 4.4 0 0 1 8-2.5 4.4 4.4 0 0 1 8 2.5c0 6.2-8 11-8 11z" /></svg>
