@@ -11,6 +11,7 @@ export type Block =
   | { k: 'h4'; t: L }
   | { k: 'strong'; t: L }
   | { k: 'figure'; src: string; t: L }
+  | { k: 'gallery'; layout: 'field' | 'city' | 'folder'; t: L; photos: { file: string; alt: L }[] }
   | { k: 'concept'; t: L }
   | { k: 'road' }
   | { k: 'sessions' }
@@ -73,7 +74,9 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
     blocks: [
       p('اخترنا مشكلة نراها في شوارع غزة بشكل يومي: الحفر والتلف الذي أصاب كثيراً من الطرق، وما يسببه ذلك من صعوبة في التنقل وأضرار للمركبات.', 'We chose a problem we see on Gaza’s streets every day: potholes and damaged road surfaces that make travel difficult and harm vehicles.'),
       p('بالنسبة للطلاب، لم تكن هذه مشكلة بعيدة أو مجرد موضوع اختاروه للمسابقة؛ فهم يمرّون بهذه الطرق كل يوم أثناء تنقلهم إلى اللقاءات التدريبية، في واقع دُمّرت فيه معظم مدارس غزة أو تضررت، وباتت تفتقر إلى المختبرات وأبسط الأدوات العملية.', 'For the students, this is not a distant issue or simply a competition topic. They pass these roads every day on their way to our sessions, in a city where most schools have been damaged or destroyed and lack laboratories and basic practical equipment.'),
-      p('من هنا جاءت فكرة المشروع: بناء عربة صغيرة تتحرك على مسار تجريبي، وتتعرف على الحفر والمطبات باستخدام الحساسات، ثم تلتقط صوراً لها وتحدد موقعها لتظهر النتائج على خريطة.', 'That led to our idea: a small rover that drives along a test track, uses sensors to detect potholes and speed bumps, photographs them, records their location and shows the results on a map.'),
+      { k: 'h4', t: ['ماذا لو كان للطريق ذاكرة؟', 'What if a road could remember?'] },
+      p('في مشروع «بصمة الطريق» نريد أن تعود العربة إلى الشارع نفسه وتخبرنا بما تغيّر فيه منذ مرورها الأخير.', 'With Road Signature, the students want their rover to tell them what has changed each time it returns to the same street.'),
+      p('لذلك نخطّط لبناء عربة صغيرة تتحرك على مسار تجريبي، وتتعرف على الحفر والمطبات باستخدام الحساسات، ثم تلتقط صوراً لها وتحدد موقعها لتظهر النتائج على خريطة.', 'We plan to build a small rover that drives along a test track, uses sensors to detect potholes and speed bumps, photographs them, records their location and shows the results on a map.'),
       { k: 'h4', t: ['كيف ستعمل العربة؟', 'How Will the Rover Work?'] },
       p('سيعتمد المشروع على مجموعة من المكونات الإلكترونية والبرمجية تعمل معاً:', 'The rover will combine several electronic and software components:'),
       { k: 'dots', items: [
@@ -90,7 +93,7 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
   },
   {
     id: 'proof',
-    h: ['ماذا أنجز الطلاب خلال الشهر الأول؟', 'What the Students Achieved in Their First Month'],
+    h: ['كيف يتقدّم عمل الطلاب؟', 'The Students’ Progress'],
     nav: ['ما أنجزناه', 'Progress'],
     blocks: [
       p('قبل إطلاق هذه الحملة، بدأت العمل مع طلاب مدرسة أوائل وقادة على تأسيس الفريق وتجهيز الطلاب للمشاركة. عقدنا أربعة لقاءات تدريبية ميدانية، مدة كل لقاء ثلاث ساعات، إضافة إلى لقاءين مع منظمي المسابقة ومتابعة أسبوعية عن بُعد.', 'Before launching this campaign, I began working with students from Awael wa Qada School to form the team and prepare for the competition. We held four in-person training sessions of three hours each and two meetings with the competition organisers, with weekly follow-up online.'),
@@ -99,11 +102,33 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
       { k: 'sessions' },
       p('وبين 5 نوفمبر و2 ديسمبر، أرسل الطلاب 34 مقطعاً مصوراً وتسجيلات صوتية توثّق تجاربهم وما أنجزوه بأنفسهم. وهذه بعض المحطات من عملهم:', 'Between 5 November and 2 December, the students sent 34 video clips and audio recordings documenting their experiments and progress. Here are some of the milestones:'),
       { k: 'road' },
+      { k: 'h4', t: ['17 ديسمبر · من شوارع غزة', '17 December · On the streets of Gaza'] },
+      p('بعد تجارب المحاكاة، خرج الطلاب لتصوير الطرق في غزة. في اللقطة الأولى نرى الشارع بعد المطر، وفي الثانية تظهر حوافّ حفرة ملأتها المياه بجوار غطاء منهل.', 'After working on simulations, the students went out to document roads in Gaza. One frame shows a street after the rain. Another shows a water-filled pothole beside a manhole cover.'),
+      { k: 'gallery', layout: 'field', t: ['لقطتان من تصوير الفريق الميداني', 'Two frames from the team’s field recordings'], photos: [
+        { file: 'street.jpg', alt: ['مياه متجمّعة في شارع بغزة', 'Standing water on a street in Gaza'] },
+        { file: 'pothole.jpg', alt: ['حفرة مملوءة بالمياه بجانب غطاء منهل', 'A water-filled pothole beside a manhole cover'] },
+      ] },
+      p('جمعنا من التصوير الميداني 1,084 صورة ولقطة فيديو، بينها لقطات متتابعة للمكان نفسه. وحتى 26 ديسمبر، صنّفنا 390 منها استعداداً لتدريب النموذج.', 'Our field collection contains 1,084 photos and video frames, including consecutive views of the same location. By 26 December, we had labelled 390 of them in preparation for training the model.'),
+      { k: 'gallery', layout: 'folder', t: ['لقطة شاشة لمجلّد يضمّ 24 صورة مختارة من المجموعة الميدانية', 'A folder of 24 images selected from our field collection'], photos: [
+        { file: 'field-folder.png', alt: ['مصغّرات صور الطرق وأسماء ملفاتها في مستكشف الملفات', 'Road image thumbnails and filenames in Windows File Explorer'] },
+      ] },
+      { k: 'h4', t: ['25 ديسمبر · تصميم المدينة المصغّرة', '25 December · Designing the model city'] },
+      { k: 'gallery', layout: 'city', t: ['محاولتان رقميتان لتصميم المدينة، من شوارع وبيوت بسيطة إلى مخطّط لمسار الاختبار.', 'Two digital designs for the model city, from a few streets and houses to a layout for the test track.'], photos: [
+        { file: 'first.png', alt: ['محاولة مبكرة في Tinkercad تضم بيوتاً وسيارات', 'An early Tinkercad model with houses and cars'] },
+        { file: 'track.png', alt: ['مخطّط رقمي لشوارع مدينة الاختبار', 'Digital street layout for the model city'] },
+      ] },
+      { k: 'h4', t: ['26 ديسمبر · أين وصلنا؟', '26 December · Work in progress'] },
+      { k: 'table', head: [['المرحلة', 'Stage'], ['تقدّم الفريق', 'Team progress']], rows: [
+        [['الإلكترونيات', 'Electronics'], ['انتقل الطلاب من المحاكاة إلى تشغيل مصابيح ومحرك في تجارب أولية.', 'After practising in a simulator, the students have lit LEDs and run a motor in their first hands-on exercises.']],
+        [['صور الطرق', 'Road imagery'], ['يواصل طالبان تصوير الطرق في غزة، ويبحث زميلهما عن مجموعات صور إضافية لتدريب النموذج.', 'Two students are documenting roads in Gaza while their teammate looks for additional image collections for training the model.']],
+        [['المدينة المصغّرة', 'Model city'], ['بدأ أحد الطلاب ببناء بيوت المجسّم وهياكله بالتوازي مع تصميم الشوارع على الحاسوب.', 'One student has started building miniature houses and other structures while the team works on the digital street layout.']],
+        [['العربة', 'Rover'], ['ما زلنا بحاجة إلى القطع لتجميع العربة واختبارها على المسار.', 'We still need the components to assemble the rover and test it on the track.']],
+      ] },
       p('أوزع العمل بين الطلاب بحسب المهارات التي نعمل على تطويرها لديهم. أتابع مع مجد البرمجة ومنطق التحكم، ومع البراء قراءة بيانات الحساسات ومقارنة نتائج التجارب، ومع علي الهيكل والمحركات وطريقة تثبيت المكونات.', 'I divide the work among the students according to the skills we are developing. I work with Majd on programming and control logic, with Al-Baraa on recording sensor readings and comparing results, and with Ali on the chassis, motor installation and component assembly.'),
       p('ولا تقتصر مهمة كل طالب على جزء واحد؛ بل نحرص على تبادل المهام حتى يتعرف الجميع على أجزاء المشروع ويفهموا طريقة عمله.', 'We also rotate tasks so that each student gets the opportunity to work on different parts of the project and understand how the system works as a whole.'),
-      p('أنجز الطلاب عدداً من التجارب التمهيدية، وأصبح الانتقال إلى بناء الدوائر الحقيقية هو خطوتنا التالية. ومع اقتراب اللقاء التدريبي الثالث للمسابقة في 19 ديسمبر، نحتاج إلى توفير القطع التي سنستخدمها في تجميع العربة واختبارها.', 'The students have completed several introductory exercises. Our next step is to build and test physical circuits. The competition’s third training session is scheduled for 19 December, and we need the components to begin assembling and testing the rover.'),
+      { k: 'h4', t: ['خطة العمل حتى التسليم', 'Our plan for the months ahead'] },
       { k: 'table', head: [['الفترة', 'Period'], ['ما نعمل على إنجازه', 'Planned work']], rows: [
-        [['ديسمبر 2026', 'December 2026'], ['شراء القطع الأساسية وتجهيز أدوات التدريب والدوائر الأولى', 'Buy the core components, prepare the training equipment and build the first circuits']],
+        [['ديسمبر 2026', 'December 2026'], ['جمع صور الطرق وتصنيفها وتصميم المدينة وتجربة المكوّنات المتاحة', 'Collect and label road images, design the model city and work with the available components']],
         [['يناير 2027', 'January 2027'], ['تجميع هيكل العربة وتشغيل المحركات واختبار الحساسات', 'Assemble the chassis, run the motors and test the sensors']],
         [['فبراير 2027', 'February 2027'], ['تدريب نموذج تصنيف الحفر وربط الكاميرا بالخريطة واختبار العربة', 'Train the pothole classification model, link the camera to the map and test the rover']],
         [['18 فبراير – 17 مارس 2027', '18 Feb – 17 Mar 2027'], ['استكمال الاختبارات وتصوير العرض التجريبي وإعداد الملف التقني وتسليم المشروع', 'Complete testing, film the demonstration, prepare the technical file and submit the project']],

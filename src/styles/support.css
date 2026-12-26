@@ -137,3 +137,14 @@
 .camp-sheet img { width: 100%; transition: transform .28s var(--ease); }
 .camp-sheet > button:hover img { transform: scale(1.03); }
 @media (max-width: 640px) { .camp-parts th, .camp-parts td { padding-inline: 6px; } .camp-parts th:not(:first-child) { white-space: normal; } }
+
+.progress-gallery > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.progress-gallery.folder > div { grid-template-columns: 1fr; }
+.progress-gallery button { overflow: hidden; border: 4px solid white; padding: 0; border-radius: var(--r-xs); cursor: zoom-in; background: white; box-shadow: var(--shadow-sm); }
+.progress-gallery img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+.progress-gallery.city img { aspect-ratio: 4 / 3; object-fit: contain; }
+.progress-gallery.folder img { aspect-ratio: 2 / 1; object-position: top; }
+.progress-gallery figcaption { margin-top: 8px; font: 400 12.5px/1.65 var(--fb); color: var(--ink-2); }
+@media (max-width: 540px) {
+  .progress-gallery.field > div { grid-template-columns: 1fr; }
+}

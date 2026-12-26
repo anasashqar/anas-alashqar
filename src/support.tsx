@@ -68,6 +68,21 @@ function Page() {
       case 'h4': return <h3 key={i} class="camp-sub">{t(b.t)}</h3>;
       case 'strong': return <p key={i} class="camp-mark"><MiniStar size={13} /><span>{t(b.t)}</span></p>;
       case 'money': return <p key={i}>{t(moneyLine(MONEY_NOW))}</p>;
+      case 'gallery': {
+        const items = b.photos.map(({ file, alt }) => ({ src: `${M}/dec-2026/${file}`, title: t(alt) }));
+        return (
+          <figure key={i} class={`progress-gallery ${b.layout}`}>
+            <div>
+              {items.map(({ src, title }, index) => (
+                <button key={src} type="button" onClick={() => setZoom({ items, index })}>
+                  <img src={src} alt={title} loading="lazy" />
+                </button>
+              ))}
+            </div>
+            <figcaption>{t(b.t)}</figcaption>
+          </figure>
+        );
+      }
       case 'figure':
         return (
           <figure key={i} class="camp-figure photo">
