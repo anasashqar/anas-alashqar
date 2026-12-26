@@ -113,9 +113,10 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
         { file: 'field-folder.png', alt: ['مصغّرات صور الطرق وأسماء ملفاتها في مستكشف الملفات', 'Road image thumbnails and filenames in Windows File Explorer'] },
       ] },
       { k: 'h4', t: ['25 ديسمبر · تصميم المدينة المصغّرة', '25 December · Designing the model city'] },
-      { k: 'gallery', layout: 'city', t: ['محاولتان رقميتان لتصميم المدينة، من شوارع وبيوت بسيطة إلى مخطّط لمسار الاختبار.', 'Two digital designs for the model city, from a few streets and houses to a layout for the test track.'], photos: [
+      { k: 'gallery', layout: 'city', t: ['ثلاث محاولات لتصميم المدينة، من النموذج الأول إلى تخطيط الشوارع في Tinkercad.', 'Three versions of the model city, from the first sketch to the street layout in Tinkercad.'], photos: [
         { file: 'first.png', alt: ['محاولة مبكرة في Tinkercad تضم بيوتاً وسيارات', 'An early Tinkercad model with houses and cars'] },
         { file: 'track.png', alt: ['مخطّط رقمي لشوارع مدينة الاختبار', 'Digital street layout for the model city'] },
+        { file: 'tinkercad-streets.png', alt: ['تصميم شوارع المدينة في Tinkercad مع دوّار وممر للمشاة', 'Street layout in Tinkercad with a roundabout and a pedestrian crossing'] },
       ] },
       { k: 'h4', t: ['26 ديسمبر · أين وصلنا؟', '26 December · Work in progress'] },
       { k: 'table', head: [['المرحلة', 'Stage'], ['تقدّم الفريق', 'Team progress']], rows: [

@@ -143,6 +143,8 @@
 .progress-gallery button { overflow: hidden; border: 4px solid white; padding: 0; border-radius: var(--r-xs); cursor: zoom-in; background: white; box-shadow: var(--shadow-sm); }
 .progress-gallery img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
 .progress-gallery.city img { aspect-ratio: 4 / 3; object-fit: contain; }
+.progress-gallery.city button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.progress-gallery.city button:last-child:nth-child(odd) img { aspect-ratio: auto; height: auto; }
 .progress-gallery.folder img { aspect-ratio: 2 / 1; object-position: top; }
 .progress-gallery figcaption { margin-top: 8px; font: 400 12.5px/1.65 var(--fb); color: var(--ink-2); }
 @media (max-width: 540px) {
