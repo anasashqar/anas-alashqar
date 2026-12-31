@@ -1,25 +1,77 @@
 /* Only what is particular to the campaign article. Tokens, header, hero, buttons, footer and dialogs live in main.css. */
 
+/* Support-page palette matched to text-colors reference (both AR & EN) */
+:root {
+  --ink: #0f0f0e;
+  --ink-2: #1f1d1a;
+  --ink-3: #7d4b29;
+  --label-brown: #7d4b29;
+  --thread-red: #bf1c25;
+  --thread-red-deep: #9c141c;
+}
+
+.btn-primary,
+.cta-crimson {
+  background: var(--thread-red);
+  color: #ffffff;
+  box-shadow: 0 2px 7px rgba(191, 28, 37, 0.22);
+}
+.btn-primary:hover,
+.cta-crimson:hover {
+  background: var(--thread-red-deep);
+  color: #ffffff;
+}
+.btn-outline {
+  background: #fdf5eb;
+  color: #141413;
+  border: 1px solid #d4cabf;
+}
+.btn-outline:hover {
+  background: #141413;
+  border-color: #141413;
+  color: #ffffff;
+}
+
 .profile-hero-grid.wide { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); }
 .profile-hero-grid.wide .hero-copy-col { min-width: 0; }
+@media (min-width: 981px) {
+  [dir='ltr'] .profile-hero-grid.wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  }
+  [dir='ltr'] .profile-hero-grid.wide .hero-copy-col {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  [dir='ltr'] .profile-hero-grid.wide .camp-cover {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
 
 /* New Year 2027 editorial greeting — contained cleanly inside the text column */
 .ny-greeting {
   display: inline-flex;
   align-items: center;
-  gap: clamp(9px, 1.05vw, 13px);
+  gap: clamp(10px, 1.1vw, 14px);
   max-width: 100%;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
   color: var(--thread-red);
   line-height: 1;
 }
 .ny-greeting.en {
-  padding-top: 0.62em;
-  padding-inline-start: 0.5em;
-  font-size: clamp(32px, 3.1vw, 44px);
+  padding-top: 6px;
 }
 .ny-greeting.ar {
   font-size: clamp(34px, 3.35vw, 46px);
+}
+.ny-year-img {
+  display: block;
+  flex: none;
+  width: clamp(120px, 10.5vw, 138px);
+  height: auto;
+  transform: translateY(-10.5%);
+  user-select: none;
+  -webkit-user-drag: none;
 }
 .ny-year {
   display: inline-flex;
@@ -31,45 +83,17 @@
   line-height: 0.92;
   letter-spacing: -0.025em;
   font-variant-numeric: lining-nums;
-  color: #a81924;
-}
-.ny-two {
-  position: relative;
-  display: inline-block;
-}
-.ny-hat {
-  position: absolute;
-  max-width: none;
-  width: 1.44em;
-  height: auto;
-  top: -0.57em;
-  left: -0.56em;
-  transform: rotate(-4deg);
-  transform-origin: 58% 72%;
-  pointer-events: none;
-  user-select: none;
-  filter: drop-shadow(0 4px 5px rgba(42, 10, 14, 0.28)) drop-shadow(0 1px 2px rgba(42, 10, 14, 0.2));
-  z-index: 2;
-}
-.ny-hat-shadow {
-  position: absolute;
-  top: 0.04em;
-  left: -0.04em;
-  width: 0.66em;
-  height: 0.16em;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(44, 6, 10, 0.52) 0%, rgba(44, 6, 10, 0.22) 58%, transparent 100%);
-  transform: rotate(-20deg);
-  filter: blur(1.3px);
-  pointer-events: none;
-  z-index: 1;
+  color: var(--thread-red);
 }
 .ny-sep {
   flex: none;
   display: inline-flex;
   align-items: center;
   height: 1.08em;
-  color: #b3202c;
+  color: var(--thread-red);
+}
+.ny-greeting.en .ny-sep {
+  height: clamp(34px, 3.1vw, 42px);
 }
 .ny-sep svg {
   height: 100%;
@@ -80,23 +104,21 @@
   display: inline-block;
   min-width: 0;
   white-space: nowrap;
-  color: #a81924;
+  color: var(--thread-red);
 }
 .ny-greeting.en .ny-phrase {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-weight: 600;
-  font-size: 0.615em;
+  font-size: clamp(19px, 1.85vw, 26px);
   line-height: 1.16;
   letter-spacing: -0.008em;
-  padding-bottom: 0.26em;
 }
 .ny-greeting.ar .ny-phrase {
   font-family: var(--fd);
   font-weight: 700;
   font-size: 0.63em;
   line-height: 1.24;
-  padding-bottom: 0.26em;
 }
 .ny-gaza {
   position: relative;
@@ -106,10 +128,10 @@
 .ny-stitch {
   position: absolute;
   inset-inline-start: -34%;
-  bottom: -0.34em;
+  bottom: -0.44em;
   width: 152%;
   height: 0.52em;
-  color: #b3202c;
+  color: var(--thread-red);
   pointer-events: none;
   overflow: visible;
 }
@@ -117,7 +139,7 @@
   transform: scaleX(-1);
   inset-inline-start: -18%;
   width: 142%;
-  bottom: -0.36em;
+  bottom: -0.42em;
 }
 
 .camp-title {
@@ -125,7 +147,7 @@
   line-height: 1.3;
   margin-bottom: 14px;
   text-wrap: balance;
-  color: #100e0b;
+  color: #0e0e0d;
   font-weight: 800;
 }
 [dir='ltr'] .camp-title {
@@ -137,7 +159,7 @@
 .camp-title em {
   display: block;
   font-style: normal;
-  color: #931520;
+  color: var(--thread-red);
   font-weight: 800;
 }
 [dir='rtl'] .camp-title {
@@ -147,14 +169,15 @@
   font-weight: 700;
   -webkit-text-stroke: 0.25px currentColor;
 }
-.camp-lead { font-size: 16.5px; line-height: 1.78; margin-bottom: 20px; color: var(--ink); }
+.camp-lead { font-size: 16.5px; line-height: 1.78; margin-bottom: 20px; color: #161513; }
 .camp-facts { display: flex; flex-wrap: wrap; gap: 14px 0; margin-bottom: 24px; }
 .camp-facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-inline: 24px; border-inline-start: 1px dashed var(--line-strong); }
 .camp-facts div:first-child { padding-inline-start: 0; border: 0; }
-.camp-facts dt { font-size: 12.5px; color: var(--ink-3); }
-.camp-facts dd { margin: 0; font-family: var(--fd); font-weight: 700; font-size: 31px; line-height: 1.35; color: var(--ink); font-variant-numeric: tabular-nums; }
+.camp-facts dt { font-size: 12.5px; color: var(--label-brown); font-weight: 600; }
+.camp-facts dd { margin: 0; font-family: var(--fd); font-weight: 700; font-size: 31px; line-height: 1.35; color: #0e0e0d; font-variant-numeric: tabular-nums; }
 .camp-facts div:first-child dd { color: var(--thread-red); }
-.camp-cover figcaption { margin-top: 16px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
+.cc-total b { color: var(--thread-red); }
+.camp-cover figcaption { margin-top: 16px; text-align: center; font-size: 12.5px; color: var(--label-brown); }
 .camp-cover .camp-photo { display: block; width: 100%; }
 .camp-dock { display: none; }
 .camp-photo { position: relative; padding: 8px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-card); outline: 1px dashed rgba(179, 32, 44, 0.45); outline-offset: 6px; box-shadow: var(--shadow-md); }
@@ -235,12 +258,15 @@
 [dir='ltr'] .scroll-progress { transform-origin: left center; }
 
 @media (max-width: 1220px) and (min-width: 981px) {
-  .ny-greeting.en { font-size: clamp(29px, 3.05vw, 40px); }
+  .ny-year-img { width: clamp(120px, 10.6vw, 130px); }
+  .ny-greeting.en .ny-phrase { font-size: clamp(18px, 1.8vw, 23px); }
   .ny-greeting.ar { font-size: clamp(30px, 3.1vw, 41px); }
 }
 @media (max-width: 980px) {
   .ny-greeting { margin-inline: auto; justify-content: center; margin-top: 8px; }
-  .ny-greeting.en { font-size: clamp(28px, 6.4vw, 42px); }
+  .ny-year-img { width: clamp(96px, 16vw, 128px); }
+  .ny-greeting.en .ny-sep { height: clamp(30px, 4.8vw, 40px); }
+  .ny-greeting.en .ny-phrase { font-size: clamp(18px, 3.1vw, 25px); }
   .ny-greeting.ar { font-size: clamp(28px, 6.4vw, 42px); }
   .camp-facts { justify-content: center; }
   .profile-hero-grid.wide, .camp-grid { grid-template-columns: minmax(0, 1fr); }
@@ -248,10 +274,12 @@
   .camp-aside { position: static; order: -1; }
 }
 @media (max-width: 640px) {
-  .ny-greeting { gap: 8px; margin-top: 10px; margin-bottom: 14px; }
-  .ny-greeting.en { font-size: clamp(24px, 7.6vw, 33px); padding-top: 0.62em; padding-inline-start: 0.52em; }
-  .ny-greeting.ar { font-size: clamp(27px, 7.8vw, 35px); }
-  .ny-greeting.en .ny-phrase { font-size: 0.6em; }
+  .ny-greeting { gap: clamp(6px, 2vw, 10px); margin-top: 10px; margin-bottom: 18px; }
+  .ny-greeting.en { padding-top: 4px; }
+  .ny-year-img { width: clamp(80px, 24vw, 94px); }
+  .ny-greeting.en .ny-sep { height: clamp(24px, 7.2vw, 31px); }
+  .ny-greeting.en .ny-phrase { font-size: clamp(14.5px, 4.5vw, 20px); }
+  .ny-greeting.ar { font-size: clamp(24px, 7.2vw, 35px); }
   .camp-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .camp-sessions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .camp-sessions li:first-child { grid-column: 1 / -1; }

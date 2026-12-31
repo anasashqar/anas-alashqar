@@ -20,25 +20,18 @@ function NewYearGreeting({ en }: { en: boolean }) {
       class={`ny-greeting ${en ? 'en' : 'ar'}`}
       aria-label={en ? '2027 — A Kinder Year for Gaza' : '2027 — عامٌ أحنّ على غزّة'}
     >
-      <span class="ny-year" dir="ltr">
-        <span class="ny-two">
-          {en && (
-            <>
-              <span class="ny-hat-shadow" aria-hidden="true" />
-              <img
-                class="ny-hat"
-                src={`${M}/ny-hat-2027.webp`}
-                alt=""
-                width="360"
-                height="274"
-                decoding="async"
-              />
-            </>
-          )}
-          2
-        </span>
-        027
-      </span>
+      {en ? (
+        <img
+          class="ny-year-img"
+          src={`${M}/year-2027.webp`}
+          alt="2027"
+          width="420"
+          height="172"
+          decoding="async"
+        />
+      ) : (
+        <span class="ny-year" dir="ltr">2027</span>
+      )}
       <span class="ny-sep" aria-hidden="true">
         <svg viewBox="0 0 18 54" fill="none">
           <line x1="9" y1="1.5" x2="9" y2="17.5" stroke="currentColor" stroke-width="1.35" stroke-dasharray="3.2 3.2" stroke-linecap="round" />
