@@ -317,14 +317,14 @@ function Page() {
                 <img src={`${M}/students/coach-team.webp`} alt={t(COVER)} />
                 <i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg>{T('شاهد', 'Watch')}</i>
               </button>
-              <figcaption>{t(HERO_RULE)}</figcaption>
+              <figcaption>{t(COVER)}</figcaption>
             </figure>
           }
         >
           <NewYearGreeting en={en} />
           <h1 class="profile-title camp-title">{heading.replace(em, '')}<em>{em}</em></h1>
           <p class="profile-sub camp-lead">{t(HERO_LINE)}</p>
-          <p class="camp-rule"><MiniStar size={12} /><span>{t(COVER)}</span></p>
+          <p class="camp-rule"><MiniStar size={12} /><span>{t(HERO_RULE)}</span></p>
           <dl class="camp-facts">
             {HERO_FACTS.map((f) => <div key={f.t[1]}><dt>{t(f.t)}</dt><dd>{t(f.v)}</dd></div>)}
           </dl>
