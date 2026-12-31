@@ -1,5 +1,5 @@
 import { render } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import './styles/main.css';
 import './styles/support.css';
 import { MiniStar, TatreezRibbonDivider } from './components/Motifs';
@@ -8,14 +8,88 @@ import {
   money, moneyLine, useReveal, useSpy, type LightboxState,
 } from './components/Shared';
 import { CAMPAIGN } from './data/campaign';
+import { persistLang, resolveInitialLang, syncLangUrl, type Lang } from './data/lang';
 import { SETTINGS } from './data/settings';
 import { CLOSING, COVER, HERO_FACTS, HERO_LINE, HERO_RULE, MONEY_NOW, ROAD, SECTIONS, SESSIONS, SHARE_TEXT, TITLE, TITLE_EM, WINS, type Block, type L } from './data/story';
 
-type Lang = 'ar' | 'en';
 const M = '/media/support';
 
+function NewYearGreeting({ en }: { en: boolean }) {
+  return (
+    <div
+      class={`ny-greeting ${en ? 'en' : 'ar'}`}
+      aria-label={en ? '2027 — A Kinder Year for Gaza' : '2027 — عامٌ أحنّ على غزّة'}
+    >
+      <span class="ny-year" dir="ltr">
+        <span class="ny-two">
+          {en && (
+            <>
+              <span class="ny-hat-shadow" aria-hidden="true" />
+              <img
+                class="ny-hat"
+                src={`${M}/ny-hat-2027.webp`}
+                alt=""
+                width="360"
+                height="274"
+                decoding="async"
+              />
+            </>
+          )}
+          2
+        </span>
+        027
+      </span>
+      <span class="ny-sep" aria-hidden="true">
+        <svg viewBox="0 0 18 54" fill="none">
+          <line x1="9" y1="1.5" x2="9" y2="17.5" stroke="currentColor" stroke-width="1.35" stroke-dasharray="3.2 3.2" stroke-linecap="round" />
+          <path d="M9 19.5 L10.75 24.7 L16 23.4 L11.9 27 L16 30.6 L10.75 29.3 L9 34.5 L7.25 29.3 L2 30.6 L6.1 27 L2 23.4 L7.25 24.7 Z" fill="currentColor" />
+          <line x1="9" y1="36.5" x2="9" y2="52.5" stroke="currentColor" stroke-width="1.35" stroke-dasharray="3.2 3.2" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="ny-phrase">
+        {en ? (
+          <>
+            A Kinder Year for{' '}
+            <span class="ny-gaza">
+              Gaza
+              <svg class="ny-stitch" viewBox="0 0 116 20" fill="none" aria-hidden="true">
+                <path d="M2 5.5 C 32 16, 68 14.5, 96 8.5" stroke="currentColor" stroke-width="1.65" stroke-dasharray="4.5 3.4" stroke-linecap="round" />
+                <g transform="translate(106 8.5)" fill="currentColor">
+                  <rect x="-1.6" y="-6.8" width="3.2" height="3.2" transform="rotate(45 0 -5.2)" />
+                  <rect x="-1.6" y="3.6" width="3.2" height="3.2" transform="rotate(45 0 5.2)" />
+                  <rect x="-6.8" y="-1.6" width="3.2" height="3.2" transform="rotate(45 -5.2 0)" />
+                  <rect x="3.6" y="-1.6" width="3.2" height="3.2" transform="rotate(45 5.2 0)" />
+                  <rect x="-1.3" y="-1.3" width="2.6" height="2.6" transform="rotate(45)" />
+                </g>
+              </svg>
+            </span>
+          </>
+        ) : (
+          <>
+            عامٌ أحنّ على{' '}
+            <span class="ny-gaza">
+              غزّة
+              <svg class="ny-stitch" viewBox="0 0 116 20" fill="none" aria-hidden="true">
+                <path d="M2 5.5 C 32 16, 68 14.5, 96 8.5" stroke="currentColor" stroke-width="1.65" stroke-dasharray="4.5 3.4" stroke-linecap="round" />
+                <g transform="translate(106 8.5)" fill="currentColor">
+                  <rect x="-1.6" y="-6.8" width="3.2" height="3.2" transform="rotate(45 0 -5.2)" />
+                  <rect x="-1.6" y="3.6" width="3.2" height="3.2" transform="rotate(45 0 5.2)" />
+                  <rect x="-6.8" y="-1.6" width="3.2" height="3.2" transform="rotate(45 -5.2 0)" />
+                  <rect x="3.6" y="-1.6" width="3.2" height="3.2" transform="rotate(45 5.2 0)" />
+                  <rect x="-1.3" y="-1.3" width="2.6" height="2.6" transform="rotate(45)" />
+                </g>
+              </svg>
+            </span>
+          </>
+        )}
+      </span>
+    </div>
+  );
+}
+
 function Page() {
-  const [lang, setLang] = useState<Lang>(() => (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar'));
+  const [lang, setLang] = useState<Lang>(resolveInitialLang);
+  const firstRender = useRef(true);
   const [zoom, setZoom] = useState<LightboxState | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [donating, setDonating] = useState(() => new URLSearchParams(location.search).has('donate'));
@@ -24,6 +98,12 @@ function Page() {
   const en = lang === 'en';
   const t = (x: L) => x[en ? 1 : 0];
   const T = (ar: string, english: string) => t([ar, english]);
+
+  const toggleLang = () => {
+    const next: Lang = en ? 'ar' : 'en';
+    persistLang(next);
+    setLang(next);
+  };
 
   useReveal();
 
@@ -37,16 +117,14 @@ function Page() {
   }, []);
 
   const active = useSpy(SECTIONS.map((c) => c.id));
-  const pageUrl = en ? `${SETTINGS.pageUrl}?lang=en` : SETTINGS.pageUrl;
+  const pageUrl = en ? SETTINGS.pageUrl : `${SETTINGS.pageUrl}?lang=ar`;
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = en ? 'ltr' : 'rtl';
     document.title = `${t(CAMPAIGN.team)} | ${t(TITLE)}`;
-    const u = new URL(location.href);
-    if (en) u.searchParams.set('lang', 'en');
-    else u.searchParams.delete('lang');
-    if (u.href !== location.href) history.replaceState(null, '', u);
+    syncLangUrl(lang, firstRender.current);
+    firstRender.current = false;
   }, [lang]);
 
   // the card is rendered by script, so a link to a section has to be followed once it exists
@@ -66,17 +144,27 @@ function Page() {
     switch (b.k) {
       case 'p': return <p key={i}>{b.lead && <b>{t(b.lead)} </b>}{t(b.t)}</p>;
       case 'h4': return <h3 key={i} class="camp-sub">{t(b.t)}</h3>;
+      case 'subnote': return <p key={i} class="camp-review-note">{t(b.t)}</p>;
+      case 'sep': return <hr key={i} class="camp-update-sep" />;
       case 'strong': return <p key={i} class="camp-mark"><MiniStar size={13} /><span>{t(b.t)}</span></p>;
       case 'money': return <p key={i}>{t(moneyLine(MONEY_NOW))}</p>;
       case 'gallery': {
-        const items = b.photos.map(({ file, alt }) => ({ src: `${M}/dec-2026/${file}`, title: t(alt) }));
+        const items = b.photos.map(({ file, alt, note }) => ({
+          src: `${M}/dec-2026/${file}`,
+          title: t(note ?? alt),
+          alt: t(alt),
+          note: note ? t(note) : undefined,
+        }));
         return (
           <figure key={i} class={`progress-gallery ${b.layout}`}>
             <div>
-              {items.map(({ src, title }, index) => (
-                <button key={src} type="button" onClick={() => setZoom({ items, index })}>
-                  <img src={src} alt={title} loading="lazy" />
-                </button>
+              {items.map(({ src, alt, note }, index) => (
+                <div key={src} class="pg-item">
+                  <button type="button" onClick={() => setZoom({ items: items.map((x) => ({ src: x.src, title: x.title })), index })}>
+                    <img src={src} alt={alt} loading="lazy" />
+                  </button>
+                  {note && <p class="pg-note">{note}</p>}
+                </div>
               ))}
             </div>
             <figcaption>{t(b.t)}</figcaption>
@@ -225,9 +313,9 @@ function Page() {
         active={active}
         cta={{ ...donate, label: T('تبرّع', 'Donate'), heart: true }}
         tools={
-          <button type="button" class="lang-toggle" onClick={() => setLang(en ? 'ar' : 'en')}>
+          <button type="button" class="lang-toggle" onClick={toggleLang}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
-            <span>{T('English', 'عربي')}</span>
+            <span>{T('English', 'العربية')}</span>
           </button>
         }
       />
@@ -250,6 +338,7 @@ function Page() {
             </figure>
           }
         >
+          <NewYearGreeting en={en} />
           <h1 class="profile-title camp-title">{heading.replace(em, '')}<em>{em}</em></h1>
           <p class="profile-sub camp-lead">{t(HERO_LINE)}</p>
           <p class="camp-rule"><MiniStar size={12} /><span>{t(COVER)}</span></p>

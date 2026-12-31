@@ -38,6 +38,8 @@ function body(i) {
     switch (b.k) {
       case 'p': return `<p>${b.lead ? `<b>${t(b.lead)}</b> ` : ''}${t(b.t)}</p>`;
       case 'h4': return `<h3>${t(b.t)}</h3>`;
+      case 'subnote': return `<p><i>${t(b.t)}</i></p>`;
+      case 'sep': return '<hr />';
       case 'strong': return `<p><b>${t(b.t)}</b></p>`;
       case 'concept': return `<p><i>${t(b.t)}</i></p>`;
       case 'money': return `<p>${t(moneyAtLaunch())}</p>`;
@@ -63,7 +65,7 @@ const card = (head, label, inner, attrs = '') =>
   `<section><header><h2>${head}</h2><button type="button">${label}</button></header>\n<div class="c"${attrs}>\n${inner}\n</div></section>`;
 const EN = ' dir="ltr" lang="en"';
 const SHORT = [`${CAMPAIGN.sub[0]} نحتاج ${money(CAMPAIGN.goal)} لشراء القطع وتشغيل التدريب في غزة.`, `${CAMPAIGN.sub[1]} We need ${money(CAMPAIGN.goal)} for parts and training in Gaza.`];
-const SHARE = [`${SHARE_TEXT[0]}: ${SETTINGS.pageUrl}`, `${SHARE_TEXT[1]}: ${SETTINGS.pageUrl}?lang=en`];
+const SHARE = [`${SHARE_TEXT[0]}: ${SETTINGS.pageUrl}?lang=ar`, `${SHARE_TEXT[1]}: ${SETTINGS.pageUrl}`];
 const WARN = SETTINGS.demo ? '<section class="warn">بيانات المنظّم تجريبية. استبدلها في src/data/settings.ts ثم أعد توليد الملف قبل النشر.</section>' : '';
 
 const html = `<!doctype html>

@@ -9,9 +9,11 @@ export type { L };
 export type Block =
   | { k: 'p'; t: L; lead?: L }
   | { k: 'h4'; t: L }
+  | { k: 'subnote'; t: L }
   | { k: 'strong'; t: L }
   | { k: 'figure'; src: string; t: L }
-  | { k: 'gallery'; layout: 'field' | 'city' | 'folder'; t: L; photos: { file: string; alt: L }[] }
+  | { k: 'gallery'; layout: 'field' | 'city' | 'folder' | 'lcd' | 'eval'; t: L; photos: { file: string; alt: L; note?: L }[] }
+  | { k: 'sep' }
   | { k: 'concept'; t: L }
   | { k: 'road' }
   | { k: 'sessions' }
@@ -127,6 +129,26 @@ export const SECTIONS: { id: string; h: L; nav: L; blocks: Block[] }[] = [
       ] },
       p('أوزع العمل بين الطلاب بحسب المهارات التي نعمل على تطويرها لديهم. أتابع مع مجد البرمجة ومنطق التحكم، ومع البراء قراءة بيانات الحساسات ومقارنة نتائج التجارب، ومع علي الهيكل والمحركات وطريقة تثبيت المكونات.', 'I divide the work among the students according to the skills we are developing. I work with Majd on programming and control logic, with Al-Baraa on recording sensor readings and comparing results, and with Ali on the chassis, motor installation and component assembly.'),
       p('ولا تقتصر مهمة كل طالب على جزء واحد؛ بل نحرص على تبادل المهام حتى يتعرف الجميع على أجزاء المشروع ويفهموا طريقة عمله.', 'We also rotate tasks so that each student gets the opportunity to work on different parts of the project and understand how the system works as a whole.'),
+      { k: 'h4', t: ['30 ديسمبر 2026 · مراجعة وتحديث', '30 December 2026 · Review update'] },
+      { k: 'subnote', t: ['توثّق هذه المراجعة تحديثين منفصلين جرت مراجعتهما في 30 ديسمبر 2026؛ وهو تاريخ المراجعة لا تاريخ تنفيذ التمرين أو التقاط الصور الميدانية.', 'This update records two separate items reviewed on 30 December 2026. That date is the review date, not when the wiring exercise was built or when the street photos were captured.'] },
+      p('نفّذ الطلاب تمريناً افتراضياً لتوصيل شاشة LCD مع لوحة Arduino Uno ولوحات التجارب ومقاومة متغيرة داخل محاكي Tinkercad. توثّق اللقطة توصيل الدائرة والأطراف في المحاكي فقط، من دون تشغيل الشاشة أو عرض مخرجات عليها.', 'The students worked through a virtual wiring exercise connecting an LCD screen to an Arduino Uno, breadboards and a potentiometer in the Tinkercad simulator. The capture documents the circuit wiring in the simulator only, without claiming the display was powered on or showing output.', ['تمرين الطلاب في محاكي Tinkercad (توصيل شاشة LCD):', 'Students’ Tinkercad exercise (LCD wiring):']),
+      { k: 'gallery', layout: 'lcd', t: ['تمرين الطلاب لتوصيل شاشة LCD مع Arduino Uno في محاكي Tinkercad (توصيل الدائرة فقط، من دون تشغيل الشاشة).', 'Students’ virtual wiring exercise connecting an LCD screen to an Arduino Uno in Tinkercad (circuit wiring only; the screen is not shown running).'], photos: [
+        { file: 'tinkercad-lcd.jpg', alt: ['تمرين الطلاب لتوصيل شاشة LCD مع لوحة Arduino Uno داخل محاكي Tinkercad', 'Students’ virtual wiring of an LCD screen with an Arduino Uno in the Tinkercad simulator'] },
+      ] },
+      { k: 'sep' },
+      p('بشكل منفصل عن تمرين الطلاب، أجريتُ تجربة أولية لنموذج رصد الحفر على الحاسوب المحمول تحضيراً للعمل معهم، وليس على عربة الروبوت. استُخدمت في التجربة صورٌ التقطها الفريق من شوارع غزة يوم 17 ديسمبر. النسب الظاهرة على اللقطتين تمثّل ثقة النموذج في كل لقطة على حدة، ولا تعبّر عن دقته الإجمالية.', 'Separately from the students’ exercise, I ran an initial pothole-detection test on a laptop to prepare for working with them — not on the robot rover. The test ran on road photos the team captured in Gaza on 17 December. The percentages shown on the frames represent the model’s confidence on each individual frame, not its overall accuracy.', ['تجربة منفصلة للمدرب على الحاسوب المحمول (تحضيراً للطلاب):', 'Separate coach test on a laptop (preparing for the students):']),
+      { k: 'gallery', layout: 'eval', t: ['تجربة المدرب على الحاسوب المحمول باستخدام صور الفريق بغزة (17 ديسمبر)، وليس على العربة. النسب المئوية هي درجة ثقة النموذج في كل لقطة، وليست دقة النموذج الكلية.', 'Coach’s laptop test on the team’s 17 December Gaza street photos, not on the rover. Percentages show the model’s per-frame confidence, not overall model accuracy.'], photos: [
+        {
+          file: 'laptop-test-01.jpg',
+          alt: ['لقطة 01 من صور غزة يوم 17 ديسمبر: حدّد النموذج حفرة بجانب غطاء المنهل بثقة 61%', 'Frame 01 from 17 December Gaza photos: model detected a pothole beside the manhole cover at 61% confidence'],
+          note: ['لقطة 01: حدّد حفرة بجانب غطاء المنهل — ثقة النموذج لهذه اللقطة 61%', 'Frame 01: Detected a pothole beside the manhole cover — 61% model confidence on this frame'],
+        },
+        {
+          file: 'laptop-test-06.jpg',
+          alt: ['لقطة 06 من صور غزة يوم 17 ديسمبر: أخطأ النموذج واعتبر غطاء المنهل حفرة بثقة 70%', 'Frame 06 from 17 December Gaza photos: model misclassified a manhole cover as a pothole at 70% confidence'],
+          note: ['لقطة 06: أخطأ واعتبر غطاء المنهل حفرة — ثقة النموذج لهذه اللقطة 70%', 'Frame 06: Misclassified a manhole cover as a pothole — 70% model confidence on this frame'],
+        },
+      ] },
       { k: 'h4', t: ['خطة العمل حتى التسليم', 'Our plan for the months ahead'] },
       { k: 'table', head: [['الفترة', 'Period'], ['ما نعمل على إنجازه', 'Planned work']], rows: [
         [['ديسمبر 2026', 'December 2026'], ['جمع صور الطرق وتصنيفها وتصميم المدينة وتجربة المكوّنات المتاحة', 'Collect and label road images, design the model city and work with the available components']],
