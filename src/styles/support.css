@@ -318,37 +318,18 @@
 .camp-sheet > button:hover img { transform: scale(1.03); }
 @media (max-width: 640px) { .camp-parts th, .camp-parts td { padding-inline: 6px; } .camp-parts th:not(:first-child) { white-space: normal; } }
 
-.camp-review-note {
-  max-width: 60ch;
-  padding: 10px 14px;
-  border-inline-start: 3px solid var(--thread-red);
-  background: var(--card);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
-  font: 400 13.5px/1.7 var(--fb);
-  color: var(--ink-2);
-}
-[dir='rtl'] .camp-review-note {
-  border-radius: var(--r-sm) 0 0 var(--r-sm);
-}
-.camp-update-sep {
-  border: 0;
-  border-top: 1px dashed var(--line-strong);
-  margin-block: 24px 20px;
-}
 .progress-gallery > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.progress-gallery.folder > div,
-.progress-gallery.lcd > div { grid-template-columns: 1fr; }
-.progress-gallery .pg-item { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.progress-gallery button { display: block; width: 100%; overflow: hidden; border: 4px solid white; padding: 0; border-radius: var(--r-xs); cursor: zoom-in; background: white; box-shadow: var(--shadow-sm); }
+.progress-gallery.lcd > div,
+.progress-gallery.folder > div { grid-template-columns: 1fr; }
+.progress-gallery button { overflow: hidden; border: 4px solid white; padding: 0; border-radius: var(--r-xs); cursor: zoom-in; background: white; box-shadow: var(--shadow-sm); }
 .progress-gallery img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
-.progress-gallery.lcd img { aspect-ratio: auto; object-fit: contain; }
 .progress-gallery.city img { aspect-ratio: 4 / 3; object-fit: contain; }
-.progress-gallery.city .pg-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.progress-gallery.city .pg-item:last-child:nth-child(odd) img { aspect-ratio: auto; height: auto; }
+.progress-gallery.city button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.progress-gallery.city button:last-child:nth-child(odd) img { aspect-ratio: auto; height: auto; }
 .progress-gallery.folder img { aspect-ratio: 2 / 1; object-position: top; }
-.progress-gallery .pg-note { font: 700 12.5px/1.6 var(--fb); color: var(--ink); }
 .progress-gallery figcaption { margin-top: 8px; font: 400 12.5px/1.65 var(--fb); color: var(--ink-2); }
 @media (max-width: 540px) {
-  .progress-gallery.field > div,
-  .progress-gallery.eval > div { grid-template-columns: 1fr; }
+  .progress-gallery.field > div { grid-template-columns: 1fr; }
 }
+
+.progress-gallery.lcd img { aspect-ratio: auto; object-fit: contain; }

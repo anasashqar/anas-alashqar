@@ -26,7 +26,7 @@ function NewYearGreeting({ en }: { en: boolean }) {
           src={`${M}/year-2027.webp`}
           alt="2027"
           width="420"
-          height="172"
+          height="185"
           decoding="async"
         />
       ) : (
@@ -137,27 +137,17 @@ function Page() {
     switch (b.k) {
       case 'p': return <p key={i}>{b.lead && <b>{t(b.lead)} </b>}{t(b.t)}</p>;
       case 'h4': return <h3 key={i} class="camp-sub">{t(b.t)}</h3>;
-      case 'subnote': return <p key={i} class="camp-review-note">{t(b.t)}</p>;
-      case 'sep': return <hr key={i} class="camp-update-sep" />;
       case 'strong': return <p key={i} class="camp-mark"><MiniStar size={13} /><span>{t(b.t)}</span></p>;
       case 'money': return <p key={i}>{t(moneyLine(MONEY_NOW))}</p>;
       case 'gallery': {
-        const items = b.photos.map(({ file, alt, note }) => ({
-          src: `${M}/dec-2026/${file}`,
-          title: t(note ?? alt),
-          alt: t(alt),
-          note: note ? t(note) : undefined,
-        }));
+        const items = b.photos.map(({ file, alt }) => ({ src: `${M}/dec-2026/${file}`, title: t(alt) }));
         return (
           <figure key={i} class={`progress-gallery ${b.layout}`}>
             <div>
-              {items.map(({ src, alt, note }, index) => (
-                <div key={src} class="pg-item">
-                  <button type="button" onClick={() => setZoom({ items: items.map((x) => ({ src: x.src, title: x.title })), index })}>
-                    <img src={src} alt={alt} loading="lazy" />
-                  </button>
-                  {note && <p class="pg-note">{note}</p>}
-                </div>
+              {items.map(({ src, title }, index) => (
+                <button key={src} type="button" onClick={() => setZoom({ items, index })}>
+                  <img src={src} alt={title} loading="lazy" />
+                </button>
               ))}
             </div>
             <figcaption>{t(b.t)}</figcaption>

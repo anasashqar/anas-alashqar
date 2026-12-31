@@ -38,8 +38,6 @@ function body(i) {
     switch (b.k) {
       case 'p': return `<p>${b.lead ? `<b>${t(b.lead)}</b> ` : ''}${t(b.t)}</p>`;
       case 'h4': return `<h3>${t(b.t)}</h3>`;
-      case 'subnote': return `<p><i>${t(b.t)}</i></p>`;
-      case 'sep': return '<hr />';
       case 'strong': return `<p><b>${t(b.t)}</b></p>`;
       case 'concept': return `<p><i>${t(b.t)}</i></p>`;
       case 'money': return `<p>${t(moneyAtLaunch())}</p>`;
