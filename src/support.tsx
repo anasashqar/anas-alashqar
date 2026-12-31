@@ -18,7 +18,7 @@ function NewYearGreeting({ en }: { en: boolean }) {
   return (
     <div
       class={`ny-greeting ${en ? 'en' : 'ar'}`}
-      aria-label={en ? '2027 — A Kinder Year for Gaza' : '2027 — عامٌ أحنّ على غزّة'}
+      aria-label={en ? '2027 — A Kinder Year for Palestine' : '2027 — عامٌ أحنّ على فلسطين'}
     >
       {en ? (
         <img
@@ -44,7 +44,7 @@ function NewYearGreeting({ en }: { en: boolean }) {
           <>
             A Kinder Year for{' '}
             <span class="ny-gaza">
-              Gaza
+              Palestine
               <svg class="ny-stitch" viewBox="0 0 116 20" fill="none" aria-hidden="true">
                 <path d="M2 5.5 C 32 16, 68 14.5, 96 8.5" stroke="currentColor" stroke-width="1.65" stroke-dasharray="4.5 3.4" stroke-linecap="round" />
                 <g transform="translate(106 8.5)" fill="currentColor">
@@ -61,7 +61,7 @@ function NewYearGreeting({ en }: { en: boolean }) {
           <>
             عامٌ أحنّ على{' '}
             <span class="ny-gaza">
-              غزّة
+              فلسطين
               <svg class="ny-stitch" viewBox="0 0 116 20" fill="none" aria-hidden="true">
                 <path d="M2 5.5 C 32 16, 68 14.5, 96 8.5" stroke="currentColor" stroke-width="1.65" stroke-dasharray="4.5 3.4" stroke-linecap="round" />
                 <g transform="translate(106 8.5)" fill="currentColor">
